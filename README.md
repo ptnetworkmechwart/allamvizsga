@@ -6,9 +6,7 @@ Interaktív tanulási felület a **4., 5. és 6. tétel** anyagához:
 - **27 interaktív matematikai / gépi tanulási animáció** (Canvas alapú szimulációk)
 - **Kikérdező mód** és **Csak a tétel** nézet
 
-## Online elérés (GitHub Pages)
-A GitHub Pages bekapcsolása után (`Settings → Pages → Branch: main / (root)`) online elérhető itt:
-`https://ptnetworkmechwart.github.io/allamvizsga/`
+
 
 ## Tartalom
 - **4. Tétel:** Tanító/Teszt/Validációs adatfelbontás, Tanulási görbék, Hibamérés & kiegyenlítetlen osztályok, SVM & magfüggvények, Klaszterezés, Dimenziócsökkentés, Anomáliadetektálás, Ajánlórendszerek, Map-Reduce
