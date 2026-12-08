@@ -1,6 +1,8 @@
 {
-  "updatedAt": null,
+  "updatedAt": "2026-12-08T08:24:12.551Z",
   "t4": {},
-  "t5": {},
+  "t5": {
+    "sec-2": "\n<h2 class=\"sec-heading\">2. Feltételes szélsőértékek xs</h2>\n          <p class=\"verbatim-p\">\n            Feltételes szélsőérték-keresésnél a célfüggvény szélsőértékeit adott mellékfeltételek (korlátok) teljesülése mellett keressük. Egyenlőségi feltételek esetén a <strong>Lagrange-multiplikátorok módszere</strong> alkalmazható:\n          </p>\n          <ol class=\"verbatim-ol\">\n            <li>\n              <strong>Lagrange-függvény felírása:</strong> Tekintsük az <span class=\"math\"><i>f</i>(<i>x</i>)</span> célfüggvényt és a <span class=\"math\"><i>g</i>(<i>x</i>) = 0</span> feltételi egyenletet (több feltétel esetén <span class=\"math\"><i>g</i><sub><i>i</i></sub>(<i>x</i>) = 0</span>). Képezzük a Lagrange-függvényt:\n              <div class=\"formula-box\">\n                <span class=\"math\"><i>L</i>(<i>x</i>, <i>λ</i>) = <i>f</i>(<i>x</i>) + <i>λ</i> · <i>g</i>(<i>x</i>) &nbsp;&nbsp;(vagy több feltételnél: <i>L</i>(<i>x</i>, <i>λ</i>) = <i>f</i>(<i>x</i>) + ∑ <i>λ</i><sub><i>i</i></sub> <i>g</i><sub><i>i</i></sub>(<i>x</i>))</span>\n              </div>\n              ahol <span class=\"math\"><i>λ</i></span> a Lagrange-multiplikátor.\n            </li>\n            <li>\n              <strong>Elsőrendű feltételek meghatározása:</strong> A Lagrange-függvény minden változója és a multiplikátor(ok) szerinti parciális deriváltjait nullával tesszük egyenlővé (<span class=\"math\">∇<sub><i>x</i></sub><i>L</i> = 0</span> és <span class=\"math\">∇<sub><i>λ</i></sub><i>L</i> = 0</span>).\n            </li>\n            <li>\n              <strong>Megoldás és osztályozás:</strong> Megoldjuk a kapott egyenletrendszert, majd a jelölt pontokat a másodrendű feltételek (a szegélyezett Hess-mátrix vagy az érintőtérre szűkített Hess-mátrix) segítségével osztályozzuk lokális minimumként, maximumként vagy nyeregpontként.\n            </li>\n          </ol>\n          "
+  },
   "t6": {}
 }
