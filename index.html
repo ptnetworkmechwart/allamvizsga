@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4., 5. &amp; 6. Tétel – Gépi tanulás, Optimalizálás &amp; Többdimenziós statisztika</title>
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span id="brand-badge" class="badge">5. TÉTEL</span>
+        <div class="brand-text">
+          <strong id="brand-title">Numerikus módszerek és optimalizálás</strong>
+          <small>Szó szerinti tétel • Érthető magyarázat • Interaktív animációk</small>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="segmented" role="group" aria-label="Tétel választása">
+          <button class="tetel-btn" data-tetel="t4">4. Tétel</button>
+          <button class="tetel-btn active" data-tetel="t5">5. Tétel</button>
+          <button class="tetel-btn" data-tetel="t6">6. Tétel</button>
+        </div>
+        <div class="segmented" role="group" aria-label="Nézetmód">
+          <button class="seg-btn active" data-view="split" title="Szó szerinti tétel és magyarázat egymás mellett">Osztott nézet</button>
+          <button class="seg-btn" data-view="verbatim" title="Csak a tétel szó szerinti szövege">Csak a tétel</button>
+          <button class="seg-btn" data-view="quiz" title="Tanulási mód: ellenőrizd a tudásod">Kikérdező mód</button>
+        </div>
+        <button id="edit-toggle" class="icon-btn active" title="Tétel szövegének szerkesztése (be/ki)">
+          Szerkesztés: Be
+        </button>
+        <button id="theme-toggle" class="icon-btn" title="Világos / Sötét felület váltása" aria-label="Téma váltása">
+          <span class="theme-icon">Sötét mód</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="toc-t4" class="toc-bar" aria-label="4. Tétel fejezetei" hidden>
+      <a href="#t4-intro" class="toc-pill active" data-sec="t4-intro">Bevezető</a>
+      <a href="#t4-sec-1" class="toc-pill" data-sec="t4-sec-1">1. Adatfelbontás</a>
+      <a href="#t4-sec-2" class="toc-pill" data-sec="t4-sec-2">2. Tanulási görbék</a>
+      <a href="#t4-sec-3" class="toc-pill" data-sec="t4-sec-3">3. Hibamérés &amp; Imbalance</a>
+      <a href="#t4-sec-4" class="toc-pill" data-sec="t4-sec-4">4. SVM &amp; Kernelek</a>
+      <a href="#t4-sec-5" class="toc-pill" data-sec="t4-sec-5">5. Klaszterezés</a>
+      <a href="#t4-sec-6" class="toc-pill" data-sec="t4-sec-6">6. Dimenziócsökkentés</a>
+      <a href="#t4-sec-7" class="toc-pill" data-sec="t4-sec-7">7. Anomáliadetektálás</a>
+      <a href="#t4-sec-8" class="toc-pill" data-sec="t4-sec-8">8. Ajánlórendszerek</a>
+      <a href="#t4-sec-9" class="toc-pill" data-sec="t4-sec-9">9. Map-Reduce</a>
+    </nav>
+    <nav id="toc-t5" class="toc-bar" aria-label="5. Tétel fejezetei">
+      <a href="#intro" class="toc-pill active" data-sec="intro">Bevezető</a>
+      <a href="#sec-1" class="toc-pill" data-sec="sec-1">1. Feltétel nélküli</a>
+      <a href="#sec-2" class="toc-pill" data-sec="sec-2">2. Feltételes (Lagrange)</a>
+      <a href="#sec-3" class="toc-pill" data-sec="sec-3">3. Gradiens módszerek</a>
+      <a href="#sec-4" class="toc-pill" data-sec="sec-4">4. Trust Region</a>
+      <a href="#sec-5" class="toc-pill" data-sec="sec-5">5. Newton-módszer</a>
+      <a href="#sec-6" class="toc-pill" data-sec="sec-6">6. Kvázi-Newton</a>
+      <a href="#sec-7" class="toc-pill" data-sec="sec-7">7. Konjugált gradiens</a>
+      <a href="#sec-8" class="toc-pill" data-sec="sec-8">8. Legkisebb négyzetek</a>
+      <a href="#sec-9" class="toc-pill" data-sec="sec-9">9. Sztochasztikus</a>
+    </nav>
+    <nav id="toc-t6" class="toc-bar" aria-label="6. Tétel fejezetei" hidden>
+      <a href="#t6-intro" class="toc-pill active" data-sec="t6-intro">Bevezető</a>
+      <a href="#t6-sec-1" class="toc-pill" data-sec="t6-sec-1">1. Többdimenziós minta</a>
+      <a href="#t6-sec-2" class="toc-pill" data-sec="t6-sec-2">2. Normális eloszlás</a>
+      <a href="#t6-sec-3" class="toc-pill" data-sec="t6-sec-3">3. Főkomponens (PCA)</a>
+      <a href="#t6-sec-4" class="toc-pill" data-sec="t6-sec-4">4. Faktoranalízis</a>
+      <a href="#t6-sec-5" class="toc-pill" data-sec="t6-sec-5">5. Kanonikus korreláció</a>
+      <a href="#t6-sec-6" class="toc-pill" data-sec="t6-sec-6">6. ML &amp; Bayes</a>
+      <a href="#t6-sec-7" class="toc-pill" data-sec="t6-sec-7">7. LDA &amp; QDA</a>
+      <a href="#t6-sec-8" class="toc-pill" data-sec="t6-sec-8">8. Legközelebbi társ (k-NN)</a>
+      <a href="#t6-sec-9" class="toc-pill" data-sec="t6-sec-9">9. Többdimenziós skálázás</a>
+    </nav>
+    <div id="editor-toolbar" class="editor-toolbar" role="toolbar" aria-label="Tételszerkesztő eszköztár">
+      <div class="editor-toolbar-inner">
+        <div class="tb-group">
+          <button type="button" class="tb-btn" data-cmd="bold" title="Félkövér (Ctrl+B)"><strong>B</strong></button>
+          <button type="button" class="tb-btn" data-cmd="italic" title="Dőlt (Ctrl+I)"><em>I</em></button>
+          <button type="button" class="tb-btn" data-cmd="underline" title="Aláhúzott (Ctrl+U)"><u>U</u></button>
+          <button type="button" class="tb-btn" data-action="highlight" title="Szöveg kiemelése">Kiemelés</button>
+          <button type="button" class="tb-btn" data-cmd="subscript" title="Alsó index">x<sub>2</sub></button>
+          <button type="button" class="tb-btn" data-cmd="superscript" title="Felső index">x<sup>2</sup></button>
+        </div>
+        <div class="tb-sep"></div>
+        <div class="tb-group">
+          <button type="button" class="tb-btn" data-action="paragraph" title="Normál bekezdés">Bekezdés</button>
+          <button type="button" class="tb-btn" data-action="subheading" title="Alcím">Alcím</button>
+          <button type="button" class="tb-btn" data-cmd="insertUnorderedList" title="Felsorolás">• Lista</button>
+          <button type="button" class="tb-btn" data-cmd="insertOrderedList" title="Számozott lista">1. Lista</button>
+          <button type="button" class="tb-btn" data-action="formula" title="Képletdoboz beszúrása">+ Képletdoboz</button>
+          <button type="button" class="tb-btn" data-action="callout" title="Megjegyzés doboz beszúrása">+ Megjegyzés</button>
+        </div>
+        <div class="tb-sep"></div>
+        <div class="tb-group">
+          <button type="button" class="tb-btn" data-cmd="undo" title="Visszavonás">Vissza</button>
+          <button type="button" class="tb-btn" data-cmd="redo" title="Újra">Újra</button>
+          <button type="button" class="tb-btn" id="export-html" title="Szerkesztett tétel letöltése HTML fájlként">Mentés (.html)</button>
+          <button type="button" class="tb-btn tb-danger" id="reset-all-edits" title="Minden módosítás visszaállítása az eredeti PDF szövegre">Eredeti visszaállítása</button>
+        </div>
+        <span id="save-status" class="save-status">Kattints bárhová a tételben az íráshoz</span>
+      </div>
+    </div>
+    <div class="reading-progress"><div id="progress-fill"></div></div>
+  </header>
+
+  <main id="main-t4" class="container" hidden>
+    <!-- T4 INTRO -->
+    <section id="t4-intro" class="hero-card section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1/10. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <p class="eyebrow">4. TÉTEL</p>
+            <h1 class="thesis-title">
+              4. TÉTEL: Tanító/Teszt/Validációs adatfelbontás; Tanítási diagnosztika; Tanulási görbék (tanító adathalmaz mérete); Hibamérés és kiegyenlítetlen osztályok; Támasztóvektor-gépek és magfüggvények alkalmazása; Klaszterezés; Klaszterek számának meghatározása; Dimenziócsökkentés; Anomáliadetektálás (normális eloszlás); Ajánlórendszerek; Tartalom alapú ajánlás; Kollaboratív szűrés; Map-Reduce és párhuzamosítás.
+            </h1>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Áttekintés &amp; felépítés</div>
+          <div class="explain-box">
+            <h3>Miről szól a 4. tétel?</h3>
+            <p>
+              Ez a tétel a <strong>gépi tanulási rendszerek gyakorlati felépítését és értékelését</strong> foglalja össze az adatok szétosztásától a diagnosztikán, osztályozáson (SVM) és nem felügyelt tanuláson (klaszterezés, dimenziócsökkentés, anomáliadetektálás) át egészen az ajánlórendszerekig és a nagy adathalmazok párhuzamos feldolgozásáig (Map-Reduce).
+            </p>
+            <div class="roadmap-grid">
+              <div class="roadmap-item"><strong>1–3.</strong> Adatfelbontás, tanulási görbék, metrikák</div>
+              <div class="roadmap-item"><strong>4–5.</strong> SVM/kernelek &amp; klaszterezés</div>
+              <div class="roadmap-item"><strong>6–7.</strong> Dimenziócsökkentés &amp; anomáliák</div>
+              <div class="roadmap-item"><strong>8–9.</strong> Ajánlórendszerek &amp; Map-Reduce</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T4 SEC 1: ADATFELBONTÁS -->
+    <section id="t4-sec-1" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">1. Tanító / Teszt / Validációs adatfelbontás</h2>
+
+            <p class="verbatim-p"><u><strong>Tanító Adathalmaz (Training Set)</strong></u></p>
+            <p class="verbatim-p">
+              A tanító adathalmaz az a része az adatnak, amelyet a modell ténylegesen használ a tanulás során. Ez az adathalmaz a legnagyobb méretű, és az algoritmus ebben az adathalmazban található minták alapján tanulja meg az összefüggéseket és szabályokat.
+            </p>
+            <p class="verbatim-p">- Cél: A modell paramétereinek optimalizálása.</p>
+            <p class="verbatim-p">- Méret: Az adatok 60-80%-a.</p>
+            <p class="verbatim-p">- Folyamat: Az algoritmus többször végigmegy ezen az adathalmazon, és minden iterációval javítja saját teljesítményét.</p>
+
+            <p class="verbatim-p"><u><strong>Validációs Adathalmaz (Validation Set)</strong></u></p>
+            <p class="verbatim-p">
+              A validációs adathalmaz egy különálló rész, amelyet a modell finomhangolására és a hiperparaméterek optimalizálására használnak.
+            </p>
+            <p class="verbatim-p">- Cél: A modell teljesítményének monitorozása és a hiperparaméterek beállítása.</p>
+            <p class="verbatim-p">- Méret: Az adatok 10-20%-a.</p>
+            <p class="verbatim-p">- Folyamat: A modell minden iteráció után kiértékelésre kerül ezen az adathalmazon, és a teljesítmény alapján finomítják a modell beállításait.</p>
+
+            <p class="verbatim-p"><u><strong>Teszt Adathalmaz (Test Set)</strong></u></p>
+            <p class="verbatim-p">
+              A teszt adathalmaz az utolsó, amelyet a modell fejlesztésének befejezése után használnak. Ezt a részhalmazt a modell teljesítményének végső értékelésére tartják fenn, és soha nem használnak fel a modell tanítása során.
+            </p>
+            <p class="verbatim-p">- Cél: A modell általánosíthatóságának és valós teljesítményének értékelése.</p>
+            <p class="verbatim-p">- Méret: Az adatok 10-20%-a.</p>
+            <p class="verbatim-p">- Folyamat: A modell ezen az adathalmazon fut le egyszer, és az eredmények alapján mérik a modell valós teljesítményét.</p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Iskolai hasonlat: tankönyv, próbavizsga, éles vizsga</h3>
+            <p>
+              Miért kell három részre osztani az adatokat? Ha ugyanazon a feladatsoron vizsgáznál, amit előtte bemagoltál, 100%-ot kapnál akkor is, ha semmit sem értettél meg belőle!
+            </p>
+            <ul>
+              <li><strong>Tanító halmaz (60–80%):</strong> A gyakorló feladatok – ebből tanulja a modell a belső súlyokat.</li>
+              <li><strong>Validációs halmaz (10–20%):</strong> A próbavizsga – ezen próbálgatod a beállításokat (hiperparamétereket) és ellenőrzöd, nem magolt-e be a modell.</li>
+              <li><strong>Teszt halmaz (10–20%):</strong> A lezárt borítékban lévő éles vizsga – csak a legvégén, egyszer nyitjuk ki, hogy valódi képet kapjunk a teljesítményről.</li>
+            </ul>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Interaktív Tanító / Validációs / Teszt adatfelbontó</strong>
+                <small>Állítsd a százalékokat és keverd újra az adatpontokat!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-step" id="t4-s1-shuffle">Keverés</button>
+              </div>
+            </div>
+            <div class="slider-row">
+              <label>Tanító %:</label>
+              <input type="range" id="t4-s1-train" min="50" max="85" step="5" value="70" />
+              <label>Validációs %:</label>
+              <input type="range" id="t4-s1-val" min="5" max="30" step="5" value="15" />
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t4-s1" width="600" height="350"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t4-s1-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T4 SEC 2: TANÍTÁSI DIAGNOSZTIKA & TANULÁSI GÖRBÉK -->
+    <section id="t4-sec-2" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1–3. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">2. Tanítási diagnosztika és Tanulási görbék</h2>
+            <p class="verbatim-p">
+              <strong><u>A tanítási diagnosztika</u></strong> olyan eszközök és technikák összessége, amelyek segítségével értékelhetjük és finomíthatjuk a modell teljesítményét. Ezek a diagnosztikai eszközök segítenek azonosítani és kijavítani a problémákat, mint például a <strong>túlillesztést (overfitting)</strong> vagy az <strong>alulillesztést (underfitting)</strong>:
+            </p>
+            <p class="verbatim-p"><strong>A tanulási görbe</strong> a modell hibáját ábrázolja a tanítóhalmaz méretének függvényében.</p>
+            <ul class="verbatim-ul">
+              <li><strong>High bias (underfitting):</strong> magas hiba mind a tanításon, mind a teszten.</li>
+              <li><strong>High variance (overfitting):</strong> alacsony tanítási hiba, magas teszthiba.</li>
+            </ul>
+            <p class="verbatim-p">
+              Tanulási görbék segítenek eldönteni, hogy több adat, egyszerűbb modell, vagy regulárizáció szükséges.
+            </p>
+
+            <p class="verbatim-p"><u><strong>Tanulási Görbék (Learning Curves) (Tanító Adathalmaz Mérete)</strong></u></p>
+            <p class="verbatim-p">
+              A tanulási görbék vizuálisan ábrázolják a modell teljesítményét a tanító és a validációs adathalmazon, ahogy a tanító adathalmaz méretét növeljük. Ez segít megérteni, hogyan változik a modell teljesítménye az adathalmaz méretének növekedésével, és segít azonosítani a túlillesztés (overfitting) vagy alulillesztés (underfitting) problémáit.
+            </p>
+            <p class="verbatim-p"><strong>Két fő típusa van:</strong></p>
+            <p class="verbatim-p">- Train Learning Curve: A modell teljesítményének alakulása a tanító adathalmazon.</p>
+            <p class="verbatim-p">- Validation Learning Curve: A modell teljesítményének alakulása a validációs adathalmazon.</p>
+
+            <p class="verbatim-p"><strong>Ökölszabályok a méret meghatározására (indulásnak)</strong></p>
+            <p class="verbatim-p">Ha a nulláról indulsz, és nincs még görbéd, ezeket az irányszámokat szokták követni:</p>
+            <ul class="verbatim-ul">
+              <li><strong>A "10-es szabály":</strong> A tanító adatbázis mérete legyen legalább <strong>10-szerese</strong> a modell paramétereinek (súlyainak). Ez hagyományos gépi tanulásnál működik, mély neurális hálóknál (ahol millió paraméter van) ez gyakran teljesíthetetlen, ott más szabályok érvényesek.</li>
+              <li>
+                <strong>Osztályozásnál (Classification):</strong>
+                <ul class="verbatim-ul">
+                  <li><em>Egyszerű feladat:</em> Min. <strong>50-100</strong> példa kategóriánként.</li>
+                  <li><em>Közepes feladat:</em> <strong>1,000 - 5,000</strong> példa kategóriánként.</li>
+                  <li><em>Emberi szintű teljesítmény (pl. képfelismerés):</em> <strong>10,000+</strong> példa kategóriánként.</li>
+                </ul>
+              </li>
+            </ul>
+
+            <p class="verbatim-p">Tanulási Görbék Elemei</p>
+            <p class="verbatim-p">1. X Tengely: A tanító adathalmaz mérete (az adatpontok száma).</p>
+            <p class="verbatim-p">2. Y Tengely: A teljesítménymutató (pl. veszteség vagy pontosság).</p>
+            <p class="verbatim-p">3. Train Curve: A modell teljesítménye a tanító adathalmazon.</p>
+            <p class="verbatim-p">4. Validation Curve: A modell teljesítménye a validációs adathalmazon.</p>
+
+            <p class="verbatim-p">Tanulási Görbék Készítése</p>
+            <p class="verbatim-p"><strong>A tanulási görbék készítéséhez az alábbi lépések szükségesek:</strong></p>
+            <p class="verbatim-p">1. Adatok Felosztása: Az adathalmaz felosztása tanító, validációs és teszt adathalmazokra.</p>
+            <p class="verbatim-p">2. Teljesítmény Mérése: A veszteség és pontosság mérése mind a tanító, mind a validációs adathalmazon.</p>
+            <p class="verbatim-p">3. Ábrázolás: Az eredmények ábrázolása a tanulási görbéken.</p>
+
+            <p class="verbatim-p">Tanulási Görbék Értelmezése</p>
+            <p class="verbatim-p"><strong>1. Túlillesztés (Overfitting):</strong></p>
+            <p class="verbatim-p">- Jelenség: A tanulási görbén a tanító adathalmazon mért teljesítmény lényegesen jobb, mint a validációs adathalmazon mért teljesítmény.</p>
+            <p class="verbatim-p">- Megoldás: Több adat gyűjtése, regularizáció alkalmazása, vagy egyszerűbb modell választása.</p>
+
+            <p class="verbatim-p"><strong>2. Alulillesztés (Underfitting):</strong></p>
+            <p class="verbatim-p">- Jelenség: A tanulási görbén mind a tanító, mind a validációs adathalmazon mért teljesítmény gyenge, és nem javul az adathalmaz méretének növekedésével.</p>
+            <p class="verbatim-p">- Megoldás: Bonyolultabb modell választása, több jellemző (feature) hozzáadása, tanulási ráta növelése.</p>
+
+            <p class="verbatim-p"><strong>3. Jó Illeszkedés:</strong></p>
+            <p class="verbatim-p">- Jelenség: A tanulási görbén a tanító és validációs teljesítmény közel van egymáshoz, és javul az adathalmaz méretének növekedésével.</p>
+            <p class="verbatim-p">- Megoldás: Elegendő adat esetén a modell jó teljesítményt mutat, folytatható a modell finomhangolása.</p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Mikor éri meg több adatot gyűjteni?</h3>
+            <p>
+              A tanulási görbe a gépitanulás-mérnök iránytűje: megspórolja, hogy feleslegesen hónapokig adatot gyűjts, amikor valójában a modell gyenge!
+            </p>
+            <ul>
+              <li><strong>Alulillesztés (High Bias):</strong> A két görbe hamar összeér egy <em>magas</em> hibaszinten. Itt a több adat nem segít – erősebb modell vagy jobb jellemzők kellenek!</li>
+              <li><strong>Túlillesztés (High Variance):</strong> A tanítási hiba szinte 0, de a validációs hiba magasan marad (nagy rés van köztük). Itt <strong>segít a több adat</strong>, vagy a regularizáció!</li>
+            </ul>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Tanulási görbék összehasonlítása (Train vs. Validation)</strong>
+                <small>Válts a három diagnosztikai eset között!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-t4-s2-mode="good">Jó illeszkedés</button>
+                <button class="btn-chip" data-t4-s2-mode="bias">High Bias (Alulillesztés)</button>
+                <button class="btn-chip" data-t4-s2-mode="variance">High Variance (Túlillesztés)</button>
+                <button class="btn-play" id="t4-s2-play">Szünet</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t4-s2" width="600" height="340"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t4-s2-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T4 SEC 3: HIBAMÉRÉS, KIEGYENLÍTETLEN OSZTÁLYOK, REGULARIZÁCIÓ -->
+    <section id="t4-sec-3" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (3–5. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">3. Hibamérés, kiegyenlítetlen osztályok és regularizáció</h2>
+
+            <p class="verbatim-p"><u><strong>Hibamértékek és Teljesítménymutatók</strong></u></p>
+            <p class="verbatim-p">A modell teljesítményének értékeléséhez különböző hibamértékeket és mutatókat használunk:</p>
+            <p class="verbatim-p">- <strong>Loss Function (Veszteségfüggvény):</strong> A modell hibáját méri. Példák: MSE (Mean Squared Error), Cross-Entropy Loss.</p>
+            <p class="verbatim-p">- <strong>Accuracy (Pontosság):</strong> A helyesen besorolt minták aránya az összes minta számához viszonyítva.</p>
+            <p class="verbatim-p">- <strong>Precision, Recall, F1 Score:</strong> Ezek a mutatók különösen fontosak kiegyensúlyozatlan adathalmazok esetén.</p>
+
+            <ul class="verbatim-ul">
+              <li>
+                <strong>Pontosság (accuracy):</strong>
+                <div class="formula-box" style="text-align:center;">
+                  <span class="math">Acc = <span class="frac"><span class="num"><i>TP</i> + <i>TN</i></span><span class="den"><i>TP</i> + <i>TN</i> + <i>FP</i> + <i>FN</i></span></span></span>
+                </div>
+              </li>
+              <li>
+                <strong>Precízió, Recall, F1-score:</strong>
+                <div class="formula-box" style="text-align:center;">
+                  <span class="math">Precision = <span class="frac"><span class="num"><i>TP</i></span><span class="den"><i>TP</i> + <i>FP</i></span></span></span><br />
+                  <span class="math" style="display:inline-block;margin-top:6px;">Recall = <span class="frac"><span class="num"><i>TP</i></span><span class="den"><i>TP</i> + <i>FN</i></span></span></span><br />
+                  <span class="math" style="display:inline-block;margin-top:6px;"><i>F</i><sub>1</sub> = 2 · <span class="frac"><span class="num">Precision · Recall</span><span class="den">Precision + Recall</span></span></span>
+                </div>
+              </li>
+              <li><strong>ROC görbe (Receiving Operating Characteristic) és AUC (Area Under Curve):</strong> a <strong>TPR</strong> (true positive rate - y) és <strong>FPR</strong> (false positive rate - x) függvényében.</li>
+              <li>
+                <strong>Konfúziós Mátrix (Confusion Matrix)</strong><br />
+                A konfúziós mátrix segít vizualizálni és megérteni a klasszifikációs modell teljesítményét különböző osztályok esetén. Négy fő eleme van:<br />
+                - True Positive (TP)<br />
+                - True Negative (TN)<br />
+                - False Positive (FP)<br />
+                - False Negative (FN)
+                <table class="cm-table">
+                  <thead>
+                    <tr><th></th><th>Actually Positive (1)</th><th>Actually Negative (0)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th>Predicted Positive (1)</th><td class="cm-tp">True Positives (TPs)</td><td class="cm-fp">False Positives (FPs)</td></tr>
+                    <tr><th>Predicted Negative (0)</th><td class="cm-fn">False Negatives (FNs)</td><td class="cm-tn">True Negatives (TNs)</td></tr>
+                  </tbody>
+                </table>
+              </li>
+              <li>
+                <strong>Keresztvalidáció (Cross-Validation)</strong><br />
+                A keresztvalidáció egy módszer az adathalmaz többszöri felosztására és a modell több részhalmazon való tesztelésére. A leggyakoribb módszer az <strong>k-fold cross-validation</strong>, ahol az adathalmazt k részre osztjuk, és minden egyes részt egyszer validációs adathalmazként használunk, míg a többi részt tanító adathalmazként.
+              </li>
+            </ul>
+
+            <p class="verbatim-p"><u><strong>Kiegyenlítetlen osztályok kezelése:</strong></u></p>
+            <p class="verbatim-p"><strong>1. Mintavételi Technikák:</strong></p>
+            <p class="verbatim-p">- Túlmintavételezés (Oversampling): A kisebbségi osztály példányainak másolása vagy szintetikus adatok generálása (pl. SMOTE - Synthetic Minority Over-sampling Technique).</p>
+            <p class="verbatim-p">- Alminta-vételezés (Undersampling): A többségi osztály példányainak csökkentése, hogy kiegyenlítse az osztályokat.</p>
+            <p class="verbatim-p"><strong>2. Súlyozott Veszteségfüggvények:</strong></p>
+            <p class="verbatim-p">- A veszteségfüggvény módosítása úgy, hogy a kisebbségi osztályok nagyobb súlyt kapjanak, így kompenzálva az osztályegyensúly hiányát.</p>
+            <ul class="verbatim-ul">
+              <li>
+                <strong>Osztály-súlyozás:</strong> a kisebbségi osztály hibáját nagyobb súllyal büntetjük.
+                <div class="formula-box" style="text-align:center;">
+                  <span class="math"><i>L</i> = −∑ <i>w</i><sub><i>y</i><sub><i>i</i></sub></sub> log <i>p</i>(<i>y</i><sub><i>i</i></sub> | <i>x</i><sub><i>i</i></sub>), &nbsp; <i>w</i><sub><i>y</i><sub><i>i</i></sub></sub> ∝ <span class="frac"><span class="num">1</span><span class="den">osztály gyakorisága</span></span></span>
+                </div>
+              </li>
+              <li>
+                <strong>(Példa) Focal loss</strong> (különösen hasznos extrém imbalance esetén): a könnyű példákat kevésbé bünteti, a nehezeket jobban.
+                <div class="formula-box" style="text-align:center;">
+                  <span class="math"><i>FL</i> = −(1 − <i>p</i><sub><i>y</i></sub>)<sup><i>γ</i></sup> log(<i>p</i><sub><i>y</i></sub>)</span>
+                </div>
+              </li>
+            </ul>
+            <p class="verbatim-p"><strong>3. Osztály Specifikus Súlyok:</strong></p>
+            <p class="verbatim-p">- Néhány algoritmus (pl. a sklearn-ben a `class_weight` paraméter) lehetőséget biztosít az osztályok súlyozására.</p>
+            <p class="verbatim-p"><strong>4. Adat Augmentáció:</strong></p>
+            <p class="verbatim-p">- Új adatok generálása a meglévő adatok módosításával, hogy növelje a kisebbségi osztály példányainak számát.</p>
+            <p class="verbatim-p"><strong>5. Ensemble Módszerek:</strong></p>
+            <p class="verbatim-p">- Több modell kombinálása, például Bagging vagy Boosting technikák használatával, amelyek javíthatják a kisebbségi osztály felismerését.</p>
+
+            <p class="verbatim-p"><strong>Regularizációs Technika</strong></p>
+            <p class="verbatim-p">A regularizáció segít csökkenteni a túlillesztést azáltal, hogy büntetést alkalmaz a modell bonyolultságára. Két gyakori módszer:</p>
+            <p class="verbatim-p"><strong>- L1 Regularization (Lasso)</strong></p>
+            <p class="verbatim-p"><strong>- L2 Regularization (Ridge)</strong></p>
+
+            <p class="verbatim-p"><strong>Korai Megállítás (Early Stopping)</strong></p>
+            <p class="verbatim-p">Az early stopping egy technika, amely megállítja a tanítást, ha a validációs hiba nem javul egy bizonyos számú iteráció után. Ez segít megelőzni a túlillesztést.</p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Miért csap be az Accuracy ritka eseteknél?</h3>
+            <p>
+              Ha 1000 tranzakcióból csak 10 csalás (1%), egy buta modell, amely mindenre azt mondja, hogy „nem csalás”, <strong>99%-os Accuracy-t</strong> ér el – mégis teljesen használhatatlan!
+            </p>
+            <p>
+              Ezért nézzük a <strong>Precision</strong>-t (a pozitívnak mondott esetek hány százaléka tényleg az?) és a <strong>Recall</strong>-t (a valódi pozitívak hány százalékát találtuk meg?), valamint a kettő harmonikus közepét, az <strong>F₁-score</strong>-t. A küszöbérték tologatásával az <strong>ROC görbén</strong> látható a találati arány és a téves riasztások közötti kompromisszum.
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Küszöbérték, Konfúziós mátrix &amp; ROC-görbe labor</strong>
+                <small>Húzd a döntési küszöböt és figyeld a TP/FP/FN/TN és a ROC-pont mozgását!</small>
+              </div>
+            </div>
+            <div class="slider-row">
+              <label>Döntési küszöb: <strong id="t4-s3-thresh-val">0.50</strong></label>
+              <input type="range" id="t4-s3-thresh" min="0.05" max="0.95" step="0.02" value="0.50" />
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t4-s3" width="600" height="360"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t4-s3-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T4 SEC 4: SVM & MAGFÜGGVÉNYEK -->
+    <section id="t4-sec-4" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (5–6. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">4. Támasztóvektor-gépek (SVM) és Magfüggvények (Kernel Functions)</h2>
+            <p class="verbatim-p">
+              <u><strong>Támasztóvektor-gépek (Support Vector Machines, SVM) és Magfüggvények (Kernel Functions) Alkalmazása</strong></u>
+            </p>
+            <p class="verbatim-p">
+              A támasztóvektor-gépek (SVM) egy népszerű gépi tanulási algoritmus, amelyet elsősorban osztályozási problémák megoldására használnak, de alkalmasak regressziós problémák kezelésére is. Az SVM egyik legnagyobb előnye, hogy jól kezelhető nagy dimenziós térben is, különösen akkor, ha a magfüggvények (kernel functions) segítségével nemlineáris adatokat is lineárisan elválaszthatóvá tud tenni.
+            </p>
+
+            <p class="verbatim-p"><strong>Támasztóvektor-gépek Alapjai</strong></p>
+            <p class="verbatim-p">Alapfogalmak</p>
+            <p class="verbatim-p">1. Támasztóvektorok: Azok az adatok, amelyek legközelebb vannak az elválasztó hiper síkhoz és meghatározzák azt.</p>
+            <p class="verbatim-p">2. Hipersík: Az a sík, amely elválasztja az osztályokat a bemeneti térben. Cél, hogy maximalizáljuk az elválasztó sík és a legközelebbi adatpontok közötti távolságot (margin).</p>
+
+            <p class="verbatim-p"><strong>Lineáris SVM</strong></p>
+            <p class="verbatim-p">
+              A lineáris SVM célja, hogy megtalálja azt a hiper síkot, amely a lehető legnagyobb margint biztosítja a két osztály között. A margin maximalizálása érdekében egy optimalizációs problémát oldunk meg
+            </p>
+
+            <p class="verbatim-p"><strong>Magfüggvények (Kernel Functions)</strong></p>
+            <p class="verbatim-p">
+              A magfüggvények lehetővé teszik az SVM számára, hogy nemlineáris elválasztást valósítson meg azáltal, hogy a bemeneti adatokat egy magasabb dimenziós térbe képezi le, ahol azok lineárisan elválaszthatóak lesznek.
+            </p>
+            <p class="verbatim-p">Hipotézisfüggvény:</p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math"><i>h</i><sub><i>θ</i></sub>(<i>x</i>) = sign(<i>θ</i><sup>T</sup> <i>x</i> + <i>b</i>)</span>
+            </div>
+            <p class="verbatim-p">
+              ahol:<br />
+              <strong><i>θ</i>:</strong> a súlyvektor, amely a döntési határt meghatározza,<br />
+              <strong>b:</strong> az eltolási paraméter,
+            </p>
+            <p class="verbatim-p">Az SVM költségfüggvénye a margin maximalizálása és a hibák minimalizálása között keres egyensúlyt:</p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math">J(<i>θ</i>) = <span class="frac"><span class="num">1</span><span class="den">2</span></span> ||<i>θ</i>||<sup>2</sup> + <i>C</i> ∑<sub><i>i</i>=1</sub><sup><i>m</i></sup> max(0, 1 − <i>y</i><sub><i>i</i></sub>(<i>θ</i><sup>T</sup> <i>x</i><sub><i>i</i></sub>))</span>
+            </div>
+
+            <p class="verbatim-p"><strong>Gyakori Magfüggvények</strong></p>
+            <p class="verbatim-p"><strong>1. Lineáris Mag (Linear Kernel):</strong></p>
+            <p class="verbatim-p">- Egyszerű és gyors, de csak lineárisan elválasztható adatok esetén működik jól.</p>
+            <p class="verbatim-p"><strong>2. Polinomiális Mag (Polynomial Kernel):</strong></p>
+            <p class="verbatim-p">- Képes bonyolultabb, polinomiális elválasztást megvalósítani.</p>
+            <p class="verbatim-p"><strong>3. RBF Mag (Radial Basis Function, vagy Gauss Kernel):</strong></p>
+            <p class="verbatim-p">- A legtöbbet használt kernel, amely a távolságok exponenciális függvénye alapján számítja az új jellemzőket:</p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math">K(<i>x</i>, <i>l</i>) = exp (− <span class="frac"><span class="num">||<i>x</i> − <i>l</i>||<sup>2</sup></span><span class="den">2<i>σ</i><sup>2</sup></span></span>)</span>
+            </div>
+            <p class="verbatim-p"><strong>4. Sigmoid Mag:</strong></p>
+            <p class="verbatim-p">- Hasonló a neurális hálózatok aktivációs függvényeihez.</p>
+
+            <p class="verbatim-p">Megjegyzések</p>
+            <p class="verbatim-p">1. Adatok Felkészítése: Az adatok standardizálása fontos az SVM teljesítményének optimalizálásához, különösen a nem lineáris magfüggvények esetén.</p>
+            <p class="verbatim-p">2. Magválasztás: A magfüggvény megválasztása a probléma típusától és az adatok természetétől függ. Érdemes több magot kipróbálni és összehasonlítani a teljesítményüket.</p>
+            <p class="verbatim-p">3. Hiperparaméterek: A magfüggvényeknek (pl. RBF gamma paramétere) lehetnek további hiperparaméterei, amelyeket keresztvalidációval optimalizálhatunk.</p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>A lehető legszélesebb „utca” és a kernel-trükk</h3>
+            <p>
+              Képzeld el, hogy két csoport közé kell egy utat festened: az SVM azt a középső elválasztó vonalat keresi, amely mellett a <strong>legszélesebb a biztonsági sáv (margin)</strong>. Az út szélén álló legközelebbi pontok a <strong>támasztóvektorok</strong> – ha bármelyik távolabbi pontot elmozdítod, a határ meg sem moccan!
+            </p>
+            <p>
+              Ha a két osztály körkörösen egymásba ágyazódik, egyenes nem választhatja szét őket. Az <strong>RBF kernel</strong> azonban hasonlósági „hegyeket” épít a pontok fölé, így magasabb dimenzióban egyetlen síkkal szétvághatók!
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>SVM: Maximális margin (támasztóvektorok) vs. RBF Kernel</strong>
+                <small>Válts lineáris és RBF mód között, majd állítsd a σ szélességet!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-t4-s4-mode="linear">Lineáris Margin</button>
+                <button class="btn-chip" data-t4-s4-mode="rbf">RBF Kernel</button>
+              </div>
+            </div>
+            <div class="slider-row">
+              <label>RBF szélesség (σ): <strong id="t4-s4-sigma-val">0.65</strong></label>
+              <input type="range" id="t4-s4-sigma" min="0.25" max="1.4" step="0.05" value="0.65" disabled />
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t4-s4" width="600" height="360"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t4-s4-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T4 SEC 5: KLASZTEREZÉS ÉS KLASZTEREK SZÁMA -->
+    <section id="t4-sec-5" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (6–7. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">5. Klaszterezés és a klaszterek számának meghatározása</h2>
+            <p class="verbatim-p"><u><strong>Klaszterezés</strong></u></p>
+            <p class="verbatim-p">
+              A klaszterezés egy nem felügyelet tanulási módszer, amelynek célja az adatok csoportosítása úgy, hogy a csoportokon belül található adatok hasonlóak legyenek, míg a különböző csoportok (klaszterek) közötti különbségek nagyok legyenek. A klaszterezés számos alkalmazási területtel rendelkezik, mint például az ügyfél szegmentáció, képfeldolgozás, piac szegmentáció és anomália detekció.
+            </p>
+            <p class="verbatim-p">Klaszterezési Algoritmusok</p>
+
+            <p class="verbatim-p"><strong>1. K-Means Klaszterezés</strong></p>
+            <p class="verbatim-p">A K-Means az egyik legismertebb és leggyakrabban használt klaszterezési algoritmus.</p>
+            <p class="verbatim-p">Alapelvek:</p>
+            <p class="verbatim-p">- A klaszterközéppontokat (centroidokat) iteratívan frissítjük úgy, hogy minimalizáljuk a klasztereken belüli távolságokat.</p>
+            <p class="verbatim-p">- Előre meg kell adni a klaszterek számát (k).</p>
+            <p class="verbatim-p">Lépések:</p>
+            <p class="verbatim-p">1. Válasszunk ki k középpontot véletlenszerűen.</p>
+            <p class="verbatim-p">2. Rendeljük az adatpontokat a legközelebbi középponthoz.</p>
+            <p class="verbatim-p">3. Számítsuk ki újra a középpontokat.</p>
+            <p class="verbatim-p">4. Ismételjük a 2. és 3. lépéseket, amíg a középpontok már nem változnak jelentősen.</p>
+
+            <p class="verbatim-p"><strong>2. Hierarchikus Klaszterezés</strong></p>
+            <p class="verbatim-p">A hierarchikus klaszterezés egy másik népszerű módszer, amely két fő típussal rendelkezik: agglomeratív és osztályozó.</p>
+            <ul class="verbatim-ul">
+              <li>
+                <strong>Agglomeratív (Bottom-Up):</strong><br />
+                - Minden adatpontot külön klaszterként kezdünk.<br />
+                - Iteratívan egyesítjük a legközelebbi klasztereket, amíg el nem érünk egy előre meghatározott klaszterszámot vagy távolságot.
+              </li>
+              <li>
+                <strong>Osztályozó (Top-Down):</strong><br />
+                - Kezdjük az összes adatponttal egyetlen klaszterben.<br />
+                - Iteratívan osztjuk fel a klasztert, amíg el nem érjük a kívánt klaszterszámot.
+              </li>
+            </ul>
+
+            <p class="verbatim-p"><strong>3. DBSCAN (Density-Based Spatial Clustering of Applications with Noise)</strong></p>
+            <p class="verbatim-p">A DBSCAN egy sűrűség-alapú klaszterezési módszer, amely különösen jól működik nemlineáris klaszterek és zajos adatok esetén.</p>
+            <p class="verbatim-p">Alapelvek:</p>
+            <p class="verbatim-p">- Egy klaszter minden pontja egy másik pont sűrűségének szomszédságában található.</p>
+            <p class="verbatim-p">- Két fő paraméter: eps (a szomszédsági sugár) és min_samples (a klaszterbe kerüléshez szükséges minimális pontok száma).</p>
+
+            <p class="verbatim-p" style="margin-top:14px;"><u><strong>Klaszterek Számának Meghatározása</strong></u></p>
+            <p class="verbatim-p">
+              A klaszterek számának meghatározása kritikus lépés a klaszterezési feladatok során, különösen a K-Means algoritmus esetében, ahol a klaszterek számát előre meg kell adni.
+            </p>
+            <p class="verbatim-p"><strong>1. Könyökgörbe Módszer (Elbow Method)</strong></p>
+            <p class="verbatim-p">
+              A könyökgörbe módszer azon alapul, hogy a klaszterek számának növekedésével a klasztereken belüli átlagos távolságok csökkennek. Az optimális klaszterszám az, ahol a görbe jelentősen megtörik (könyök).
+            </p>
+            <p class="verbatim-p">Lépések:</p>
+            <p class="verbatim-p">1. Számítsuk ki a K-Means modell összesített hibáját (SSE) különböző klaszterszámok esetén.</p>
+            <p class="verbatim-p">2. Ábrázoljuk a SSE értékeket a klaszterszám függvényében.</p>
+            <p class="verbatim-p">3. Az optimális klaszterszám a "könyöknél" található, ahol az SSE csökkenése jelentősen lelassul.</p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Hogyan találja meg a K-Means a csoportokat, és mennyi az ideális k?</h3>
+            <p>
+              A K-Means két egyszerű lépést ismételget: <em>(1)</em> minden pont odaáll a legközelebbi zászlóhoz (centroidhoz), <em>(2)</em> minden zászló besétál a hozzá tartozó pontok súlypontjába. Addig megy, amíg a zászlók már nem mozdulnak!
+            </p>
+            <p>
+              Ha előre nem tudjuk, hány csoport van, lefuttatjuk `k = 1, 2, 3, 4, 5`-re, és megnézzük az <strong>SSE hibát</strong>: ott van az igazi klaszterszám, ahol a görbe hirtelen „megtörik” (könyökgörbe)!
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>K-Means iterációk &amp; Könyökgörbe (Elbow Method)</strong>
+                <small>Lépkedj a centroidokkal, vagy nézd meg a könyökpontot!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-t4-s5-mode="kmeans">K-Means</button>
+                <button class="btn-chip" data-t4-s5-mode="elbow">Könyökgörbe (SSE)</button>
+                <button class="btn-chip" data-t4-s5-k="2">k=2</button>
+                <button class="btn-chip active" data-t4-s5-k="3">k=3</button>
+                <button class="btn-chip" data-t4-s5-k="4">k=4</button>
+                <button class="btn-step" id="t4-s5-step">1 lépés</button>
+                <button class="btn-step" id="t4-s5-reset">Újra</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t4-s5" width="600" height="360"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t4-s5-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T4 SEC 6: DIMENZIÓCSÖKKENTÉS -->
+    <section id="t4-sec-6" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (8. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">6. Dimenziócsökkentés</h2>
+            <p class="verbatim-p"><u><strong>Dimenziócsökkentés</strong></u></p>
+            <p class="verbatim-p">
+              A dimenziócsökkentés egy olyan technika, amely az adatok jellemzőinek (feature) számát csökkenti, miközben megőrzi az adatok lényeges információtartalmát. Ennek célja az adatok feldolgozási idejének csökkentése, a vizualizáció megkönnyítése és a túltanulás (overfitting) elkerülése.
+            </p>
+            <p class="verbatim-p"><strong>1. Főkomponens-analízis (Principal Component Analysis, PCA)</strong></p>
+            <p class="verbatim-p">
+              A PCA egy lineáris módszer, amely az adatokat olyan irányokba transzformálja, amelyek mentén a legnagyobb variancia figyelhető meg. Ezeket az irányokat főkomponenseknek nevezzük.
+            </p>
+            <p class="verbatim-p">Lépések:</p>
+            <p class="verbatim-p">1. Az adatok középpontba helyezése (mean centering). <span class="math"><i>x</i>′ = <span class="frac"><span class="num"><i>x</i> − <i>μ</i></span><span class="den"><i>σ</i></span></span></span></p>
+            <p class="verbatim-p">2. A kovarianciamátrix kiszámítása. (változók közötti lineáris kapcsolatok több dimenziós adathalmazban) <span class="math">∑ = <span class="frac"><span class="num">1</span><span class="den"><i>m</i></span></span> ∑<sub><i>i</i>=1</sub><sup><i>m</i></sup> (<i>x</i><sup>(<i>i</i>)</sup>)(<i>x</i><sup>(<i>i</i>)</sup>)<sup>T</sup></span></p>
+            <p class="verbatim-p">3. A kovarianciamátrix sajátvektorainak és sajátértékeinek meghatározása.</p>
+            <p class="verbatim-p">4. Az adatok transzformálása a sajátvektorok mentén.</p>
+
+            <p class="verbatim-p"><strong>2. LDA (Linear Discriminant Analysis)</strong></p>
+            <p class="verbatim-p">
+              Az LDA egy felügyelt tanulási módszer, amely a jellemzők közötti varianciát maximalizálja az osztályok között, miközben minimalizálja az osztályokon belüli varianciát.
+            </p>
+            <p class="verbatim-p">Alkalmazás: Osztályozási feladatoknál használják a dimenziók csökkentésére és az osztályok jobb elkülönítésére.</p>
+
+            <p class="verbatim-p"><strong>3. Autoencoders</strong></p>
+            <p class="verbatim-p">
+              Az autoencoderek neurális hálózatok, amelyek az adatokat egy szűkebb rejtett rétegbe kódolják, majd visszaállítják az eredeti dimenzióba. Az autoencoderek megtanulják a lényeges jellemzők kódolását, így csökkentett dimenziójú reprezentációt biztosítanak.
+            </p>
+            <p class="verbatim-p">Alkalmazás: Komplex és nemlineáris adatok dimenziócsökkentésére.</p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>PCA vs. LDA vs. Autoencoder – mikor melyiket?</h3>
+            <ul>
+              <li><strong>PCA:</strong> Nem nézi az osztálycímkéket – egyszerűen a legnagyobb szórás irányába vetít (lineáris).</li>
+              <li><strong>LDA:</strong> Nézi a címkéket is, így olyan irányba vetít, ahol az osztályok a legjobban szétválnak egymástól.</li>
+              <li><strong>Autoencoder:</strong> Egy „homokóra” alakú neurális háló, amely átpréseli az adatot egy szűk középső rétegen (<span class="math"><i>z</i></span>), és megtanulja abból visszaállítani az eredetit – így <em>nemlineáris</em> összefüggéseket is tömörít!</li>
+            </ul>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Autoencoder szűk réteg &amp; PCA vs. LDA összehasonlítás</strong>
+                <small>Válts az Autoencoder és a PCA/LDA nézet között!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-t4-s6-mode="autoencoder">Autoencoder</button>
+                <button class="btn-chip" data-t4-s6-mode="pca_lda">PCA vs. LDA</button>
+                <button class="btn-play" id="t4-s6-play">Szünet</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t4-s6" width="600" height="350"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t4-s6-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T4 SEC 7: ANOMÁLIADETEKTÁLÁS -->
+    <section id="t4-sec-7" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (8. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">7. Anomáliadetektálás Normális Eloszlással</h2>
+            <p class="verbatim-p"><u><strong>Anomáliadetektálás Normális Eloszlással</strong></u></p>
+            <p class="verbatim-p">
+              Az anomáliadetektálás célja, hogy azonosítsa az adatpontokat, amelyek jelentősen eltérnek a normális viselkedéstől.
+            </p>
+            <p class="verbatim-p">Normális Eloszlás</p>
+            <p class="verbatim-p">
+              A normális eloszlás (más néven Gauss-eloszlás) egy valószínűségi eloszlás, amely szimmetrikus a középérték körül, és harang alakú görbével rendelkezik. Sok természetes jelenség követi a normális eloszlást, ezért gyakran használják az anomáliadetektálás során is.
+            </p>
+            <p class="verbatim-p">Lépések az Anomáliák Detektálására Normális Eloszlással</p>
+            <p class="verbatim-p">1. Adatok Standardizálása: Az adatokat át kell alakítani úgy, hogy az átlaguk 0 és a szórásuk 1 legyen.</p>
+            <p class="verbatim-p">2. Z-Pontszám Számítása: A z-pontszám azt méri, hogy egy adatpont hány szórásnyira van az átlagtól.</p>
+            <p class="verbatim-p">3. Anomáliák Azonosítása: Azokat az adatpontokat, amelyek z-pontszáma egy bizonyos küszöbértéket meghalad (pl. abszolút értékben 3), anomáliának tekintjük.</p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Hogyan szűrjük ki a kiugró értékeket a 3σ-szabállyal?</h3>
+            <p>
+              Standardizálás (<span class="math"><i>z</i> = (<i>x</i> − <i>μ</i>) / <i>σ</i></span>) után minden adatpontnál egyetlen szám mondja meg, mennyire „szokatlan”: normális eloszlásnál az adatok <strong>99,7%-a</strong> a <span class="math">[−3, +3]</span> tartományba esik. Ami azon kívül van (<span class="math">|<i>z</i>| &gt; 3</span>), az nagyon valószínű, hogy hiba, csalás vagy meghibásodás (anomália)!
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Z-pontszám alapú anomáliadetektáló</strong>
+                <small>Állítsd a z-küszöböt, és kattints a tengelyre új pontok hozzáadásához!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-step" id="t4-s7-reset">Alapadatok</button>
+              </div>
+            </div>
+            <div class="slider-row">
+              <label>Küszöb (|z| &gt; k): <strong id="t4-s7-z-val">3.0</strong></label>
+              <input type="range" id="t4-s7-z" min="1.5" max="3.5" step="0.1" value="3.0" />
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t4-s7" width="600" height="350"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t4-s7-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T4 SEC 8: AJÁNLÓRENDSZEREK -->
+    <section id="t4-sec-8" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (9–10. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">8. Ajánlórendszerek, Tartalom-alapú ajánlás és Kollaboratív szűrés</h2>
+            <p class="verbatim-p"><u><strong>Ajánlórendszerek</strong></u></p>
+            <p class="verbatim-p">
+              Az ajánlórendszerek olyan eszközök, amelyek célja, hogy személyre szabott ajánlásokat nyújtsanak a felhasználóknak. Az ajánlórendszerek széles körben használatosak az e-kereskedelemben, a streaming szolgáltatásoknál, a közösségi médiában és sok más területen.
+            </p>
+            <p class="verbatim-p">
+              Az ajánló rendszer alapmodellje a felhasználói preferenciák (<span class="math"><i>θ</i></span>) és a termékek tulajdonságai (<span class="math"><i>x</i></span>) közötti kapcsolat modellezése.
+            </p>
+            <p class="verbatim-p">Predikciós függvény:</p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math"><i>ŷ</i><sub>(<i>i</i>,<i>j</i>)</sub> = <i>θ</i><sup>(<i>j</i>)T</sup> <i>x</i><sup>(<i>i</i>)</sup></span>
+            </div>
+            <p class="verbatim-p">ahol:</p>
+            <ul class="verbatim-ul">
+              <li><span class="math"><i>θ</i><sup>(<i>j</i>)</sup></span>: a j-edik felhasználó preferenciavektora,</li>
+              <li><span class="math"><i>x</i><sup>(<i>i</i>)</sup></span>: az i-edik termék jellemzővektora</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>a. Hibafüggvény abban az esetben, ha az X-ek adottak.</strong></p>
+            <p class="verbatim-p">Ha a termékjellemzők (x) rögzítettek, akkor a hibafüggvény:</p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math"><i>J</i>(<i>θ</i>) = <span class="frac"><span class="num">1</span><span class="den">2</span></span> ∑<sub>(<i>i</i>,<i>j</i>):<i>r</i>(<i>i</i>,<i>j</i>)=1</sub> (<i>θ</i><sup>(<i>j</i>)T</sup> <i>x</i><sup>(<i>i</i>)</sup> − <i>y</i><sub>(<i>i</i>,<i>j</i>)</sub>)<sup>2</sup> + <span class="frac"><span class="num"><i>λ</i></span><span class="den">2</span></span> ∑<sub><i>j</i>=1</sub><sup><i>n</i><sub><i>u</i></sub></sup> ||<i>θ</i><sup>(<i>j</i>)</sup>||<sup>2</sup></span>
+            </div>
+            <p class="verbatim-p">ahol:</p>
+            <ul class="verbatim-ul">
+              <li><span class="math"><i>r</i>(<i>i</i>,<i>j</i>)=1</span>: jelzi a j-edik felhasználó értékelte az i-edik terméket,</li>
+              <li><span class="math"><i>λ</i></span>: regularizációs parameter</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>b. Hibafüggvény abban az esetben, ha a θ-k adottak.</strong></p>
+            <p class="verbatim-p">Ha a felhasználói preferenciák (<span class="math"><i>θ</i></span>) rögzítettek, akkor a hibafüggvény:</p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math"><i>J</i>(<i>x</i>) = <span class="frac"><span class="num">1</span><span class="den">2</span></span> ∑<sub>(<i>i</i>,<i>j</i>):<i>r</i>(<i>i</i>,<i>j</i>)=1</sub> (<i>θ</i><sup>(<i>j</i>)T</sup> <i>x</i><sup>(<i>i</i>)</sup> − <i>y</i><sub>(<i>i</i>,<i>j</i>)</sub>)<sup>2</sup> + <span class="frac"><span class="num"><i>λ</i></span><span class="den">2</span></span> ∑<sub><i>i</i>=1</sub><sup><i>n</i><sub><i>m</i></sub></sup> ||<i>x</i><sup>(<i>i</i>)</sup>||<sup>2</sup></span>
+            </div>
+            <p class="verbatim-p">ahol:</p>
+            <ul class="verbatim-ul">
+              <li><span class="math"><i>x</i><sup>(<i>i</i>)</sup></span>: a termékek jellemzővektora</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>c. A hibafüggvények egyesítése.</strong></p>
+            <p class="verbatim-p">Az ajánló rendszerek hibafüggvénye mind a felhasználói preferenciák, mind a termékjellemzők optimalizálását tartalmazza:</p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math"><i>J</i>(<i>x</i>, <i>θ</i>) = <span class="frac"><span class="num">1</span><span class="den">2</span></span> ∑<sub>(<i>i</i>,<i>j</i>):<i>r</i>(<i>i</i>,<i>j</i>)=1</sub> (<i>θ</i><sup>(<i>j</i>)T</sup> <i>x</i><sup>(<i>i</i>)</sup> − <i>y</i><sub>(<i>i</i>,<i>j</i>)</sub>)<sup>2</sup> + <span class="frac"><span class="num"><i>λ</i></span><span class="den">2</span></span> ( ∑<sub><i>j</i>=1</sub><sup><i>n</i><sub><i>u</i></sub></sup> ||<i>θ</i><sup>(<i>j</i>)</sup>||<sup>2</sup> + ∑<sub><i>i</i>=1</sub><sup><i>n</i><sub><i>m</i></sub></sup> ||<i>x</i><sup>(<i>i</i>)</sup>||<sup>2</sup> )</span>
+            </div>
+            <p class="verbatim-p">Ez a célfüggvény együttesen minimalizálja a felhasználói preferenciák és termékjellemzők hibáját</p>
+
+            <p class="verbatim-p"><strong>1. Tartalom-alapú Ajánlás</strong></p>
+            <p class="verbatim-p">
+              A tartalom-alapú ajánlás a felhasználó korábbi viselkedése és a tárgyak (termékek, filmek, cikkek stb.) jellemzői alapján működik. Az ajánlások olyan tárgyak, amelyek hasonló jellemzőkkel rendelkeznek, mint azokat, amelyeket a felhasználó korábban kedvelt vagy megtekintett.
+            </p>
+            <p class="verbatim-p">Lépések:</p>
+            <p class="verbatim-p">1. Jellemzők Kinyerése: A tárgyak jellemzőinek (feature) meghatározása.</p>
+            <p class="verbatim-p">2. Profil Készítése: A felhasználói profil létrehozása a korábbi interakciók alapján.</p>
+            <p class="verbatim-p">3. Hasonlóság Számítása: Hasonlóság mérése a felhasználó profilja és az új tárgyak között.</p>
+            <p class="verbatim-p">4. Ajánlások Generálása: A leginkább hasonló tárgyak ajánlása.</p>
+
+            <p class="verbatim-p"><strong>2. Kollaboratív Szűrés (Collaborative Filtering)</strong></p>
+            <p class="verbatim-p">
+              A kollaboratív szűrés az ajánlásokat a felhasználók közötti hasonlóság vagy a tárgyak közötti hasonlóság alapján készíti el, függetlenül a tárgyak konkrét jellemzőitől.
+            </p>
+            <p class="verbatim-p"><strong>a. Felhasználó-alapú Kollaboratív Szűrés</strong></p>
+            <p class="verbatim-p">Az ajánlások a hasonló ízlésű felhasználók viselkedése alapján készülnek.</p>
+            <p class="verbatim-p"><strong>b. Tárgy-alapú Kollaboratív Szűrés</strong></p>
+            <p class="verbatim-p">Az ajánlások a hasonló jellemzőkkel rendelkező tárgyak alapján készülnek.</p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Tartalom-alapú vs. Kollaboratív szűrés</h3>
+            <p>
+              <strong>Tartalom-alapú ajánlás:</strong> „Szeretted a Mátrixot (sci-fi, akció), ezért ajánlunk egy másik sci-fi akciófilmet.” Itt előre ismerjük a filmek jellemzőit (<span class="math"><i>x</i></span>), és ebből tanuljuk az ízlésedet (<span class="math"><i>θ</i></span>).
+            </p>
+            <p>
+              <strong>Kollaboratív szűrés:</strong> Nem is kell előre felcímkézni a filmeket! A rendszer <em>egyszerre</em> tanulja meg a felhasználók ízlését (<span class="math"><i>θ</i></span>) és a filmek rejtett jellemzőit (<span class="math"><i>x</i></span>) az eddigi értékelések mátrixából a <span class="math"><i>J</i>(<i>x</i>, <i>θ</i>)</span> optimalizálásával!
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Kollaboratív szűrés: J(x, θ) mátrixfaktorizáció élőben</strong>
+                <small>Nézd, ahogy az algoritmus kitalálja a hiányzó „?” csillagokat!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-play" id="t4-s8-play">Szünet</button>
+                <button class="btn-step" id="t4-s8-reset">Újra</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t4-s8" width="600" height="350"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t4-s8-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T4 SEC 9: MAP-REDUCE -->
+    <section id="t4-sec-9" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (10. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">9. Map-Reduce és Párhuzamosítás</h2>
+            <p class="verbatim-p"><u><strong>Map-Reduce és Párhuzamosítás</strong></u></p>
+            <p class="verbatim-p">
+              A Map-Reduce egy programozási modell és egy társult implementáció, amely lehetővé teszi a nagy adatkészletek párhuzamos feldolgozását elosztott számítási környezetben. A modell két fő lépésből áll: a `map` és a `reduce` lépésekből. Ezt a modellt széles körben használják a nagy adatfeldolgozási feladatoknál, mint például a keresőmotorok indexelése, nagy adatkészletek elemzése stb.
+            </p>
+            <p class="verbatim-p">Map-Reduce Modell</p>
+            <p class="verbatim-p"><strong>1. Map Lépés:</strong></p>
+            <p class="verbatim-p">- Az input adatok párhuzamosan feldolgozásra kerülnek, és kulcs-érték párokra transzformálódnak.</p>
+            <p class="verbatim-p">- Példa: Egy szövegfájl sorait szavakra bontjuk, és minden szóra egy (szó, 1) párt hozunk létre.</p>
+            <p class="verbatim-p"><strong>2. Shuffle and Sort:</strong></p>
+            <p class="verbatim-p">- A kulcs-érték párok csoportosításra kerülnek a kulcs alapján. Ez a lépés biztosítja, hogy az összes azonos kulcsú pár egy helyre kerüljön.</p>
+            <p class="verbatim-p"><strong>3. Reduce Lépés:</strong></p>
+            <p class="verbatim-p">- Az azonos kulcsú kulcs-érték párok összevonásra kerülnek, és egyetlen kimeneti értéket állítanak elő.</p>
+            <p class="verbatim-p">- Példa: Az (szó, 1) párokat összeadjuk, hogy megkapjuk az egyes szavak előfordulási számát.</p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Oszd meg és uralkodj sok gépen egyszerre!</h3>
+            <p>
+              Ha egy 10 terabájtos adathalmazon akarsz szószámolást vagy tanítást végezni, egyetlen gép lassú hozzá. A <strong>Map-Reduce</strong> szétosztja a sorokat 1000 gép között (<em>Map</em>: mindegyik felcímkézi a saját részét), majd szétválogatja az azonos kulcsokat azonos gépekre (<em>Shuffle &amp; Sort</em>), végül összesíti őket (<em>Reduce</em>).
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Map-Reduce adatfolyam animáció (Input → Map → Shuffle → Reduce)</strong>
+                <small>Kövesd végig a kulcs-érték párok útját a négy fázison át!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-play" id="t4-s9-play">Szünet</button>
+                <button class="btn-step" id="t4-s9-step">Következő fázis</button>
+                <button class="btn-step" id="t4-s9-reset">Újra</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t4-s9" width="600" height="320"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t4-s9-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <main id="main-t5" class="container">
+    <!-- INTRO / HERO -->
+    <section id="intro" class="hero-card section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">
+            Szó szerinti tétel (1/5. oldal)
+          </div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+<p class="eyebrow">5. TÉTEL • NUMERIKUS MÓDSZEREK ÉS OPTIMALIZÁLÁS</p>
+          <h1 class="thesis-title">
+            Többváltozós függvények feltétel nélküli és feltételes szélsőértéke. Gradiens módszerek, megbízhatósági tartomány, Newton- és kvázi-Newton-módszerek, konjugált gradiens, legkisebb négyzetek és sztochasztikus optimalizálás.
+          </h1>
+          <hr class="thesis-divider" />
+          <p class="verbatim-p">
+            Többváltozós függvények szélsőértékeinek meghatározása alapvető része a matematikának és az alkalmazott tudományoknak. A szélsőértékek lehetnek lokális vagy globális maximumok és minimumok, amelyek kulcsszerepet játszanak a mérnöki, gazdasági és gépi tanulási optimalizálási feladatok megoldásában.
+          </p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">
+            Áttekintés &amp; használati útmutató
+          </div>
+          <div class="explain-box">
+            <h3>Miről szól ez a tétel?</h3>
+            <p>
+              Képzeld el, hogy egy többdimenziós hegyvidéken sétálsz bekötött szemmel (csak a talpad alatti lejtést és görbületet érzed), és meg kell találnod a legmélyebb völgyet vagy a legmagasabb csúcsot. A tétel az ehhez szükséges <strong>analitikus feltételeket</strong> (1–2. pont) és <strong>numerikus iterációs algoritmusokat</strong> (3–9. pont) foglalja össze.
+            </p>
+            <div class="roadmap-grid">
+              <div class="roadmap-item"><strong>1–2.</strong> Analitikus alapok (Hess, Lagrange)</div>
+              <div class="roadmap-item"><strong>3–4.</strong> Elsőrendű &amp; Trust Region módszerek</div>
+              <div class="roadmap-item"><strong>5–7.</strong> Másodrendű &amp; konjugált irányok</div>
+              <div class="roadmap-item"><strong>8–9.</strong> Adatillesztés &amp; globális keresés</div>
+            </div>
+            <p class="tip-line">
+              <strong>Használat:</strong> Bal oldalon a PDF <em>szó szerinti</em> szövegét látod, jobb oldalon pedig az érthető magyarázatot és a hozzá tartozó <strong>élő, vezérelhető matematikai animációt</strong>. A felső sávban bekapcsolhatod a <em>Kikérdező módot</em> is!
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 1. FELTÉTEL NÉLKÜLI SZÉLSŐÉRTÉKEK -->
+    <section id="sec-1" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+<h2 class="sec-heading">1. Feltétel nélküli szélsőértékek</h2>
+          <p class="verbatim-p">
+            Feltétel nélküli szélsőérték-keresés esetén a cél egy <span class="math"><i>f</i> : ℝ<sup><i>n</i></sup> → ℝ</span> kétszer folytonosan differenciálható többváltozós függvény olyan pontjainak meghatározása, ahol a függvény lokális minimumot vagy maximumot vesz fel. A vizsgálat lépései:
+          </p>
+          <ol class="verbatim-ol">
+            <li>
+              <strong>Gradiens és Hess-mátrix számítása:</strong> Meghatározzuk a függvény elsőrendű parciális deriváltjaiból álló gradiensvektort (<span class="math">∇<i>f</i>(<i>x</i>)</span>), majd a másodrendű parciális deriváltakból álló szimmetrikus Hess-mátrixot (<span class="math"><i>H</i>(<i>x</i>)</span>).
+            </li>
+            <li>
+              <strong>Stacionárius pontok meghatározása (elsőrendű szükséges feltétel):</strong> Megoldjuk a <span class="math">∇<i>f</i>(<i>x</i>) = 0</span> egyenletrendszert. Azokat a pontokat, ahol a gradiens eltűnik, stacionárius (kritikus) pontoknak nevezzük.
+            </li>
+            <li>
+              <strong>A stacionárius pontok osztályozása (másodrendű feltétel):</strong> Megvizsgáljuk a <span class="math"><i>H</i>(<i>x</i><sup>*</sup>)</span> Hess-mátrix definitségét a stacionárius pontban:
+              <ul class="verbatim-ul">
+                <li>Ha <span class="math"><i>H</i>(<i>x</i><sup>*</sup>)</span> <strong>pozitív definit</strong> (minden sajátértéke pozitív), akkor <span class="math"><i>x</i><sup>*</sup></span> szigorú lokális <strong>minimumhely</strong>.</li>
+                <li>Ha <span class="math"><i>H</i>(<i>x</i><sup>*</sup>)</span> <strong>negatív definit</strong> (minden sajátértéke negatív), akkor <span class="math"><i>x</i><sup>*</sup></span> szigorú lokális <strong>maximumhely</strong>.</li>
+                <li>Ha <span class="math"><i>H</i>(<i>x</i><sup>*</sup>)</span> <strong>indefinit</strong> (van pozitív és negatív sajátértéke is), akkor <span class="math"><i>x</i><sup>*</sup></span> <strong>nyeregpont</strong>.</li>
+              </ul>
+            </li>
+          </ol>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Hogyan értsd meg egyszerűen?</h3>
+            <p>
+              <strong>1. lépés:</strong> A <strong>gradiens</strong> (<span class="math">∇<i>f</i></span>) egy nyíl, ami megmondja, merre emelkedik legjobban a felszín. A <strong>Hess-mátrix</strong> (<span class="math"><i>H</i></span>) pedig a felszín <em>görbületét</em> írja le minden irányban (olyan, mint a második derivált többváltozós megfelelője).
+            </p>
+            <p>
+              <strong>2. lépés:</strong> A csúcson, a völgy alján és a hágón (nyeregben) is <strong>vízszintes</strong> a talaj, vagyis nincs lejtés: <span class="math">∇<i>f</i>(<i>x</i>) = 0</span>. Ezért önmagában ez még nem mondja meg, melyikről van szó!
+            </p>
+            <p>
+              <strong>3. lépés:</strong> A Hess-mátrix sajátértékei megmutatják a főgörbületeket: ha minden irányba felfelé görbül (<em>pozitív definit</em>), az egy tál alja (minimum); ha minden irányba lefelé (<em>negatív definit</em>), az egy kupola teteje (maximum); ha az egyik irányba felfelé, a másikba lefelé (<em>indefinit</em>), az egy lónyereg!
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Interaktív Hess-mátrix &amp; stacionárius pont labor</strong>
+                <small>Húzd vagy kattints a pontra a szintvonalas felszínen!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-s1-mode="min">Minimum (Poz. def.)</button>
+                <button class="btn-chip" data-s1-mode="max">Maximum (Neg. def.)</button>
+                <button class="btn-chip" data-s1-mode="saddle">Nyeregpont (Indefinit)</button>
+                <button class="btn-play" id="s1-play">Szünet</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-s1" width="600" height="360"></canvas>
+            </div>
+            <div class="telemetry-bar" id="s1-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. FELTÉTELES SZÉLSŐÉRTÉKEK -->
+    <section id="sec-2" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1–2. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+<h2 class="sec-heading">2. Feltételes szélsőértékek</h2>
+          <p class="verbatim-p">
+            Feltételes szélsőérték-keresésnél a célfüggvény szélsőértékeit adott mellékfeltételek (korlátok) teljesülése mellett keressük. Egyenlőségi feltételek esetén a <strong>Lagrange-multiplikátorok módszere</strong> alkalmazható:
+          </p>
+          <ol class="verbatim-ol">
+            <li>
+              <strong>Lagrange-függvény felírása:</strong> Tekintsük az <span class="math"><i>f</i>(<i>x</i>)</span> célfüggvényt és a <span class="math"><i>g</i>(<i>x</i>) = 0</span> feltételi egyenletet (több feltétel esetén <span class="math"><i>g</i><sub><i>i</i></sub>(<i>x</i>) = 0</span>). Képezzük a Lagrange-függvényt:
+              <div class="formula-box">
+                <span class="math"><i>L</i>(<i>x</i>, <i>λ</i>) = <i>f</i>(<i>x</i>) + <i>λ</i> · <i>g</i>(<i>x</i>) &nbsp;&nbsp;(vagy több feltételnél: <i>L</i>(<i>x</i>, <i>λ</i>) = <i>f</i>(<i>x</i>) + ∑ <i>λ</i><sub><i>i</i></sub> <i>g</i><sub><i>i</i></sub>(<i>x</i>))</span>
+              </div>
+              ahol <span class="math"><i>λ</i></span> a Lagrange-multiplikátor.
+            </li>
+            <li>
+              <strong>Elsőrendű feltételek meghatározása:</strong> A Lagrange-függvény minden változója és a multiplikátor(ok) szerinti parciális deriváltjait nullával tesszük egyenlővé (<span class="math">∇<sub><i>x</i></sub><i>L</i> = 0</span> és <span class="math">∇<sub><i>λ</i></sub><i>L</i> = 0</span>).
+            </li>
+            <li>
+              <strong>Megoldás és osztályozás:</strong> Megoldjuk a kapott egyenletrendszert, majd a jelölt pontokat a másodrendű feltételek (a szegélyezett Hess-mátrix vagy az érintőtérre szűkített Hess-mátrix) segítségével osztályozzuk lokális minimumként, maximumként vagy nyeregpontként.
+            </li>
+          </ol>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Miért működik a Lagrange-módszer?</h3>
+            <p>
+              Képzeld el, hogy nem mehetsz le a kijelölt túraútvonalról (<span class="math"><i>g</i>(<i>x</i>) = 0</span>). Mikor éred el a legmagasabb vagy legalacsonyabb pontot az ösvényen? Akkor, amikor az ösvény már nem keresztezi a szintvonalakat, hanem éppen <strong>érinti</strong> az egyik szintvonalat!
+            </p>
+            <p>
+              Mivel a gradiens mindig merőleges a szintvonalra (illetve a korlát görbéjére), az érintkezési pontban a célfüggvény gradiense (<span class="math">∇<i>f</i></span>) és a korlát gradiense (<span class="math">∇<i>g</i></span>) <strong>párhuzamosak egymással</strong>: <span class="math">∇<i>f</i>(<i>x</i>) = −<i>λ</i> ∇<i>g</i>(<i>x</i>)</span>, ami pontosan a <span class="math">∇<sub><i>x</i></sub><i>L</i> = 0</span> egyenlet! A <span class="math">∇<sub><i>λ</i></sub><i>L</i> = 0</span> pedig egyszerűen visszaadja magát a <span class="math"><i>g</i>(<i>x</i>) = 0</span> feltételt.
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Lagrange-multiplikátor geometriai animáció</strong>
+                <small>Figyeld, mikor lesz párhuzamos ∇f és ∇g a korlát görbén!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-s2-case="circle">Kör korlát</button>
+                <button class="btn-chip" data-s2-case="line">Egyenes korlát</button>
+                <button class="btn-play" id="s2-play">Szünet</button>
+                <button class="btn-step" id="s2-snap">Ugrás az optimumra</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-s2" width="600" height="360"></canvas>
+            </div>
+            <div class="telemetry-bar" id="s2-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. GRADIENS MÓDSZEREK -->
+    <section id="sec-3" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (2–3. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+<h2 class="sec-heading">3. Gradiens módszerek (elsőrendű iteratív módszerek)</h2>
+          <p class="verbatim-p">
+            A gradiens módszerek többváltozós, nemlineáris célfüggvények minimalizálására szolgálnak. Arra az elvre épülnek, hogy a gradiens (<span class="math">∇<i>f</i>(<i>x</i>)</span>) a függvény legmeredekebb növekedésének irányába mutat, így annak ellentétes irányába lépve a függvényérték csökken.
+          </p>
+
+          <h3 class="verbatim-sub">Batch Gradiens Módszer (Batch Gradient Descent)</h3>
+          <p class="verbatim-p">Minden iterációs lépésben a teljes adathalmazt felhasználja a pontos gradiens kiszámításához:</p>
+          <ol class="verbatim-ol">
+            <li><strong>Kezdőpont választása:</strong> Választunk egy <span class="math"><i>x</i><sub>0</sub></span> kiindulási pontot és egy <span class="math"><i>α</i><sub><i>k</i></sub> &gt; 0</span> lépésméretet (tanulási rátát).</li>
+            <li>
+              <strong>Iterációs lépés:</strong> Kiszámítjuk a teljes adathalmazra vett <span class="math">∇<i>f</i>(<i>x</i><sub><i>k</i></sub>)</span> gradienst, majd frissítjük a pozíciót:
+              <div class="formula-box">
+                <span class="math"><i>x</i><sub><i>k</i>+1</sub> = <i>x</i><sub><i>k</i></sub> − <i>α</i><sub><i>k</i></sub> ∇<i>f</i>(<i>x</i><sub><i>k</i></sub>)</span>
+              </div>
+            </li>
+            <li><strong>Megállási feltétel:</strong> Addig ismételjük, amíg <span class="math">‖∇<i>f</i>(<i>x</i><sub><i>k</i></sub>)‖ &lt; <i>ε</i></span>, vagy a függvényérték változása elhanyagolhatóvá válik. <em>Hátrány:</em> nagy adathalmazoknál egyetlen iteráció számításigénye is nagyon magas.</li>
+          </ol>
+
+          <h3 class="verbatim-sub">Sztochasztikus és Mini-Batch Gradiens Módszer (SGD)</h3>
+          <ul class="verbatim-ul">
+            <li><strong>Tisztán Sztochasztikus Gradiens Módszer (tiszta SGD):</strong> Minden lépésben véletlenszerűen kiválasztott <em>egyetlen</em> adatpont alapján becsüli a gradienst. Rendkívül gyors egy-egy lépése, de a nagy variancia miatt a konvergencia erősen ingadozó (zajos).</li>
+            <li><strong>Mini-Batch Gradiens Módszer:</strong> A gradienst véletlenszerűen választott, kis méretű részmintán (mini-batch, jellemzően 16–256 minta) számítja ki. Egyesíti a két megközelítés előnyeit: gyorsabb, mint a Batch GD, és stabilabb, mint a tiszta SGD.</li>
+          </ul>
+
+          <h3 class="verbatim-sub">Adaptív tanulási rátájú módszerek (AdaGrad, RMSprop, Adam)</h3>
+          <p class="verbatim-p">
+            Az adaptív módszerek a korábbi gradiensek nagyságától függően dinamikusan, minden egyes paraméterre külön-külön módosítják a hatékony lépésméretet (<span class="math"><i>η</i></span> az alap tanulási ráta, <span class="math"><i>c</i> ≈ 10<sup>−8</sup></span> a nullával való osztás elkerülésére szolgáló konstans, a négyzetre emelés és gyökvonás komponensenként értendő):
+          </p>
+          <ul class="verbatim-ul">
+            <li>
+              <strong>AdaGrad (Adaptive Gradient Algorithm):</strong> Akkumulálja a korábbi gradiensek négyzetösszegét (<span class="math"><i>s</i><sub><i>t</i></sub></span>), így a gyakran frissülő paraméterek lépésméretét csökkenti, a ritkán frissülőkét pedig viszonylag nagyobban hagyja:
+              <div class="formula-box">
+                <span class="math"><i>s</i><sub>0</sub> = 0, &nbsp; <i>s</i><sub><i>t</i></sub> = <i>s</i><sub><i>t</i>−1</sub> + (∇<i>f</i>(<i>x</i><sub><i>t</i></sub>))<sup>2</sup>, &nbsp; <i>x</i><sub><i>t</i>+1</sub> = <i>x</i><sub><i>t</i></sub> − <span class="frac"><span class="num"><i>η</i></span><span class="den"><span class="sqrt"><i>s</i><sub><i>t</i></sub></span> + <i>c</i></span></span> ∇<i>f</i>(<i>x</i><sub><i>t</i></sub>)</span>
+              </div>
+            </li>
+            <li>
+              <strong>RMSprop:</strong> Kiküszöböli az AdaGrad túlzott lépésméret-csökkenését azáltal, hogy a négyzetes gradiensek exponenciálisan súlyozott mozgóátlagát használja (<span class="math"><i>α</i> ∈ (0, 1)</span> felejtési tényezővel):
+              <div class="formula-box">
+                <span class="math"><i>s</i><sub><i>t</i></sub> = <i>α</i> <i>s</i><sub><i>t</i>−1</sub> + (1 − <i>α</i>)(∇<i>f</i>(<i>x</i><sub><i>t</i></sub>))<sup>2</sup>, &nbsp; <i>x</i><sub><i>t</i>+1</sub> = <i>x</i><sub><i>t</i></sub> − <span class="frac"><span class="num"><i>η</i></span><span class="den"><span class="sqrt"><i>s</i><sub><i>t</i></sub></span> + <i>c</i></span></span> ∇<i>f</i>(<i>x</i><sub><i>t</i></sub>)</span>
+              </div>
+            </li>
+            <li>
+              <strong>Adam (Adaptive Moment Estimation):</strong> Egyesíti a momentum módszert (az első momentum, <span class="math"><i>v</i><sub><i>t</i></sub></span> becslését) és az RMSprop-ot (a második momentum, <span class="math"><i>s</i><sub><i>t</i></sub></span> becslését), kiegészítve a kezdeti nulláról indulás miatti torzítás korrekciójával (bias correction):
+              <div class="formula-box">
+                <span class="math"><i>v</i><sub><i>t</i></sub> = <i>β</i><sub>1</sub> <i>v</i><sub><i>t</i>−1</sub> + (1 − <i>β</i><sub>1</sub>) ∇<i>f</i>(<i>x</i><sub><i>t</i></sub>), &nbsp; <i>s</i><sub><i>t</i></sub> = <i>β</i><sub>2</sub> <i>s</i><sub><i>t</i>−1</sub> + (1 − <i>β</i><sub>2</sub>)(∇<i>f</i>(<i>x</i><sub><i>t</i></sub>))<sup>2</sup></span><br />
+                <span class="math" style="margin-top:6px;display:inline-block;"><i>v̂</i><sub><i>t</i></sub> = <span class="frac"><span class="num"><i>v</i><sub><i>t</i></sub></span><span class="den">1 − <i>β</i><sub>1</sub><sup><i>t</i></sup></span></span>, &nbsp; <i>ŝ</i><sub><i>t</i></sub> = <span class="frac"><span class="num"><i>s</i><sub><i>t</i></sub></span><span class="den">1 − <i>β</i><sub>2</sub><sup><i>t</i></sup></span></span>, &nbsp; <i>x</i><sub><i>t</i>+1</sub> = <i>x</i><sub><i>t</i></sub> − <i>η</i> <span class="frac"><span class="num"><i>v̂</i><sub><i>t</i></sub></span><span class="den"><span class="sqrt"><i>ŝ</i><sub><i>t</i></sub></span> + <i>c</i></span></span></span>
+              </div>
+            </li>
+          </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Miben különböznek ezek az optimalizálók?</h3>
+            <p>
+              <strong>Batch vs. SGD vs. Mini-Batch:</strong> Ha egy millió adatpontból álló adatbázisból dolgozol, a <em>Batch GD</em> minden egyes apró lépés előtt mind az egymillió pontot kiértékeli (pontos, de lassú). A <em>tiszta SGD</em> csak 1 véletlen pontot néz meg (villámgyors lépések, de össze-vissza imbolyog). A <em>Mini-Batch</em> 16–256 pont átlagával arany középutat választ.
+            </p>
+            <p>
+              <strong>Miért kellenek az adaptív módszerek?</strong> Egy elnyújtott völgyben az egyik koordináta mentén meredek a fal, a másik mentén alig lejt. Az <strong>AdaGrad</strong> visszafogja a meredek tengelyt, de idővel „elfárad” (túl kicsi lesz a lépés, mert <span class="math"><i>s</i><sub><i>t</i></sub></span> csak nő). Az <strong>RMSprop</strong> felejtési tényezővel friss marad. Az <strong>Adam</strong> pedig ehhez hozzáadja a „lendületet” (momentum, mintha egy nehéz golyó gurulna le a lejtőn) és a kezdeti torzításkorrekciót – ezért ő a mélytanulás alapértelmezett kedvence!
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Optimalizálók versenye egy keskeny völgyben</strong>
+                <small>Kattints a térképre új kezdőpontért, vagy indítsd a versenyt!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-play" id="s3-play">Szünet</button>
+                <button class="btn-step" id="s3-reset">Újraindítás</button>
+              </div>
+            </div>
+            <div class="legend-toggles" id="s3-toggles">
+              <label class="alg-pill" style="--c:#1d4ed8"><input type="checkbox" checked data-alg="batch" /> Batch GD</label>
+              <label class="alg-pill" style="--c:#dc2626"><input type="checkbox" checked data-alg="sgd" /> Tiszta SGD</label>
+              <label class="alg-pill" style="--c:#b45309"><input type="checkbox" checked data-alg="adagrad" /> AdaGrad</label>
+              <label class="alg-pill" style="--c:#7c3aed"><input type="checkbox" checked data-alg="rmsprop" /> RMSprop</label>
+              <label class="alg-pill" style="--c:#15803d"><input type="checkbox" checked data-alg="adam" /> Adam</label>
+            </div>
+            <div class="slider-row">
+              <label>Tanulási ráta (η): <strong id="s3-lr-val">0.08</strong></label>
+              <input type="range" id="s3-lr" min="0.02" max="0.22" step="0.01" value="0.08" />
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-s3" width="600" height="360"></canvas>
+            </div>
+            <div class="telemetry-bar" id="s3-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. MEGBÍZHATÓSÁGI TARTOMÁNY MÓDSZER -->
+    <section id="sec-4" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (3. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+<h2 class="sec-heading">4. Megbízhatósági tartomány módszer (Trust Region Method)</h2>
+          <div class="callout-info">
+            <strong>Alapelv:</strong> A vonalmenti kereséssel (Line Search) ellentétben – ahol előbb keresési irányt választunk, majd lépéshosszt –, a megbízhatósági tartomány módszerek előbb rögzítenek egy maximális lépéshosszat (<span class="math"><i>Δ</i><sub><i>k</i></sub></span> sugarú gömböt), és ezen a tartományon belül keresik a célfüggvény közelítő modelljének minimumát.
+          </div>
+          <p class="verbatim-p">
+            Az aktuális <span class="math"><i>x</i><sub><i>k</i></sub></span> pont környezetében a célfüggvényt egy egyszerűbb, jellemzően másodrendű Taylor-közelítéssel (kvadratikus modellel) helyettesítjük:
+          </p>
+          <div class="formula-box">
+            <span class="math"><i>m</i><sub><i>k</i></sub>(<i>p</i>) = <i>f</i>(<i>x</i><sub><i>k</i></sub>) + ∇<i>f</i>(<i>x</i><sub><i>k</i></sub>)<sup>T</sup> <i>p</i> + <span class="frac"><span class="num">1</span><span class="den">2</span></span> <i>p</i><sup>T</sup> <i>B</i><sub><i>k</i></sub> <i>p</i>, &nbsp; feltétel: ‖<i>p</i>‖ ≤ <i>Δ</i><sub><i>k</i></sub></span>
+          </div>
+          <p class="verbatim-p">
+            ahol <span class="math"><i>B</i><sub><i>k</i></sub></span> a Hess-mátrix vagy annak szimmetrikus közelítése, <span class="math"><i>Δ</i><sub><i>k</i></sub> &gt; 0</span> pedig a <strong>megbízhatósági tartomány sugara</strong> (amelyen belül a kvadratikus modell megbízhatóan követi az eredeti függvényt). Minden lépésben kiszámítjuk a tényleges és a modell által jósolt csökkenés arányát (<span class="math"><i>ρ</i><sub><i>k</i></sub></span>):
+          </p>
+          <div class="formula-box">
+            <span class="math"><i>ρ</i><sub><i>k</i></sub> = <span class="frac"><span class="num"><i>f</i>(<i>x</i><sub><i>k</i></sub>) − <i>f</i>(<i>x</i><sub><i>k</i></sub> + <i>p</i><sub><i>k</i></sub>)</span><span class="den"><i>m</i><sub><i>k</i></sub>(0) − <i>m</i><sub><i>k</i></sub>(<i>p</i><sub><i>k</i></sub>)</span></span></span>
+          </div>
+          <ul class="verbatim-ul">
+            <li>Ha <span class="math"><i>ρ</i><sub><i>k</i></sub></span> közel van 1-hez, a modell pontos volt: elfogadjuk a lépést (<span class="math"><i>x</i><sub><i>k</i>+1</sub> = <i>x</i><sub><i>k</i></sub> + <i>p</i><sub><i>k</i></sub></span>), és megnöveljük a <span class="math"><i>Δ</i><sub><i>k</i></sub></span> sugarat.</li>
+            <li>Ha <span class="math"><i>ρ</i><sub><i>k</i></sub></span> kicsi vagy negatív, a modell pontatlan volt ezen a távolságon: elvetjük a lépést (<span class="math"><i>x</i><sub><i>k</i>+1</sub> = <i>x</i><sub><i>k</i></sub></span>), és lecsökkentjük a <span class="math"><i>Δ</i><sub><i>k</i></sub></span> sugarat. (Tipikus algoritmusok: Levenberg–Marquardt-módszer, Powell-féle dogleg módszer.)</li>
+          </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>A „zseblámpás keresés” analógia</h3>
+            <p>
+              Képzeld el, hogy ködben állsz egy zseblámpával, ami csak <span class="math"><i>Δ</i><sub><i>k</i></sub></span> sugarú körben világít. A közelben lévő terepet egy egyszerű tál alakú modellel (<span class="math"><i>m</i><sub><i>k</i></sub></span>) képzeled el, és megnézed, hol van ennek a modellnek a legalacsonyabb pontja a fénykörön belül (<span class="math"><i>p</i><sub><i>k</i></sub></span>).
+            </p>
+            <p>
+              Odaugrasz, és megnézed, mennyit süllyedtél <em>valójában</em> (<span class="math"><i>f</i>(<i>x</i><sub><i>k</i></sub>) − <i>f</i>(<i>x</i><sub><i>k</i></sub> + <i>p</i><sub><i>k</i></sub>)</span>) ahhoz képest, amennyit a modell <em>ígért</em> (<span class="math"><i>m</i><sub><i>k</i></sub>(0) − <i>m</i><sub><i>k</i></sub>(<i>p</i><sub><i>k</i></sub>)</span>):
+            </p>
+            <ul>
+              <li>Ha az arány (<span class="math"><i>ρ</i><sub><i>k</i></sub></span>) közel 1 → pontos a térkép! Maradsz az új helyen, és bátrabban nagyobbra nyitod a kör sugarát (<span class="math"><i>Δ</i><sub><i>k</i>+1</sub> &gt; <i>Δ</i><sub><i>k</i></sub></span>).</li>
+              <li>Ha <span class="math"><i>ρ</i><sub><i>k</i></sub></span> kicsi vagy negatív → becsapott a modell (a terep elkanyarodott)! Visszalépsz a régi helyedre, és szűkíted a sugarat (<span class="math"><i>Δ</i><sub><i>k</i>+1</sub> &lt; <i>Δ</i><sub><i>k</i></sub></span>).</li>
+            </ul>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Trust Region animáció: Δₖ sugár tágulása és szűkülése</strong>
+                <small>Figyeld a zöld (elfogadott) és piros (elvetett) lépéseket!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-play" id="s4-play">Szünet</button>
+                <button class="btn-step" id="s4-step">1 lépés</button>
+                <button class="btn-step" id="s4-reset">Újra</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-s4" width="600" height="360"></canvas>
+            </div>
+            <div class="telemetry-bar" id="s4-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5. NEWTON-MÓDSZER -->
+    <section id="sec-5" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (4. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+<h2 class="sec-heading">5. Newton-módszer (Newton–Raphson-módszer)</h2>
+          <p class="verbatim-p">
+            A Newton-módszer másodrendű iteratív algoritmus, amely a függvény görbületét is figyelembe veszi a gyors (lokálisan kvadratikus) konvergencia eléréséhez.
+          </p>
+          <ul class="verbatim-ul">
+            <li>
+              <strong>Egyváltozós eset (gyökkeresés):</strong> Az <span class="math"><i>f</i>(<i>x</i>) = 0</span> egyenlet megoldásához a függvényt az érintőjével közelítjük:
+              <div class="formula-box">
+                <span class="math"><i>x</i><sub><i>k</i>+1</sub> = <i>x</i><sub><i>k</i></sub> − <span class="frac"><span class="num"><i>f</i>(<i>x</i><sub><i>k</i></sub>)</span><span class="den"><i>f</i>′(<i>x</i><sub><i>k</i></sub>)</span></span></span>
+              </div>
+            </li>
+            <li>
+              <strong>Többváltozós eset (optimalizálás):</strong> A <span class="math">∇<i>f</i>(<i>x</i>) = 0</span> stacionárius pont kereséséhez a célfüggvény másodrendű Taylor-polinomját minimalizáljuk. Ehhez szükség van a <span class="math"><i>H</i>(<i>x</i><sub><i>k</i></sub>)</span> Hess-mátrixra és annak inverzére:
+              <div class="formula-box">
+                <span class="math"><i>x</i><sub><i>k</i>+1</sub> = <i>x</i><sub><i>k</i></sub> − <i>H</i>(<i>x</i><sub><i>k</i></sub>)<sup>−1</sup> ∇<i>f</i>(<i>x</i><sub><i>k</i></sub>)</span>
+              </div>
+            </li>
+          </ul>
+          <p class="verbatim-p">
+            <em>Előny:</em> az optimum közelében másodrendű (kvadratikus) sebességgel konvergál. <em>Hátrány:</em> minden iterációban ki kell számítani a Hess-mátrixot (<span class="math"><i>O</i>(<i>n</i><sup>2</sup>)</span> elem) és meg kell oldani egy lineáris egyenletrendszert (<span class="math"><i>O</i>(<i>n</i><sup>3</sup>)</span> művelet), továbbá távol az optimumtól nem garantált a csökkenő irány (ha <span class="math"><i>H</i></span> nem pozitív definit).
+          </p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Miért olyan elképesztően gyors a Newton-módszer?</h3>
+            <p>
+              Míg a sima gradiens módszer csak a lejtés irányát látja (és egy szűk völgyben össze-vissza pattog), a Newton-módszer a Hess-mátrix segítségével pontosan illeszt egy <strong>paraboloidot</strong> a görbületre, és <strong>egyből a paraboloid aljára ugrik</strong>! Kvadratikus konvergenciánál minden lépésben megduplázódik a pontos tizedesjegyek száma (pl. 1 → 2 → 4 → 8 → 16 jegy).
+            </p>
+            <p>
+              <strong>A buktató:</strong> Ha 1000 változód van, a <span class="math"><i>H</i></span> mátrix 1 millió elemű, az invertálás (<span class="math"><i>O</i>(<i>n</i><sup>3</sup>)</span>) pedig egymilliárd művelet lépésenként! Ráadásul ha nem pozitív definit helyen állsz, a Newton-lépés akár a <strong>maximum vagy nyeregpont felé</strong> is ugorhat.
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Newton-módszer labor (1D gyökkeresés &amp; 2D optimalizálás)</strong>
+                <small>Válts nézetet és figyeld a kvadratikus ugrásokat!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-s5-mode="2d">2D Optimalizálás</button>
+                <button class="btn-chip" data-s5-mode="1d">1D Gyökkeresés</button>
+                <button class="btn-chip" id="s5-bad" title="Indítás olyan tartományból, ahol a Hess-mátrix nem pozitív definit">Nem poz. def. eset</button>
+                <button class="btn-play" id="s5-play">Szünet</button>
+                <button class="btn-step" id="s5-reset">Újra</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-s5" width="600" height="360"></canvas>
+            </div>
+            <div class="telemetry-bar" id="s5-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 6. KVÁZI-NEWTON-MÓDSZEREK -->
+    <section id="sec-6" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (4. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+<h2 class="sec-heading">6. Kvázi-Newton-módszerek</h2>
+          <p class="verbatim-p">
+            A kvázi-Newton-módszerek célja a Newton-módszer gyors (szuperlineáris) konvergenciájának megőrzése úgy, hogy elkerüljük a Hess-mátrix explicit számítását és invertálását. Ehelyett kizárólag az elsőrendű gradiensek változásából építenek fel egy iteratívan frissített <span class="math"><i>H</i><sub><i>k</i></sub> ≈ <i>H</i>(<i>x</i><sub><i>k</i></sub>)<sup>−1</sup></span> inverz-Hess-közelítést (vagy <span class="math"><i>B</i><sub><i>k</i></sub> ≈ <i>H</i>(<i>x</i><sub><i>k</i></sub>)</span> közelítést).
+          </p>
+          <p class="verbatim-p">
+            Legyen <span class="math"><i>s</i><sub><i>k</i></sub> = <i>x</i><sub><i>k</i>+1</sub> − <i>x</i><sub><i>k</i></sub></span> a pozícióváltozás és <span class="math"><i>y</i><sub><i>k</i></sub> = ∇<i>f</i>(<i>x</i><sub><i>k</i>+1</sub>) − ∇<i>f</i>(<i>x</i><sub><i>k</i></sub>)</span> a gradiensváltozás. A frissített mátrixnak teljesítenie kell a szekáns egyenletet (<span class="math"><i>H</i><sub><i>k</i>+1</sub> <i>y</i><sub><i>k</i></sub> = <i>s</i><sub><i>k</i></sub></span>):
+          </p>
+          <ul class="verbatim-ul">
+            <li>
+              <strong>DFP (Davidon–Fletcher–Powell) frissítés az inverz Hess-közelítésre (<span class="math"><i>H</i><sub><i>k</i></sub> ≈ <i>H</i><sup>−1</sup></span>):</strong>
+              <div class="formula-box">
+                <span class="math"><i>H</i><sub><i>k</i>+1</sub> = <i>H</i><sub><i>k</i></sub> − <span class="frac"><span class="num"><i>H</i><sub><i>k</i></sub> <i>y</i><sub><i>k</i></sub> <i>y</i><sub><i>k</i></sub><sup>T</sup> <i>H</i><sub><i>k</i></sub></span><span class="den"><i>y</i><sub><i>k</i></sub><sup>T</sup> <i>H</i><sub><i>k</i></sub> <i>y</i><sub><i>k</i></sub></span></span> + <span class="frac"><span class="num"><i>s</i><sub><i>k</i></sub> <i>s</i><sub><i>k</i></sub><sup>T</sup></span><span class="den"><i>y</i><sub><i>k</i></sub><sup>T</sup> <i>s</i><sub><i>k</i></sub></span></span></span>
+              </div>
+            </li>
+            <li>
+              <strong>BFGS (Broyden–Fletcher–Goldfarb–Shanno) frissítés a Hess-közelítésre (<span class="math"><i>B</i><sub><i>k</i></sub> ≈ <i>H</i></span>):</strong>
+              <div class="formula-box">
+                <span class="math"><i>B</i><sub><i>k</i>+1</sub> = <i>B</i><sub><i>k</i></sub> − <span class="frac"><span class="num"><i>B</i><sub><i>k</i></sub> <i>s</i><sub><i>k</i></sub> <i>s</i><sub><i>k</i></sub><sup>T</sup> <i>B</i><sub><i>k</i></sub></span><span class="den"><i>s</i><sub><i>k</i></sub><sup>T</sup> <i>B</i><sub><i>k</i></sub> <i>s</i><sub><i>k</i></sub></span></span> + <span class="frac"><span class="num"><i>y</i><sub><i>k</i></sub> <i>y</i><sub><i>k</i></sub><sup>T</sup></span><span class="den"><i>y</i><sub><i>k</i></sub><sup>T</sup> <i>s</i><sub><i>k</i></sub></span></span></span>
+              </div>
+            </li>
+          </ul>
+          <p class="verbatim-p">
+            <em>Előnyei:</em> szuperlineáris konvergencia, skálázás-invariancia, önjavító tulajdonság, valamint nagy dimenzióban memória-takarékos változata (L-BFGS) is létezik.
+          </p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Hogyan tanulja meg a görbületet második derivált nélkül?</h3>
+            <p>
+              A zseniális ötlet a <strong>szekáns egyenlet</strong>: ha léptünk egyet (<span class="math"><i>s</i><sub><i>k</i></sub></span>), és megnézzük, mennyit változott közben a lejtés (<span class="math"><i>y</i><sub><i>k</i></sub></span>), akkor pont azt tudjuk meg, mekkora volt a görbület abban az irányban!
+            </p>
+            <p>
+              Kezdetben a BFGS/DFP azt hiszi, a völgy egy szabályos kör (<span class="math"><i>B</i><sub>0</sub> = <i>I</i></span>). Aztán minden lépésben az új <span class="math">(<i>s</i><sub><i>k</i></sub>, <i>y</i><sub><i>k</i></sub>)</span> párból „gyúr” egy kicsit a közelítő mátrixán, így a körből (szaggatott ellipszis az animáción) fokozatosan kirajzolódik a valódi völgy alakja – <strong>anélkül, hogy valaha is kiszámolta volna a Hess-mátrixot!</strong>
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>BFGS / DFP görbület-tanulás animáció</strong>
+                <small>Nézd, ahogy a szaggatott ellipszis (Bₖ) felveszi a völgy valódi alakját!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-s6-alg="bfgs">BFGS</button>
+                <button class="btn-chip" data-s6-alg="dfp">DFP</button>
+                <button class="btn-play" id="s6-play">Szünet</button>
+                <button class="btn-step" id="s6-step">1 lépés</button>
+                <button class="btn-step" id="s6-reset">Újra</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-s6" width="600" height="360"></canvas>
+            </div>
+            <div class="telemetry-bar" id="s6-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 7. KONJUGÁLT GRADIENS MÓDSZER -->
+    <section id="sec-7" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (5. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+<h2 class="sec-heading">7. Konjugált gradiens módszer (Conjugate Gradient Method)</h2>
+          <p class="verbatim-p">
+            A sima gradiens módszer szűk völgyekben „cikcakkban” halad, mert az új lépés iránya merőleges az előzőre, így részben lerontja a korábban elért haladást. A konjugált gradiens módszer ezt úgy küszöböli ki, hogy egymáshoz képest <strong>A-konjugált</strong> (<span class="math"><i>p</i><sub><i>i</i></sub><sup>T</sup> <i>A</i> <i>p</i><sub><i>j</i></sub> = 0</span>, ha <span class="math"><i>i</i> ≠ <i>j</i></span>) keresési irányokat generál.
+          </p>
+          <ul class="verbatim-ul">
+            <li>
+              <strong>Lineáris konjugált gradiens:</strong> Nagyméretű, ritka, szimmetrikus, pozitív definit mátrixú <span class="math"><i>Ax</i> = <i>b</i></span> egyenletrendszerek megoldására (ami ekvivalens a <span class="math"><i>φ</i>(<i>x</i>) = <span class="frac"><span class="num">1</span><span class="den">2</span></span> <i>x</i><sup>T</sup> <i>A</i> <i>x</i> − <i>b</i><sup>T</sup> <i>x</i></span> kvadratikus alak minimalizálásával). Kezdetben <span class="math"><i>r</i><sub>0</sub> = <i>b</i> − <i>A</i> <i>x</i><sub>0</sub></span> és <span class="math"><i>p</i><sub>0</sub> = <i>r</i><sub>0</sub></span>, majd minden lépésben:
+              <div class="formula-box">
+                <span class="math"><i>p</i><sub><i>k</i>+1</sub> = <i>r</i><sub><i>k</i>+1</sub> + <i>β</i><sub><i>k</i></sub> <i>p</i><sub><i>k</i></sub></span>
+              </div>
+              ahol <span class="math"><i>r</i><sub><i>k</i>+1</sub> = <i>b</i> − <i>A</i> <i>x</i><sub><i>k</i>+1</sub></span> a reziduumvektor (a negatív gradiens), <span class="math"><i>β</i><sub><i>k</i></sub></span> pedig az A-konjugáltságot biztosító skalár. Elméletileg legfeljebb <span class="math"><i>n</i></span> lépésben megtalálja a pontos megoldást.
+            </li>
+            <li>
+              <strong>Nemlineáris konjugált gradiens:</strong> Általános nemlineáris függvények minimalizálására (pl. <em>Fletcher–Reeves</em> vagy <em>Polak–Ribière</em> algoritmus), ahol <span class="math"><i>r</i><sub><i>k</i></sub></span> helyébe a <span class="math">−∇<i>f</i>(<i>x</i><sub><i>k</i></sub>)</span> negatív gradiens lép.
+            </li>
+          </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Mi az az A-konjugáltság, és miért elég n lépés?</h3>
+            <p>
+              Az <strong>egymásra merőleges</strong> lépések (<span class="math"><i>p</i><sub><i>i</i></sub><sup>T</sup> <i>p</i><sub><i>j</i></sub> = 0</span>) csak egy <em>kör alakú</em> tálban működnek tökéletesen. Egy elnyújtott, ferde völgyet (ellipszist) az <span class="math"><i>A</i></span> mátrix „megnyújtott” terének kell tekinteni: az <strong>A-konjugált irányok</strong> (<span class="math"><i>p</i><sub><i>i</i></sub><sup>T</sup> <i>A</i> <i>p</i><sub><i>j</i></sub> = 0</span>) valójában az ellipszis <em>saját szimmetria-koordinátáiban</em> merőlegesek egymásra!
+            </p>
+            <p>
+              Ezért 2 dimenzióban (<span class="math"><i>n</i> = 2</span>) a konjugált gradiens <strong>pontosan 2 lépésben</strong> találja meg az optimumot (minden dimenziót pontosan egyszer „töröl le”), míg a hagyományos gradiens módszer több tucatszor cikcakkozik!
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Sima gradiens „cikcakk” vs. Konjugált gradiens (n = 2 lépés!)</strong>
+                <small>Kattints a rajzra új kezdőpontért!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-play" id="s7-play">Szünet</button>
+                <button class="btn-step" id="s7-reset">Újra</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-s7" width="600" height="360"></canvas>
+            </div>
+            <div class="telemetry-bar" id="s7-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 8. LEGKISEBB NÉGYZETEK MÓDSZERE -->
+    <section id="sec-8" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (5. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+<h2 class="sec-heading">8. Legkisebb négyzetek módszere (Least Squares Method)</h2>
+          <p class="verbatim-p">
+            A legkisebb négyzetek módszere egy adathalmazhoz történő modellillesztési és optimalizálási technika, amely az elméleti modell és a megfigyelt adatok közötti eltérések (reziduumok) négyzetösszegét minimalizálja:
+          </p>
+          <div class="formula-box">
+            <span class="math">min<sub><i>x</i></sub> <i>f</i>(<i>x</i>) = <span class="frac"><span class="num">1</span><span class="den">2</span></span> ∑<sub><i>i</i>=1</sub><sup><i>m</i></sup> <i>r</i><sub><i>i</i></sub><sup>2</sup>(<i>x</i>) = <span class="frac"><span class="num">1</span><span class="den">2</span></span> ‖<i>r</i>(<i>x</i>)‖<sub>2</sub><sup>2</sup></span>
+          </div>
+          <ul class="verbatim-ul">
+            <li>
+              <strong>Lineáris legkisebb négyzetes feladat:</strong> A reziduumvektor lineáris az ismeretlen <span class="math"><i>x</i> ∈ ℝ<sup><i>n</i></sup></span> paramétervektorban: <span class="math"><i>r</i>(<i>x</i>) = <i>Ax</i> − <i>b</i></span>, ahol <span class="math"><i>A</i> ∈ ℝ<sup><i>m</i>×<i>n</i></sup></span> a tervezési mátrix és <span class="math"><i>b</i> ∈ ℝ<sup><i>m</i></sup></span> a megfigyelési vektor (<span class="math"><i>m</i> ≥ <i>n</i></span>). A minimum a normálegyenlet (<span class="math"><i>A</i><sup>T</sup> <i>A</i> <i>x</i> = <i>A</i><sup>T</sup> <i>b</i></span>) megoldásából vagy QR-felbontással nyerhető.
+            </li>
+            <li>
+              <strong>Nemlineáris legkisebb négyzetes feladat:</strong> Az <span class="math"><i>r</i>(<i>x</i>)</span> reziduumfüggvény nemlineárisan függ <span class="math"><i>x</i></span>-től; megoldására speciális iteratív algoritmusokat (pl. Gauss–Newton- vagy Levenberg–Marquardt-módszert) használnak.
+            </li>
+          </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Szó szerint négyzetek területét minimalizáljuk!</h3>
+            <p>
+              Minden mérési ponthoz képest a modellünk téved egy kicsit: ez a függőleges eltérés a <strong>reziduum</strong> (<span class="math"><i>r</i><sub><i>i</i></sub></span>). Ha minden függőleges hibaszakaszra egy-egy valódi geometriai <strong>négyzetet</strong> rajzolunk, annak területe éppen <span class="math"><i>r</i><sub><i>i</i></sub><sup>2</sup></span>. A módszer azt az egyenest vagy görbét keresi, amelynél ezen színes négyzetek <strong>összterülete a lehető legkisebb</strong>!
+            </p>
+            <p>
+              <strong>Lineáris</strong> modellnél (pl. egyenes illesztése) egyetlen zárt képlet (<span class="math"><i>A</i><sup>T</sup><i>Ax</i> = <i>A</i><sup>T</sup><i>b</i></span>) megadja a pontos választ. <strong>Nemlineáris</strong> modellnél (pl. exponenciális növekedés) viszont iteratívan közelítjük a legjobb görbét Gauss–Newton vagy Levenberg–Marquardt lépésekkel.
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Interaktív reziduum-négyzetek illesztő</strong>
+                <small>Kattints a diagramra új pontok felvételéhez! Nézd a négyzetek zsugorodását!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-s8-mode="linear">Lineáris (egyenes)</button>
+                <button class="btn-chip" data-s8-mode="nonlinear">Nemlineáris (a·eᵇᵗ)</button>
+                <button class="btn-play" id="s8-play">Szünet</button>
+                <button class="btn-step" id="s8-reset">Alapadatok</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-s8" width="600" height="360"></canvas>
+            </div>
+            <div class="telemetry-bar" id="s8-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 9. SZTOCHASZTIKUS OPTIMALIZÁLÁS -->
+    <section id="sec-9" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (5. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+<h2 class="sec-heading">9. Sztochasztikus optimalizálás</h2>
+          <p class="verbatim-p">
+            A sztochasztikus optimalizálás olyan módszerek gyűjtőneve, amelyek véletlenszerűséget alkalmaznak az optimalizálási folyamat során. Akkor használjuk, ha a célfüggvény nem differenciálható, sok lokális minimummal rendelkezik (nemkonvex), nagyon komplex, vagy csak véletlen zajjal terhelten figyelhető meg (<span class="math"><i>y</i>(<i>x</i>) = <i>f</i>(<i>x</i>) + <i>ε</i>(<i>x</i>)</span>, ahol <span class="math"><i>ε</i>(<i>x</i>)</span> véletlen zaj).
+          </p>
+          <ul class="verbatim-ul">
+            <li>
+              <strong>Vakkeresés (Random Search) és lokalizált véletlen keresés:</strong> Véletlenszerűen mintavételezünk a keresési térből (vagy az eddigi legjobb megoldás egy környezetéből), és megtartjuk a jobb függvényértéket adó pontot.
+            </li>
+            <li>
+              <strong>Monte Carlo szimuláció:</strong> Véletlen minták generálásával becsüli meg a célfüggvény várható értékét vagy optimális tartományát.
+            </li>
+            <li>
+              <strong>Szimulált hűtés (Simulated Annealing):</strong> A fémek hőkezelésének analógiájára épülő globális kereső algoritmus, amely egy csökkenő „hőmérséklet” paramétertől függő valószínűséggel átmenetileg rosszabb lépéseket is elfogad, így képes kiszabadulni a lokális minimumokból.
+            </li>
+            <li>
+              <strong>Evolúciós és rajintelligencia-alapú algoritmusok:</strong> Populáció-alapú metaheurisztikák, például <em>Genetikus algoritmusok (GA)</em> (szelekció, keresztezés, mutáció), <em>Részecskeraj-optimalizálás (PSO)</em> (madárrajok mozgásának modellezése) és <em>Differenciális evolúció (DE)</em> (vektorkülönbségeken alapuló mutáció).
+            </li>
+          </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Hogyan jutunk ki a lokális gödrökből gradiens nélkül?</h3>
+            <p>
+              Ha egy hegyvidéken 20 kisebb kráter van, és csak 1 legmélyebb kanyon (globális minimum), a gradiens módszerek beleragadnak az első közeli kráterbe. A sztochasztikus módszerek <strong>véletlen felfedezéssel</strong> kerülik el ezt:
+            </p>
+            <ul>
+              <li><strong>Szimulált hűtés:</strong> Eleinte (magas hőmérsékleten <span class="math"><i>T</i></span>) néha <em>felfelé</em> is hajlandó lépni, hogy kiugorjon egy kisebb gödörből; lehűlve már csak finomhangol.</li>
+              <li><strong>Részecskeraj (PSO):</strong> Sok felfedező madár repül egyszerre, és megosztják egymással, ki találta eddig a legjobb völgyet.</li>
+            </ul>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Globális optimalizálás több lokális minimummal</strong>
+                <small>Próbáld ki a különböző sztochasztikus stratégiákat ugyanazon a csapdás terepen!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-s9-mode="sa">Szimulált hűtés</button>
+                <button class="btn-chip" data-s9-mode="pso">Részecskeraj (PSO)</button>
+                <button class="btn-chip" data-s9-mode="random">Vakkeresés</button>
+                <button class="btn-chip" data-s9-mode="mc">Monte Carlo</button>
+                <button class="btn-play" id="s9-play">Szünet</button>
+                <button class="btn-step" id="s9-reset">Újra</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-s9" width="600" height="360"></canvas>
+            </div>
+            <div class="telemetry-bar" id="s9-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <main id="main-t6" class="container" hidden>
+    <!-- T6 INTRO -->
+    <section id="t6-intro" class="hero-card section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1/9. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <p class="eyebrow">6. TÉTEL</p>
+            <h1 class="thesis-title">
+              6. TÉTEL: Többdimenziós minta és jellemzői, többdimenziós normális eloszlás. Főkomponensanalízis. Faktoranalízis. Kanonikus korrelációanalízis. Osztályozási módszerek (maximum likelihood és Bayes osztályozás, lineáris- és kvadratikus diszkriminálás, legközelebbi társ módszer). Többdimenziós skálázás.
+            </h1>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Áttekintés &amp; felépítés</div>
+          <div class="explain-box">
+            <h3>Miről szól a 6. tétel?</h3>
+            <p>
+              Míg az 5. tétel azt vizsgálta, hogyan találunk meg egy minimumot vagy maximumot, addig a <strong>6. tétel</strong> a <strong>többváltozós adatok statisztikai elemzéséről és osztályozásáról</strong> szól: hogyan írjuk le egy adathalmaz eloszlását, hogyan csökkentjük a dimenziószámot információvesztés nélkül, és hogyan sorolunk új megfigyeléseket kategóriákba.
+            </p>
+            <div class="roadmap-grid">
+              <div class="roadmap-item"><strong>1–2.</strong> Többdimenziós minta &amp; Gauss-eloszlás</div>
+              <div class="roadmap-item"><strong>3–5.</strong> Dimenziócsökkentés &amp; kapcsolatok (PCA, Faktor, CCA)</div>
+              <div class="roadmap-item"><strong>6–8.</strong> Osztályozás (ML, Bayes, LDA, QDA, k-NN)</div>
+              <div class="roadmap-item"><strong>9.</strong> Többdimenziós skálázás (MDS)</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T6 SEC 1: TÖBBDIMENZIÓS MINTA -->
+    <section id="t6-sec-1" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">1. Többdimenziós minta és jellemzői</h2>
+            <p class="verbatim-p">
+              <u><strong>A többdimenziós minta</strong></u> olyan adatstruktúrákat jelöl, amelyekben az adatok több dimenzióban rendeződnek. Ezek a minták gyakran használatosak az adatbányászatban, gépi tanulásban, statisztikában és más tudományos területeken.
+            </p>
+            <p class="verbatim-p">Egy <span class="math"><i>n</i></span> megfigyelést és <span class="math"><i>p</i></span> változót tartalmazó minta:</p>
+            <div class="formula-box">
+              <span class="math"><i>X</i> = <span class="matrix matrix-4">
+                <span><i>x</i><sub>11</sub></span><span><i>x</i><sub>12</sub></span><span>⋯</span><span><i>x</i><sub>1<i>p</i></sub></span>
+                <span><i>x</i><sub>21</sub></span><span><i>x</i><sub>22</sub></span><span>⋯</span><span><i>x</i><sub>2<i>p</i></sub></span>
+                <span>⋮</span><span></span><span></span><span>⋮</span>
+                <span><i>x</i><sub><i>n</i>1</sub></span><span><i>x</i><sub><i>n</i>2</sub></span><span>⋯</span><span><i>x</i><sub><i>np</i></sub></span>
+              </span></span>
+            </div>
+            <p class="verbatim-p"><strong>1. Dimenziók</strong></p>
+            <p class="verbatim-p">Olyan független változók, amelyek mentén az adatokat rendezhetjük. Például egy háromdimenziós térben az adatok lehetnek <span class="math">(<i>x</i>, <i>y</i>, <i>z</i>)</span> koordináták formájában.</p>
+            <p class="verbatim-p"><strong>2. Adatpontok</strong></p>
+            <p class="verbatim-p">Egy adott dimenziókészlet egyedi kombinációi. Minden adatpont egy többdimenziós vektor, amely minden dimenzióhoz tartozó értéket tartalmaz.</p>
+            <p class="verbatim-p"><strong>3. Adatmátrix</strong></p>
+            <p class="verbatim-p">Egy általános módja a többdimenziós adatok tárolásának, ahol az egyes sorok az adatpontokat, az oszlopok pedig a különböző dimenziókat képviselik.</p>
+            <p class="verbatim-p"><strong>4. Eloszlások</strong></p>
+            <p class="verbatim-p">A többdimenziós eloszlások leírják, hogyan oszlanak el az adatpontok a többdimenziós térben. Ezek lehetnek egyenletesek, normálisak vagy más típusú eloszlások.</p>
+            <p class="verbatim-p"><strong>5. Közelség és távolság</strong></p>
+            <p class="verbatim-p">A többdimenziós térben az adatpontok közötti távolság mérése kritikus szerepet játszik. Gyakran használt metrikák az Euklideszi távolság, Manhattan-távolság, és Cosinus-távolság.</p>
+
+            <div class="slide-excerpt">
+              <div class="slide-excerpt-title">Többdimenziós minta</div>
+              <p><span class="math"><b><i>X</i></b><sub>1</sub>, <b><i>X</i></b><sub>2</sub>, …, <b><i>X</i></b><sub><i>n</i></sub></span>: <span class="math"><i>p</i></span>-dimenziós véletlen vektorok, egy <span class="math"><i>p</i></span>-dimenziós minta.</p>
+              <p><strong>Definíció.</strong> Mintaátlag vektor: <span class="math"><b><i>X̄</i></b> = <span class="frac"><span class="num">1</span><span class="den"><i>n</i></span></span> ∑<sub><i>i</i>=1</sub><sup><i>n</i></sup> <b><i>X</i></b><sub><i>i</i></sub>.</span></p>
+              <p><em>Tapasztalati (empirikus) kovarianciamátrix:</em> <span class="math"><b>S</b><sub><i>n</i></sub> = <span class="frac"><span class="num">1</span><span class="den"><i>n</i> − 1</span></span> ∑<sub><i>i</i>=1</sub><sup><i>n</i></sup> (<b><i>X</i></b><sub><i>i</i></sub> − <b><i>X̄</i></b>)(<b><i>X</i></b><sub><i>i</i></sub> − <b><i>X̄</i></b>)<sup>T</sup>.</span></p>
+              <p><em>Korrigálatlan tapasztalati kovarianciamátrix:</em> <span class="math"><b>S</b><sub><i>n</i></sub><sup>*</sup> = <span class="frac"><span class="num">1</span><span class="den"><i>n</i></span></span> ∑<sub><i>i</i>=1</sub><sup><i>n</i></sup> (<b><i>X</i></b><sub><i>i</i></sub> − <b><i>X̄</i></b>)(<b><i>X</i></b><sub><i>i</i></sub> − <b><i>X̄</i></b>)<sup>T</sup>.</span></p>
+            </div>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Adattáblából geometria</h3>
+            <p>
+              Gondolj az <span class="math"><i>X</i></span> adatmátrixra úgy, mint egy Excel-táblázatra: minden <strong>sor</strong> egy egyed (pl. egy ember vagy egy virág), minden <strong>oszlop</strong> pedig egy mért jellemző (magasság, súly, életkor). Ha van <span class="math"><i>p</i></span> oszlop, akkor minden sor egy pont egy <span class="math"><i>p</i></span>-dimenziós térben!
+            </p>
+            <p>
+              A pontok középpontja a <strong>mintaátlag vektor</strong> (<span class="math"><i>X̄</i></span>), a szóródásukat és együttmozgásukat pedig a <strong>kovarianciamátrix</strong> (<span class="math">S<sub><i>n</i></sub></span>) írja le. Két pont távolságát többféleképpen mérhetjük: légvonalban (<em>Euklideszi</em>), háztömbök mentén (<em>Manhattan</em>), vagy az origóból mutató irányuk szöge alapján (<em>Cosinus</em>).
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Mintaátlag &amp; Távolságmetrikák (Euklideszi / Manhattan / Cosinus)</strong>
+                <small>Húzd az A és B pontokat, vagy kattints bárhová új adatpont felvételéhez!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-t6-s1-metric="euclidean">Euklideszi</button>
+                <button class="btn-chip" data-t6-s1-metric="manhattan">Manhattan</button>
+                <button class="btn-chip" data-t6-s1-metric="cosine">Cosinus</button>
+                <button class="btn-step" id="t6-s1-reset">Újra</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t6-s1" width="600" height="360"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t6-s1-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T6 SEC 2: TÖBBDIMENZIÓS NORMÁLIS ELOSZLÁS -->
+    <section id="t6-sec-2" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (2. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">2. Többdimenziós normális eloszlás</h2>
+            <p class="verbatim-p">
+              <u><strong>A többdimenziós normális eloszlás</strong></u>, vagy más néven multivariáns normális eloszlás, a valószínűségszámítás és statisztika egyik alapvető fogalma. Ez egy kiterjesztése az egyváltozós normális eloszlásnak több változóra.
+            </p>
+            <p class="verbatim-p">A többdimenziós normális (Gauss-) eloszlás:</p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math"><i>X</i> ~ <i>N</i><sub><i>p</i></sub>(<i>μ</i>, Σ)</span>
+            </div>
+            <p class="verbatim-p"><strong>N:</strong> Normális eloszlást jelöl.</p>
+            <p class="verbatim-p"><strong>p:</strong> A dimenziók száma (tehát, hogy hány változód van).</p>
+            <p class="verbatim-p"><strong><i>μ</i> (mű):</strong> A várható érték vektor (a "középpont").</p>
+            <p class="verbatim-p"><strong>Σ (szigma):</strong> A kovariancia-mátrix (ez határozza meg az alakzatot és az irányokat).</p>
+
+            <p class="verbatim-p"><strong>1. Paraméterei:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Várható érték:</strong> Ez egy n-dimenziós vektor, amely az eloszlás középértékét jelöli.</li>
+              <li><strong>Kovariancia-mátrix:</strong> Ez egy nxn-es pozitív definit mátrix, amely leírja az egyes változók közötti kapcsolatokat és azok szórását.</li>
+            </ul>
+            <p class="verbatim-p">
+              <strong>2. Sűrűségfüggvény:</strong> A sűrűségfüggvény egy <strong>folytonos</strong> valószínűségi változó eloszlását írja le, ahol a függvény görbéje alatti terület határozza meg annak a valószínűségét, hogy az érték egy adott tartományba esik.
+            </p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math"><i>f</i>(<i>x</i>) = <span class="frac"><span class="num">1</span><span class="den">(2<i>π</i>)<sup><i>p</i>/2</sup> |Σ|<sup>1/2</sup></span></span> exp( − <span class="frac"><span class="num">1</span><span class="den">2</span></span> (<i>x</i> − <i>μ</i>)<sup>T</sup> Σ<sup>−1</sup> (<i>x</i> − <i>μ</i>) )</span>
+            </div>
+            <p class="verbatim-p">
+              <span class="math">(<i>x</i> − <i>μ</i>)<sup>T</sup> Σ<sup>−1</sup> (<i>x</i> − <i>μ</i>)</span> az úgynevezett <strong>Mahalanobis-távolság négyzete</strong>.
+            </p>
+            <p class="verbatim-p"><strong>3. Jellemzők:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Marginalizáció:</strong> A többdimenziós normális eloszlás bármely részmintája (marginal distribution) szintén normális eloszlású.</li>
+              <li><strong>Feltételes eloszlás:</strong> Ha a többdimenziós normális eloszlást kettéosztjuk két részvektorra, akkor ezek feltételes eloszlásai is normális eloszlásúak lesznek.</li>
+              <li><strong>Függetlenség:</strong> Ha két változó kovarianciája nulla, akkor azok függetlenek egymástól.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Haranggörbéből ellipszis-felhő és Mahalanobis-távolság</h3>
+            <p>
+              2 dimenzióban a normális eloszlás sűrűségfüggvénye egy domb, amelynek a szintvonalai <strong>ellipszisek</strong>. Ha a változók korrelálatlanok (<span class="math"><i>ρ</i> = 0</span>), az ellipszis tengelyei párhuzamosak a koordinátatengelyekkel; ha korreláltak, az ellipszis elfordul és megnyúlik.
+            </p>
+            <p>
+              <strong>Miért különleges a Mahalanobis-távolság?</strong> A sima Euklideszi távolság nem veszi figyelembe a szórást és a korrelációt. A Mahalanobis-távolság viszont az ellipszisek mentén mér: megmondja, hány „szórásnyira” (<span class="math"><i>σ</i></span>) van egy pont az eloszlás fő irányaihoz képest!
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>2D Normális eloszlás &amp; Mahalanobis-ellipszisek</strong>
+                <small>Állítsd a korrelációt (ρ), és kattints a térre a Mahalanobis-távolság méréséhez!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-play" id="t6-s2-play">Szünet</button>
+                <button class="btn-step" id="t6-s2-reset">Újra</button>
+              </div>
+            </div>
+            <div class="slider-row">
+              <label>Korreláció (ρ): <strong id="t6-s2-rho-val">0.70</strong></label>
+              <input type="range" id="t6-s2-rho" min="-0.9" max="0.9" step="0.05" value="0.7" />
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t6-s2" width="600" height="360"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t6-s2-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T6 SEC 3: FŐKOMPONENS-ANALÍZIS (PCA) -->
+    <section id="t6-sec-3" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (3. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">3. Főkomponensanalízis (PCA)</h2>
+            <p class="verbatim-p">
+              <u><strong>A főkomponens-analízis (Principal Component Analysis, PCA)</strong></u> egy statisztikai módszer, amelyet arra használnak, hogy csökkentsék az adatok dimenzióját, miközben megőrzik azok legfontosabb jellemzőit. Ez különösen hasznos akkor, ha az adatok nagy dimenziójúak, és a cél az adatok vizualizálása.
+            </p>
+            <p class="verbatim-p"><strong>A főkomponens-analízis lépései</strong></p>
+            <ol class="verbatim-ol">
+              <li><strong>Adatok standardizálása:</strong> Az adatok különböző mértékegységekben lehetnek, ezért azokat standardizálni kell, hogy az átlaguk 0, szórásuk pedig 1 legyen.</li>
+              <li><strong>Kovariancia mátrix kiszámítása:</strong> Ez a mátrix mutatja meg az adatok különböző dimenziói közötti kapcsolatokat.</li>
+              <li><strong>Sajátvektorok és sajátértékek kiszámítása:</strong> A kovariancia mátrix sajátvektorait és sajátértékeit kell kiszámítani. A sajátvektorok az adatok új tengelyeit (főkomponensek) reprezentálják, a sajátértékek pedig azt mutatják meg, hogy mennyi információt tartalmaz egy-egy főkomponens.</li>
+              <li><strong>Főkomponensek kiválasztása:</strong> Azokat a főkomponenseket választjuk ki, amelyek a legnagyobb sajátértékekkel rendelkeznek, mert ezek tartalmazzák a legtöbb információt az adatok varianciájáról.</li>
+              <li><strong>Adatok átalakítása:</strong> Az eredeti adatokat az új, csökkentett dimenziójú térbe vetítjük a kiválasztott főkomponensek segítségével.</li>
+            </ol>
+            <p class="verbatim-p"><strong>Főkomponens-analízis előnyei</strong></p>
+            <p class="verbatim-p">Dimenziócsökkentés, Zajcsökkentés, Adatvizualizáció, Modellek teljesítményének javítása</p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Hogyan tömörítjük az adatokat a legkisebb veszteséggel?</h3>
+            <p>
+              Képzeld el, hogy egy 3D-s tárgyról egy 2D-s fényképet akarsz készíteni úgy, hogy a lehető legtöbb részlet látszódjon. Nyilván nem éléről fotózod le, hanem arról az oldalról, amerre a <strong>legszélesebb</strong> (legnagyobb a szórása/varianciája)!
+            </p>
+            <p>
+              A PCA pontosan ezt teszi: elforgatja a koordináta-rendszert a kovariancia-mátrix sajátvektorai irányába (<span class="math">PC<sub>1</sub>, PC<sub>2</sub></span>). A <span class="math">PC<sub>1</sub></span> mentén a legnagyobb a szórás (<span class="math"><i>λ</i><sub>1</sub></span>), ezért ha a pontokat merőlegesen rávetítjük erre az egyetlen tengelyre, 2 dimenzióból 1 dimenziót csináltunk minimális információvesztéssel!
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>PCA animáció: Sajátvektorok &amp; merőleges vetítés PC₁-re</strong>
+                <small>Figyeld, hogyan vetül a 2D pontfelhő az 1D főkomponens-tengelyre!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-play" id="t6-s3-play">Szünet</button>
+                <button class="btn-step" id="t6-s3-proj">Vetítés váltása</button>
+              </div>
+            </div>
+            <div class="slider-row">
+              <label>Adatfelhő szöge: <strong id="t6-s3-angle-val">28°</strong></label>
+              <input type="range" id="t6-s3-angle" min="-75" max="75" step="1" value="28" />
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t6-s3" width="600" height="360"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t6-s3-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T6 SEC 4: FAKTORANALÍZIS -->
+    <section id="t6-sec-4" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (3–4. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">4. Faktoranalízis</h2>
+            <p class="verbatim-p">
+              <u><strong>A faktoranalízis</strong></u> egy statisztikai módszer, a megfigyelt változók közötti korrelációkat kisebb számú (nem megfigyelt) látens változó lineáris kombinációnak segítségével magyarázó technika. Példa: Spearman 1904 -&gt; Gyerek vizsgaeredményei 3 tárgyból.
+            </p>
+            <div class="slide-excerpt">
+              <p>Tapasztalati korrelációs mátrix:</p>
+              <p style="text-align:center;">
+                <span class="math"><b>R</b> = <span class="matrix matrix-round matrix-3">
+                  <span>1.00</span><span>0.83</span><span>0.78</span>
+                  <span>0.83</span><span>1.00</span><span>0.67</span>
+                  <span>0.78</span><span>0.67</span><span>1.00</span>
+                </span> .</span>
+              </p>
+              <p>Spearman azt találta, hogy a következő <em>egy-faktormodell</em> jól illeszkedik az adatokra.</p>
+              <p>
+                <span class="math"><i>X</i><sub>1</sub> = <i>λ</i><sub>1</sub> <i>f</i> + <i>e</i><sub>1</sub>, &nbsp;&nbsp; <i>f</i> : közös faktor, általános intelligencia.</span><br />
+                <span class="math"><i>X</i><sub>2</sub> = <i>λ</i><sub>2</sub> <i>f</i> + <i>e</i><sub>2</sub>, &nbsp;&nbsp; <i>λ</i><sub>1</sub>, <i>λ</i><sub>2</sub>, <i>λ</i><sub>3</sub> : faktor súlyok.</span><br />
+                <span class="math"><i>X</i><sub>3</sub> = <i>λ</i><sub>3</sub> <i>f</i> + <i>e</i><sub>3</sub>, &nbsp;&nbsp; <i>e</i><sub>1</sub>, <i>e</i><sub>2</sub>, <i>e</i><sub>3</sub> : egyedi faktorok, hibák.</span>
+              </p>
+            </div>
+            <p class="verbatim-p"><strong>A faktoranalízis lépései</strong></p>
+            <ol class="verbatim-ol">
+              <li><strong>Adatok standardizálása:</strong> Hasonlóan a PCA-hoz, az adatokat standardizálni kell, hogy összehasonlíthatóvá váljanak.</li>
+              <li><strong>Korrelációs mátrix kiszámítása:</strong> A faktoranalízis a változók közötti korrelációkat elemzi, ezért első lépésként a korrelációs mátrixot kell kiszámítani.</li>
+              <li><strong>Közösségi értékek meghatározása:</strong> Ezek az értékek azt mutatják meg, hogy a változók mennyi varianciáját magyarázzák a közös faktorok.</li>
+              <li><strong>Faktorok kinyerése:</strong> Különböző módszerekkel, például főtengely módszerrel (principal axis method), maximum likelihood módszerrel (ML) vagy legkisebb négyzetek módszerével (LS) kinyerhetjük a faktorokat.</li>
+              <li><strong>Faktormátrix forgatása:</strong> A faktorok jobb értelmezhetősége érdekében a faktormátrixot forgathatjuk (ortogonális forgatás, mint például Varimax, vagy ferde forgatás, mint például Promax).</li>
+              <li><strong>Faktorok értelmezése:</strong> A forgatott faktorok alapján értelmezzük a faktorokat, és meghatározzuk, hogy mely megfigyelt változók mely faktorokhoz tartoznak.</li>
+            </ol>
+            <p class="verbatim-p"><strong>Faktoranalízis előnyei</strong></p>
+            <p class="verbatim-p">Rejtett struktúrák feltárása, Dimenziócsökkentés, Különböző változók közötti kapcsolatok megértése</p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Rejtett „mozgatórugók” és a Varimax-forgatás értelme</h3>
+            <p>
+              Míg a PCA csak matematikai összefoglaló tengelyeket keres, a faktoranalízis azt feltételezi, hogy a háttérben valódi <strong>rejtett (látens) okok</strong> húzódnak meg: például a matematika, fizika és informatika jegyek mögött egy „reál/logikai” faktor, az irodalom és történelem mögött pedig egy „humán” faktor.
+            </p>
+            <p>
+              A nyers faktorok gyakran nehezen értelmezhetők, mert minden tárgy „kicsit ide is, kicsit oda is” tartozik. A <strong>Varimax-forgatás</strong> addig forgatja a merőleges faktortengelyeket, amíg minden egyes változó lehetőleg csak <em>egy</em> faktorhoz kapjon nagy súlyt!
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Faktortengelyek Varimax-forgatása (2 rejtett faktor)</strong>
+                <small>Figyeld, hogyan állnak rá a forgatott tengelyek a reál és humán tárgycsoportra!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-play" id="t6-s4-play">Szünet</button>
+              </div>
+            </div>
+            <div class="slider-row">
+              <label>Forgatási szög (θ): <strong id="t6-s4-rot-val">0°</strong></label>
+              <input type="range" id="t6-s4-rot" min="0" max="45" step="0.5" value="0" />
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t6-s4" width="600" height="360"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t6-s4-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T6 SEC 5: KANONIKUS KORRELÁCIÓANALÍZIS (CCA) -->
+    <section id="t6-sec-5" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (4. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">5. Kanonikus korrelációanalízis (CCA)</h2>
+            <p class="verbatim-p">
+              <u><strong>A kanonikus korrelációanalízis (Canonical Correlation Analysis, CCA)</strong></u> egy statisztikai módszer, amelyet arra használnak, hogy két változócsoport közötti kapcsolatokat vizsgálják. A cél az, hogy megtalálják azokat a lineáris kombinációkat mindkét változócsoportban, amelyek maximalizálják a két csoport közötti korrelációt.
+            </p>
+            <div class="slide-excerpt">
+              <p>
+                <em>Kanonikus korrelációanalízis:</em> keressük az <span class="math"><b><i>X</i></b></span> és <span class="math"><b><i>Y</i></b></span> azon <span class="math"><b><i>g</i></b><sup>T</sup><b><i>X</i></b></span> és <span class="math"><b><i>h</i></b><sup>T</sup><b><i>Y</i></b></span> lineáris projekcióit, amik a legjobban korrelálnak egymással. Korrelációjuk:
+              </p>
+              <div class="formula-box" style="text-align:center;">
+                <span class="math">Corr(<b><i>g</i></b><sup>T</sup><b><i>X</i></b>, <b><i>h</i></b><sup>T</sup><b><i>Y</i></b>) = <span class="frac"><span class="num">Cov(<b><i>g</i></b><sup>T</sup><b><i>X</i></b>, <b><i>h</i></b><sup>T</sup><b><i>Y</i></b>)</span><span class="den"><span class="sqrt">Var(<b><i>g</i></b><sup>T</sup><b><i>X</i></b>) Var(<b><i>h</i></b><sup>T</sup><b><i>Y</i></b>)</span></span></span> = <span class="frac"><span class="num"><b><i>g</i></b><sup>T</sup> Σ<sub><i>XY</i></sub> <b><i>h</i></b></span><span class="den"><span class="sqrt"><b><i>g</i></b><sup>T</sup> Σ<sub><i>XX</i></sub> <b><i>g</i></b></span> <span class="sqrt"><b><i>h</i></b><sup>T</sup> Σ<sub><i>YY</i></sub> <b><i>h</i></b></span></span></span> .</span>
+              </div>
+            </div>
+            <p class="verbatim-p"><strong>A kanonikus korrelációanalízis lépései:</strong></p>
+            <ol class="verbatim-ol">
+              <li><strong>Adatok standardizálása:</strong> Az adatokat standardizálni kell, hogy összehasonlíthatóvá váljanak. Ezáltal az adatok átlagát 0-ra és szórását 1-re állítjuk.</li>
+              <li><strong>Kovariancia és korrelációs mátrixok kiszámítása:</strong> Az egyes változócsoportok közötti kovariancia és korrelációs mátrixokat kell kiszámítani.</li>
+              <li><strong>Kanonikus súlyok meghatározása:</strong> Olyan kanonikus súlyokat (lineáris kombinációk koefficienseit) kell találni, amelyek maximálják a két változócsoport közötti korrelációt.</li>
+              <li><strong>Kanonikus változók kiszámítása:</strong> Az eredeti változókból kiszámítjuk a kanonikus változókat a meghatározott súlyok felhasználásával.</li>
+              <li><strong>Kanonikus korrelációk értékelése:</strong> A kanonikus változók közötti korrelációkat értékeljük, és meghatározzuk a legjelentősebb korrelációkat.</li>
+            </ol>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Két változócsoport közötti legerősebb „közös hang”</h3>
+            <p>
+              Képzeld el, hogy az egyik változócsoport (<span class="math"><i>X</i></span>) a testmozgási szokásokat írja le (futás, úszás), a másik (<span class="math"><i>Y</i></span>) pedig az egészségügyi mutatókat (vérnyomás, nyugalmi pulzus).
+            </p>
+            <p>
+              A CCA egy-egy súlyvektort (<span class="math"><i>g</i></span> és <span class="math"><i>h</i></span>) keres a két táblázatnak úgy, hogy a belőlük képzett két új összetett mutató (<span class="math"><i>U</i> = <i>g</i><sup>T</sup><i>X</i></span> és <span class="math"><i>V</i> = <i>h</i><sup>T</sup><i>Y</i></span>) <strong>a lehető legerősebben korreláljon egymással</strong>!
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>CCA projekció-optimalizáló labor (gᵀX és hᵀY)</strong>
+                <small>Forgasd a g és h irányokat, vagy keresd meg az optimális kanonikus korrelációt!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-play" id="t6-s5-play">Szünet</button>
+                <button class="btn-step" id="t6-s5-opt">Optimumra állítás</button>
+              </div>
+            </div>
+            <div class="slider-row">
+              <label>g szöge:</label>
+              <input type="range" id="t6-s5-g" min="-90" max="90" step="1" value="-40" />
+              <label>h szöge:</label>
+              <input type="range" id="t6-s5-h" min="-90" max="90" step="1" value="30" />
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t6-s5" width="600" height="360"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t6-s5-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T6 SEC 6: OSZTÁLYOZÁSI MÓDSZEREK – ML ÉS BAYES -->
+    <section id="t6-sec-6" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (5. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">6. Osztályozási módszerek: Maximum Likelihood és Bayes osztályozás</h2>
+            <p class="verbatim-p">
+              <u><strong>Az osztályozási módszerek</strong></u> különböző statisztikai és gépi tanulási technikákat alkalmaznak az adatok kategorizálására. A maximum likelihood (ML) és Bayes osztályozást, valamint a lineáris és kvadratikus diszkriminálást, továbbá a legközelebbi szomszéd módszert.
+            </p>
+            <p class="verbatim-p"><u><strong>Maximum Likelihood (ML) osztályozás</strong></u></p>
+            <p class="verbatim-p">
+              Az ML osztályozás célja az, hogy az adott adatpontot ahhoz az osztályhoz rendelje, amelyik a legvalószínűbb, azaz maximálja a valószínűségi függvényt.
+            </p>
+            <ol class="verbatim-ol">
+              <li><strong>Adatok gyűjtése:</strong> Gyűjtsd össze a megfigyeléseket és az azokhoz tartozó címkéket (osztályokat).</li>
+              <li><strong>Valószínűségi eloszlások meghatározása:</strong> Határozd meg az egyes osztályokhoz tartozó valószínűségi eloszlásokat.</li>
+              <li><strong>Maximum Likelihood számítása:</strong> Számítsd ki az adatpont valószínűségét minden osztályra, és rendeld az adatpontot ahhoz az osztályhoz, amelyiknél a valószínűség a legnagyobb.</li>
+            </ol>
+
+            <div class="slide-excerpt">
+              <div class="slide-excerpt-title">Maximum-likelihood döntés</div>
+              <p><span class="math"><i>L</i><sub><i>k</i></sub>(<b><i>x</i></b>)</span>: az <span class="math"><b><i>X</i></b></span> feltételes likelihood függvénye az <span class="math"><b><i>X</i></b> ∈ Π<sub><i>k</i></sub></span> feltétel mellett; ismert.</p>
+              <p><strong>Definíció.</strong> A maximum-likelihood döntésfüggvény (osztályozó) egy adott <span class="math"><b><i>x</i></b> ∈ ℝ<sup><i>p</i></sup></span> megfigyelést abba az osztályba sorolja, amely osztályra az <span class="math"><i>L</i><sub><i>k</i></sub>(<b><i>x</i></b>), <i>k</i> = 1, 2, …, <i>K</i></span>, likelihood függvény értéke a legnagyobb, azaz</p>
+              <div class="formula-box" style="text-align:center;">
+                <span class="math"><i>d</i>(<b><i>x</i></b>) = arg max<sub><i>k</i>=1,2,…,<i>K</i></sub> <i>L</i><sub><i>k</i></sub>(<b><i>x</i></b>).</span>
+              </div>
+              <p><em>Ha több ilyen osztály van, akkor közülük egyenletes eloszlás szerint választunk.</em></p>
+              <p><strong>Példák.</strong><br />
+              1. <span class="math"><b><i>X</i></b> = (<i>X</i><sub>1</sub>, <i>X</i><sub>2</sub>, …, <i>X</i><sub><i>p</i></sub>)<sup>T</sup></span> polinomiális eloszlású. Osztályok:<br />
+              <span class="math">Π<sub>1</sub></span>: polinomiális <span class="math">(<i>n</i>, <i>α</i><sub>1</sub>, <i>α</i><sub>2</sub>, …, <i>α</i><sub><i>p</i></sub>)</span> paraméterekkel; &nbsp; <span class="math">Π<sub>2</sub></span>: polinomiális <span class="math">(<i>n</i>, <i>β</i><sub>1</sub>, <i>β</i><sub>2</sub>, …, <i>β</i><sub><i>p</i></sub>)</span> paraméterekkel.<br />
+              Likelihood függvények:<br />
+              <span class="math"><i>L</i><sub>1</sub>(<i>x</i>) = <span class="frac"><span class="num"><i>n</i>!</span><span class="den"><i>x</i><sub>1</sub>! <i>x</i><sub>2</sub>! … <i>x</i><sub><i>p</i></sub>!</span></span> <i>α</i><sub>1</sub><sup><i>x</i><sub>1</sub></sup> <i>α</i><sub>2</sub><sup><i>x</i><sub>2</sub></sup> … <i>α</i><sub><i>p</i></sub><sup><i>x</i><sub><i>p</i></sub></sup>, &nbsp;&nbsp; <i>L</i><sub>2</sub>(<i>x</i>) = <span class="frac"><span class="num"><i>n</i>!</span><span class="den"><i>x</i><sub>1</sub>! <i>x</i><sub>2</sub>! … <i>x</i><sub><i>p</i></sub>!</span></span> <i>β</i><sub>1</sub><sup><i>x</i><sub>1</sub></sup> <i>β</i><sub>2</sub><sup><i>x</i><sub>2</sub></sup> … <i>β</i><sub><i>p</i></sub><sup><i>x</i><sub><i>p</i></sub></sup>.</span></p>
+            </div>
+
+            <p class="verbatim-p"><u><strong>Bayes osztályozás</strong></u></p>
+            <p class="verbatim-p">
+              A Bayes osztályozó a Bayes-tételt használja, hogy az adatpontok osztályvalószínűségeit meghatározza.
+            </p>
+            <ol class="verbatim-ol">
+              <li><strong>Bayes-tétel alkalmazása:</strong> A posterior valószínűség meghatározása a prior valószínűségek és a feltételes valószínűségek segítségével.</li>
+              <li><strong>Osztály kiválasztása:</strong> Az adatpontot ahhoz az osztályhoz rendeljük, amelyik a legnagyobb posterior valószínűséggel rendelkezik.</li>
+            </ol>
+
+            <div class="slide-excerpt">
+              <p><strong>Definíció.</strong> A Bayes döntésfüggvény (osztályozó) egy adott <span class="math"><b><i>x</i></b> ∈ ℝ<sup><i>p</i></sup></span> megfigyelést abba az osztályba sorolja, amely osztályra az <span class="math"><i>π</i><sub><i>k</i></sub> <i>L</i><sub><i>k</i></sub>(<b><i>x</i></b>), <i>k</i> = 1, 2, …, <i>K</i></span>, értéke a legnagyobb, azaz</p>
+              <div class="formula-box" style="text-align:center;">
+                <span class="math"><i>d</i>(<b><i>x</i></b>) = arg max<sub><i>k</i>=1,2,…,<i>K</i></sub> <i>π</i><sub><i>k</i></sub> <i>L</i><sub><i>k</i></sub>(<b><i>x</i></b>).</span>
+              </div>
+              <p><strong>Példa</strong><br />
+              Van három szabályos érménk, ahol a fej (0) és az írás (1) valószínűsége azonos, valamint 5 fejnehéz és 2 írás-nehéz érménk, ahol a fejdobás esélyei rendre 3/4 és 1/4.<br />
+              <span class="math"><i>X</i></span>: egy véletlenszerűen kiválasztott érme feldobásával kapott eredmény.<br />
+              <strong>Osztályok:</strong> <span class="math">Π<sub>1</sub></span>: szabályos; <span class="math">Π<sub>2</sub></span>: fejnehéz; <span class="math">Π<sub>3</sub></span>: írás-nehéz. <strong>Apriori valószínűségek:</strong> <span class="math"><i>π</i><sub>1</sub> = 0.3, <i>π</i><sub>2</sub> = 0.5, <i>π</i><sub>3</sub> = 0.2</span>.<br />
+              <strong>Feltételes eloszlások:</strong><br />
+              <span class="math"><i>L</i><sub>1</sub>(0) = P(<i>X</i> = 0 | <i>X</i> ∈ Π<sub>1</sub>) = P(fej | szabályos) = 1/2, &nbsp;&nbsp; <i>L</i><sub>1</sub>(1) = 1 − <i>L</i><sub>1</sub>(0) = 1/2;</span><br />
+              <span class="math"><i>L</i><sub>2</sub>(0) = P(<i>X</i> = 0 | <i>X</i> ∈ Π<sub>2</sub>) = P(fej | fejnehéz) = 3/4, &nbsp;&nbsp; <i>L</i><sub>2</sub>(1) = 1 − <i>L</i><sub>2</sub>(0) = 1/4;</span><br />
+              <span class="math"><i>L</i><sub>3</sub>(0) = P(<i>X</i> = 0 | <i>X</i> ∈ Π<sub>3</sub>) = P(fej | írás-nehéz) = 1/4, &nbsp;&nbsp; <i>L</i><sub>3</sub>(1) = 1 − <i>L</i><sub>3</sub>(0) = 3/4.</span></p>
+            </div>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Mi a különbség az ML és a Bayes osztályozó között?</h3>
+            <p>
+              Az <strong>ML osztályozó</strong> csak azt kérdezi: <em>„Ha ez az adat ebből a csoportból származik, mekkora eséllyel jött volna ki éppen ez az érték?”</em> (<span class="math"><i>L</i><sub><i>k</i></sub>(<i>x</i>)</span>). Viszont nem törődik azzal, hogy az egyik osztály esetleg tízszer gyakoribb a valóságban!
+            </p>
+            <p>
+              A <strong>Bayes osztályozó</strong> megszorozza a likelihoodot az <strong>apriori valószínűséggel</strong> (<span class="math"><i>π</i><sub><i>k</i></sub></span>): ha egy betegség nagyon ritka (<span class="math"><i>π</i><sub>2</sub> = 0.05</span>), akkor még egy gyanús mérés esetén sem mondja rá azonnal, hogy biztosan beteg – eltolja a döntési határt a gyakoribb osztály javára.
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>ML vs. Bayes döntési határ mozgása a prior függvényében</strong>
+                <small>Válts ML és Bayes között, és húzd az apriori valószínűség csúszkát!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-t6-s6-mode="bayes">Bayes (πₖ · Lₖ)</button>
+                <button class="btn-chip" data-t6-s6-mode="ml">ML (csak Lₖ)</button>
+                <button class="btn-play" id="t6-s6-play">Szünet</button>
+              </div>
+            </div>
+            <div class="slider-row">
+              <label>Apriori (π₁ / π₂): <strong id="t6-s6-pi-val">0.70 / 0.30</strong></label>
+              <input type="range" id="t6-s6-pi" min="0.1" max="0.9" step="0.05" value="0.7" />
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t6-s6" width="600" height="360"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t6-s6-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T6 SEC 7: LDA & QDA -->
+    <section id="t6-sec-7" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (6–7. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">7. Lineáris és Kvadratikus Diszkrimináns Analízis (LDA &amp; QDA)</h2>
+
+            <p class="verbatim-p"><u><strong>Lineáris Diszkrimináns Analízis (LDA)</strong></u></p>
+            <p class="verbatim-p">Az LDA célja a különböző osztályok közötti szétválasztás maximalizálása egy lineáris határ mentén.</p>
+            <ol class="verbatim-ol">
+              <li><strong>Középértékek és kovariancia mátrix számítása:</strong> Számítsd ki az egyes osztályok középértékeit és az összesített kovariancia mátrixot.</li>
+              <li><strong>Diszkrimináns függvény:</strong> Az osztályok közötti lineáris határ meghatározása</li>
+            </ol>
+            <div class="slide-excerpt">
+              <div class="slide-excerpt-title">Lineáris diszkriminanciaanalízis (LDA)</div>
+              <p><span class="math">Π<sub><i>k</i></sub></span>: egy <span class="math">𝒩<sub><i>p</i></sub>(<b><i>μ</i></b><sub><i>k</i></sub>, <b>Σ</b>)</span> <span class="math"><i>p</i></span>-dimenziós normális eloszlás, <span class="math"><i>k</i> = 1, 2, …, <i>K</i></span>.</p>
+              <p>A <span class="math">Π<sub><i>k</i></sub></span> és <span class="math">Π<sub><i>ℓ</i></sub></span> osztályok log-esélyhányadosa:</p>
+              <p>A log-esélyhányadosok az <span class="math"><b><i>x</i></b></span> lineáris függvényei, az <span class="math">ℛ<sub><i>k</i></sub></span> és <span class="math">ℛ<sub><i>ℓ</i></sub></span> osztályozási tartományokat hipersíkok (két dimenzióban egyenesek) választják el:</p>
+              <div class="formula-box" style="text-align:center;">
+                <span class="math"><i>L</i><sub><i>kℓ</i></sub>(<b><i>x</i></b>) = <b><i>x</i></b><sup>T</sup> <b><i>b</i></b><sub><i>kℓ</i></sub> + <i>b</i><sub>0<i>kℓ</i></sub> = 0.</span>
+              </div>
+              <p>Az osztályozási tartományok lineáris szeparálása: <em>lineáris diszkriminanciaanalízis</em>.</p>
+            </div>
+
+            <p class="verbatim-p" style="margin-top:16px;"><u><strong>Kvadratikus Diszkrimináns Analízis (QDA)</strong></u></p>
+            <p class="verbatim-p">A QDA hasonló az LDA-hoz, de megengedi, hogy az egyes osztályok különböző kovariancia mátrixokkal rendelkezzenek, így kvadratikus határvonalakat eredményez.</p>
+            <ol class="verbatim-ol">
+              <li><strong>Középértékek és kovariancia mátrixok számítása:</strong> Számítsd ki az egyes osztályok középértékeit és kovariancia mátrixait.</li>
+              <li><strong>Diszkrimináns függvény:</strong> Az osztályok közötti kvadratikus határ meghatározása</li>
+            </ol>
+            <div class="slide-excerpt">
+              <div class="slide-excerpt-title">Kvadratikus diszkriminanciaanalízis (QDA)</div>
+              <p><span class="math">Π<sub><i>k</i></sub></span>: egy <span class="math">𝒩<sub><i>p</i></sub>(<b><i>μ</i></b><sub><i>k</i></sub>, <b>Σ</b><sub><i>k</i></sub>)</span> <span class="math"><i>p</i></span>-dimenziós normális eloszlás, <span class="math"><i>k</i> = 1, 2, …, <i>K</i></span>.</p>
+              <p>A <span class="math">Π<sub><i>k</i></sub></span> és <span class="math">Π<sub><i>ℓ</i></sub></span> osztályok log-esélyhányadosa:</p>
+              <p>A log-esélyhányadosok az <span class="math"><b><i>x</i></b></span> kvadratikus függvényei; az <span class="math">ℛ<sub><i>k</i></sub></span> és <span class="math">ℛ<sub><i>ℓ</i></sub></span> osztályozási tartományokat az</p>
+              <div class="formula-box" style="text-align:center;">
+                <span class="math"><i>L</i><sub><i>kℓ</i></sub>(<b><i>x</i></b>) = <b><i>x</i></b><sup>T</sup> <b><i>A</i></b><sub><i>kℓ</i></sub> <b><i>x</i></b> + <b><i>x</i></b><sup>T</sup> <b><i>a</i></b><sub><i>kℓ</i></sub> + <i>a</i><sub>0<i>kℓ</i></sub> = 0</span>
+              </div>
+              <p>megoldásai szeparálják.</p>
+            </div>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Egyetlen közös Σ → egyenesek; osztályonkénti Σₖ → görbék</h3>
+            <p>
+              Mind az LDA, mind a QDA azt feltételezi, hogy az egyes osztályok többdimenziós normális eloszlásúak. Amikor összehasonlítjuk két osztály sűrűségének arányát (log-esélyhányadosát), a másodfokú <span class="math"><i>x</i><sup>T</sup> Σ<sup>−1</sup> <i>x</i></span> tag <strong>pontosan kiesik</strong>, ha minden osztálynak ugyanaz a <span class="math">Σ</span> kovarianciamátrixa – ezért marad <strong>egyenes</strong> (hipersík) a határ az LDA-ban!
+            </p>
+            <p>
+              Ha viszont minden osztály saját <span class="math">Σ<sub><i>k</i></sub></span> alakot kap (QDA), a másodfokú tag megmarad, így a határok parabolák, ellipszisek vagy hiperbolák lesznek.
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Iris-jellegű 3 osztály szeparálása: LDA vs. QDA</strong>
+                <small>Válts LDA és QDA között, és kattints bárhová új pont besorolásához!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-t6-s7-mode="lda">LDA (egyenes határok)</button>
+                <button class="btn-chip" data-t6-s7-mode="qda">QDA (görbült határok)</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t6-s7" width="600" height="360"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t6-s7-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T6 SEC 8: LEGKÖZELEBBI SZOMSZÉD (k-NN) -->
+    <section id="t6-sec-8" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (8. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">8. Legközelebbi Szomszéd Módszer (k-Nearest Neighbors, k-NN)</h2>
+            <p class="verbatim-p">A k-NN egy nem-parametrikus módszer, amely az adatok hasonlóságára alapoz.</p>
+            <ol class="verbatim-ol">
+              <li><strong>Távolságmérték kiválasztása:</strong> Válassz egy távolságmértéket, például Euklideszi távolságot.</li>
+              <li><strong>Legközelebbi szomszédok keresése:</strong> Az adatpontot rendeld ahhoz az osztályhoz, amelyikhez a k legközelebbi szomszéd többsége tartozik.</li>
+              <li><strong>Osztály kiválasztása:</strong> Az új adatpont osztályát a legközelebbi szomszédok osztályai alapján határozzuk meg.</li>
+            </ol>
+
+            <div class="slide-excerpt">
+              <div class="slide-excerpt-title">k-legközelebbi társ módszer</div>
+              <p><span class="math"><i>ϱ</i>(·, ·)</span>: távolság (metrika) az <span class="math">ℝ<sup><i>p</i></sup></span> téren.</p>
+              <p>Tanulóadatok: <span class="math">(<b><i>X</i></b><sub>1</sub>; <i>Y</i><sub>1</sub>), (<b><i>X</i></b><sub>2</sub>; <i>Y</i><sub>2</sub>), …, (<b><i>X</i></b><sub><i>n</i></sub>; <i>Y</i><sub><i>n</i></sub>)</span>.</p>
+              <p><span class="math"><b><i>x</i></b></span>: az osztályozandó <span class="math"><b><i>X</i></b></span> vektor egy realizációja.</p>
+              <p>Rendezzük át a tanulóadatokat az <span class="math"><b><i>x</i></b></span> vektortól való távolság szerint:</p>
+              <p><span class="math">(<b><i>X</i></b><sub>(1)</sub>; <i>Y</i><sub>(1)</sub>), (<b><i>X</i></b><sub>(2)</sub>; <i>Y</i><sub>(2)</sub>), …, (<b><i>X</i></b><sub>(<i>n</i>)</sub>; <i>Y</i><sub>(<i>n</i>)</sub>), &nbsp; ahol &nbsp; <i>ϱ</i>(<b><i>X</i></b><sub>(1)</sub>, <b><i>x</i></b>) ≤ <i>ϱ</i>(<b><i>X</i></b><sub>(2)</sub>, <b><i>x</i></b>) ≤ … ≤ <i>ϱ</i>(<b><i>X</i></b><sub>(<i>n</i>)</sub>, <b><i>x</i></b>).</span></p>
+              <p>
+                <strong>Definíció.</strong> A <em>k-legközelebbi társ módszer</em> (<em>k</em>-NN: <em>k</em>-nearest neighbour classifier) az <span class="math"><b><i>x</i></b></span> vektort abba az osztályba sorolja, mely osztály a leggyakoribb a <span class="math"><i>k</i></span> legközelebbi tanulóvektorhoz tartozó <span class="math">{<i>Y</i><sub>(1)</sub>, <i>Y</i><sub>(2)</sub>, …, <i>Y</i><sub>(<i>k</i>)</sub>}</span> címkék között.
+              </p>
+              <p>Speciális eset: <span class="math"><i>k</i> = 1</span>. Az 1-legközelebbi társ módszer döntésfüggvénye: <span class="math"><i>d</i>(<b><i>x</i></b>) = <i>Y</i><sub>(1)</sub>.</span></p>
+            </div>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>„Mondd meg, kik a szomszédaid, megmondom, ki vagy!”</h3>
+            <p>
+              A k-NN <strong>nem feltételez előre semmilyen eloszlást</strong> (ezért hívjuk <em>nem-parametrikusnak</em>). Egyszerűen megjegyzi az összes tanulópontot, és ha jön egy új <span class="math"><i>x</i></span> pont, megkeresi a hozzá legközelebbi <span class="math"><i>k</i></span> darab szomszédot, majd ezek többségi szavazással döntenek.
+            </p>
+            <p>
+              <strong>Miért számít <span class="math"><i>k</i></span> értéke?</strong> Ha <span class="math"><i>k</i> = 1</span>, egyetlen kilógó zajos pont is „szigetet” hoz létre maga körül. Nagyobb <span class="math"><i>k</i></span> (pl. 3 vagy 5) kisimítja a döntési határt!
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Interaktív k-NN döntési tartományok és szomszéd-kör</strong>
+                <small>Válts k=1, 3, 5, 7 között és nézd a szigetesedést / kisimulást! Kattints bárhová!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip" data-t6-s8-k="1">k = 1</button>
+                <button class="btn-chip active" data-t6-s8-k="3">k = 3</button>
+                <button class="btn-chip" data-t6-s8-k="5">k = 5</button>
+                <button class="btn-chip" data-t6-s8-k="7">k = 7</button>
+                <button class="btn-play" id="t6-s8-play">Szünet</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t6-s8" width="600" height="360"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t6-s8-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T6 SEC 9: TÖBBDIMENZIÓS SKÁLÁZÁS (MDS) -->
+    <section id="t6-sec-9" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (8–9. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">9. Többdimenziós skálázás (MDS)</h2>
+            <p class="verbatim-p">
+              <u><strong>A többdimenziós skálázás (Multidimensional Scaling, MDS)</strong></u> egy olyan statisztikai technika, amelyet arra használnak, hogy magas dimenziójú adatokat alacsonyabb dimenziójú térben ábrázoljanak, miközben a pontok közötti távolságok relatív viszonyát megőrzik. Az MDS célja az, hogy az adatok közötti hasonlóságokat vagy különbségeket vizuálisan ábrázolhatóvá tegye.
+            </p>
+            <p class="verbatim-p"><strong>A többdimenziós skálázás lépései:</strong></p>
+            <ol class="verbatim-ol">
+              <li><strong>Távolságmérték meghatározása:</strong> Első lépésként az adatok közötti távolságokat kell kiszámítani. Ezt különböző metrikákkal lehet megtenni, például Euklideszi távolság, Manhattan-távolság stb.</li>
+              <li><strong>Távolságmátrix létrehozása:</strong> Az egyes adatpontok közötti távolságokat tartalmazó mátrixot kell létrehozni.</li>
+              <li><strong>Alacsony dimenziójú reprezentáció keresése:</strong> Olyan alacsonyabb dimenziójú térben kell megtalálni az adatpontok új helyzetét, hogy a pontok közötti távolságok a lehető legjobban hasonlítsanak az eredeti távolságokhoz.</li>
+              <li><strong>Vizualizáció:</strong> Az új koordináták segítségével az adatokat alacsonyabb dimenzióban (pl. 2D vagy 3D) ábrázoljuk.</li>
+            </ol>
+            <p class="verbatim-p">
+              <strong>Előnyök:</strong> Vizuális megjelenítés, Különbségek ábrázolása,<br />
+              <strong>Hátrányok:</strong> Skálázhatóság, Távolságfüggőség
+            </p>
+
+            <div class="slide-excerpt">
+              <div class="slide-excerpt-title">A többdimenziós skálázás feladata</div>
+              <p><strong>Feladat.</strong> Adjuk meg <span class="math"><i>n</i></span> darab pont térbeli reprezentációját a pontok közötti <span class="math"><i>n</i>(<i>n</i> − 1)/2</span> távolság (hasonlóság, proximity) alapján.</p>
+              <p><strong>Példák.</strong></p>
+              <p>1. Adott 12 brit nagyváros egymástól való közúti távolsága mérföldben kifejezve. Ezek alapján rajzoljuk fel a városokat egy térképre. <em>Nem euklideszi távolságok.</em></p>
+              <p>2. A Föld 18 nagyvárosa közötti légijáratok repülési útvonalainak hossza (km). <em>Nem euklideszi távolságok, mivel a repülőgépek geodetikus mentén repülnek.</em></p>
+              <p>3. <strong>Morse kódok</strong> (Rothkopf, 1957). Morse kód: 26 betű, 10 számjegy.<br />
+              <em>Kísérlet:</em> A Morse ábécét nem ismerő 598 személynek a 36 kódszóból kiválasztott párokat játszottak le. Minden egyes párt kétszer hallgattak meg váltott sorrendben (pl. AB, majd BA) és az alanynak el kellett döntenie, a párok elemei megegyeztek-e, vagy sem. Két kódszó hasonlóságát az mutatta, az alanyok hány százaléka tekintette azokat azonosnak.<br />
+              <span class="math"><b>M</b></span>: hasonlósági mátrix. Nem szimmetrikus, mert figyelembe veszi a lejátszás sorrendjét.<br />
+              A Morse kódok hasonlósági mátrixa: <span class="math"><b>A</b> := <span class="frac"><span class="num">1</span><span class="den">2</span></span> (<b>M</b> + <b>M</b><sup>T</sup>).</span></p>
+            </div>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Térkép rajzolása kizárólag távolságtáblázatból</h3>
+            <p>
+              Képzeld el, hogy nincs GPS-koordinátád városokról, csak egy útikönyv hátuljában lévő táblázatod arról, hogy melyik város hány kilométerre van a többitől. Az MDS egy olyan 2D-s elrendezést keres, amelyben a pontok közti távolságok hibája (a <strong>Stressz</strong>) a lehető legkisebb – így magától kirajzolódik Nagy-Britannia térképe!
+            </p>
+            <p>
+              <em>(Megjegyzés: mivel a távolságok elforgatásra és tükrözésre invariánsak, az MDS néha fejjel lefelé vagy elforgatva adja vissza a térképet, de az egymáshoz viszonyított elhelyezkedés pontos!)</em>
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>MDS térkép-rekonstrukció brit nagyvárosok távolságaiból</strong>
+                <small>Nézd, ahogy véletlen pontokból a stressz-minimalizálás összerakja a térképet!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-play" id="t6-s9-play">Szünet</button>
+                <button class="btn-step" id="t6-s9-scramble">Újrakeverés</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t6-s9" width="600" height="360"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t6-s9-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span id="footer-text">5. Tétel – Többváltozós optimalizálás • Szó szerinti szöveg + magyarázó labor</span>
+  </footer>
+
+  <script type="module" src="js/app.js?v=3"></script>
+</body>
+</html>

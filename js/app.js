@@ -1,0 +1,215 @@
+import { initTheoremEditor } from './editor.js';
+import { initSection1 } from './sections/sec1-unconstrained.js';
+import { initSection2 } from './sections/sec2-lagrange.js';
+import { initSection3 } from './sections/sec3-gradient.js';
+import { initSection4 } from './sections/sec4-trust-region.js';
+import { initSection5 } from './sections/sec5-newton.js';
+import { initSection6 } from './sections/sec6-quasi-newton.js';
+import { initSection7 } from './sections/sec7-conjugate-gradient.js';
+import { initSection8 } from './sections/sec8-least-squares.js';
+import { initSection9 } from './sections/sec9-stochastic.js';
+
+import { initT6Section1 } from './t6-sections/t6-sec1-sample.js';
+import { initT6Section2 } from './t6-sections/t6-sec2-normal.js';
+import { initT6Section3 } from './t6-sections/t6-sec3-pca.js';
+import { initT6Section4 } from './t6-sections/t6-sec4-factor.js';
+import { initT6Section5 } from './t6-sections/t6-sec5-cca.js';
+import { initT6Section6 } from './t6-sections/t6-sec6-ml-bayes.js';
+import { initT6Section7 } from './t6-sections/t6-sec7-lda-qda.js';
+import { initT6Section8 } from './t6-sections/t6-sec8-knn.js';
+import { initT6Section9 } from './t6-sections/t6-sec9-mds.js';
+
+import { initT4Section1 } from './t4-sections/t4-sec1-split.js';
+import { initT4Section2 } from './t4-sections/t4-sec2-curves.js';
+import { initT4Section3 } from './t4-sections/t4-sec3-metrics.js';
+import { initT4Section4 } from './t4-sections/t4-sec4-svm.js';
+import { initT4Section5 } from './t4-sections/t4-sec5-kmeans.js';
+import { initT4Section6 } from './t4-sections/t4-sec6-dimred.js';
+import { initT4Section7 } from './t4-sections/t4-sec7-anomaly.js';
+import { initT4Section8 } from './t4-sections/t4-sec8-recsys.js';
+import { initT4Section9 } from './t4-sections/t4-sec9-mapreduce.js';
+
+const sections = [
+  { id: 't4-sec-1', tetel: 't4', ctrl: initT4Section1() },
+  { id: 't4-sec-2', tetel: 't4', ctrl: initT4Section2() },
+  { id: 't4-sec-3', tetel: 't4', ctrl: initT4Section3() },
+  { id: 't4-sec-4', tetel: 't4', ctrl: initT4Section4() },
+  { id: 't4-sec-5', tetel: 't4', ctrl: initT4Section5() },
+  { id: 't4-sec-6', tetel: 't4', ctrl: initT4Section6() },
+  { id: 't4-sec-7', tetel: 't4', ctrl: initT4Section7() },
+  { id: 't4-sec-8', tetel: 't4', ctrl: initT4Section8() },
+  { id: 't4-sec-9', tetel: 't4', ctrl: initT4Section9() },
+  { id: 'sec-1', tetel: 't5', ctrl: initSection1() },
+  { id: 'sec-2', tetel: 't5', ctrl: initSection2() },
+  { id: 'sec-3', tetel: 't5', ctrl: initSection3() },
+  { id: 'sec-4', tetel: 't5', ctrl: initSection4() },
+  { id: 'sec-5', tetel: 't5', ctrl: initSection5() },
+  { id: 'sec-6', tetel: 't5', ctrl: initSection6() },
+  { id: 'sec-7', tetel: 't5', ctrl: initSection7() },
+  { id: 'sec-8', tetel: 't5', ctrl: initSection8() },
+  { id: 'sec-9', tetel: 't5', ctrl: initSection9() },
+  { id: 't6-sec-1', tetel: 't6', ctrl: initT6Section1() },
+  { id: 't6-sec-2', tetel: 't6', ctrl: initT6Section2() },
+  { id: 't6-sec-3', tetel: 't6', ctrl: initT6Section3() },
+  { id: 't6-sec-4', tetel: 't6', ctrl: initT6Section4() },
+  { id: 't6-sec-5', tetel: 't6', ctrl: initT6Section5() },
+  { id: 't6-sec-6', tetel: 't6', ctrl: initT6Section6() },
+  { id: 't6-sec-7', tetel: 't6', ctrl: initT6Section7() },
+  { id: 't6-sec-8', tetel: 't6', ctrl: initT6Section8() },
+  { id: 't6-sec-9', tetel: 't6', ctrl: initT6Section9() }
+];
+
+sections.forEach((s) => s.ctrl.draw(0));
+
+const savedTetel = localStorage.getItem('active_tetel_v1');
+let activeTetel = ['t4', 't5', 't6'].includes(savedTetel) ? savedTetel : 't4';
+
+const visibleSet = new Set();
+const visObserver = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visibleSet.add(entry.target.id);
+      else visibleSet.delete(entry.target.id);
+    }
+  },
+  { rootMargin: '120px 0px' }
+);
+sections.forEach((s) => {
+  const el = document.getElementById(s.id);
+  if (el) visObserver.observe(el);
+});
+
+let lastTs = performance.now();
+function loop(ts) {
+  const dt = Math.min(0.05, (ts - lastTs) / 1000);
+  lastTs = ts;
+  for (const s of sections) {
+    if (s.tetel === activeTetel && visibleSet.has(s.id)) {
+      s.ctrl.draw(dt);
+    }
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+const editor = initTheoremEditor();
+
+const tetelBtns = document.querySelectorAll('.tetel-btn');
+const mains = {
+  t4: document.getElementById('main-t4'),
+  t5: document.getElementById('main-t5'),
+  t6: document.getElementById('main-t6')
+};
+const tocs = {
+  t4: document.getElementById('toc-t4'),
+  t5: document.getElementById('toc-t5'),
+  t6: document.getElementById('toc-t6')
+};
+const brandBadge = document.getElementById('brand-badge');
+const brandTitle = document.getElementById('brand-title');
+const footerText = document.getElementById('footer-text');
+
+const meta = {
+  t4: {
+    badge: '4. TÉTEL',
+    title: 'Gépi tanulás, SVM, klaszterezés, ajánlórendszerek & Map-Reduce',
+    footer: '4. Tétel – Gépi tanulás és nagy adathalmazok • Szó szerinti szöveg + magyarázó labor'
+  },
+  t5: {
+    badge: '5. TÉTEL',
+    title: 'Numerikus módszerek és optimalizálás',
+    footer: '5. Tétel – Többváltozós optimalizálás • Szó szerinti szöveg + magyarázó labor'
+  },
+  t6: {
+    badge: '6. TÉTEL',
+    title: 'Többdimenziós statisztika és osztályozás',
+    footer: '6. Tétel – Többdimenziós statisztikai módszerek • Szó szerinti szöveg + magyarázó labor'
+  }
+};
+
+function switchTetel(nextTetel, scrollReset = true) {
+  activeTetel = nextTetel;
+  localStorage.setItem('active_tetel_v1', activeTetel);
+
+  tetelBtns.forEach((b) => b.classList.toggle('active', b.dataset.tetel === activeTetel));
+  for (const key of ['t4', 't5', 't6']) {
+    if (mains[key]) mains[key].hidden = key !== activeTetel;
+    if (tocs[key]) tocs[key].hidden = key !== activeTetel;
+  }
+
+  brandBadge.textContent = meta[activeTetel].badge;
+  brandTitle.textContent = meta[activeTetel].title;
+  footerText.textContent = meta[activeTetel].footer;
+
+  editor.setActiveTetel(activeTetel);
+  sections.filter((s) => s.tetel === activeTetel).forEach((s) => s.ctrl.draw(0));
+  if (scrollReset) window.scrollTo({ top: 0, behavior: 'instant' });
+  updateScrollUI();
+}
+
+tetelBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    switchTetel(btn.dataset.tetel, true);
+  });
+});
+
+// View mode switching (Osztott nézet / Csak a tétel / Kikérdező mód)
+const segBtns = document.querySelectorAll('.seg-btn');
+segBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    segBtns.forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    const view = btn.dataset.view;
+    document.body.classList.remove('view-split', 'view-verbatim', 'view-quiz');
+    if (view !== 'split') {
+      document.body.classList.add(`view-${view}`);
+    }
+    document.querySelectorAll('.verbatim-pane.revealed').forEach((p) => p.classList.remove('revealed'));
+    editor.syncEditableState();
+  });
+});
+
+document.querySelectorAll('.verbatim-pane').forEach((pane) => {
+  pane.addEventListener('click', () => {
+    if (document.body.classList.contains('view-quiz')) {
+      pane.classList.toggle('revealed');
+    }
+  });
+});
+
+// Theme toggle
+const themeBtn = document.getElementById('theme-toggle');
+const themeIcon = themeBtn.querySelector('.theme-icon');
+themeBtn.addEventListener('click', () => {
+  const isLight = document.documentElement.getAttribute('data-theme') !== 'dark';
+  const next = isLight ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  themeIcon.textContent = next === 'light' ? 'Sötét mód' : 'Világos mód';
+});
+
+const progressFill = document.getElementById('progress-fill');
+
+function updateScrollUI() {
+  const activeMain = mains[activeTetel];
+  const activeToc = tocs[activeTetel];
+  if (!activeMain || !activeToc) return;
+
+  const scrollTop = window.scrollY;
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  progressFill.style.width = `${Math.min(100, (scrollTop / maxScroll) * 100)}%`;
+
+  const secEls = Array.from(activeMain.querySelectorAll('.section-block'));
+  let activeId = secEls[0]?.id || '';
+  const offset = 180;
+  for (const el of secEls) {
+    if (el.offsetTop <= scrollTop + offset) {
+      activeId = el.id;
+    }
+  }
+  activeToc.querySelectorAll('.toc-pill').forEach((pill) => {
+    pill.classList.toggle('active', pill.dataset.sec === activeId);
+  });
+}
+
+window.addEventListener('scroll', updateScrollUI, { passive: true });
+switchTetel(activeTetel, false);
