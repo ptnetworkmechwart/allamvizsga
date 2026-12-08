@@ -122,7 +122,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
             backing: .buffered,
             defer: false
         )
-        window.title = "4., 5. & 6. Tétel – Jegyzet & Animációk"
+        window.title = "3., 4., 5. & 6. Tétel – Jegyzet & Animációk"
         window.delegate = self
         window.minSize = NSSize(width: 560, height: 400)
         window.isReleasedWhenClosed = false
@@ -157,7 +157,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
     private func setupMenuBar() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         if let button = statusItem.button {
-            button.title = "4–6. Tétel"
+            button.title = "3–6. Tétel"
             button.toolTip = "Bal kattintás: Megnyitás / Elrejtés • Jobb kattintás: Menü"
             button.target = self
             button.action = #selector(statusBarClicked(_:))

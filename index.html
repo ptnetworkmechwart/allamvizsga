@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4., 5. &amp; 6. Tétel – Gépi tanulás, Optimalizálás &amp; Többdimenziós statisztika</title>
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <title>3., 4., 5. &amp; 6. Tétel – Gépi tanulás, Optimalizálás &amp; Többdimenziós statisztika</title>
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <header class="topbar">
@@ -19,6 +19,7 @@
 
       <div class="topbar-controls">
         <div class="segmented" role="group" aria-label="Tétel választása">
+          <button class="tetel-btn" data-tetel="t3">3. Tétel</button>
           <button class="tetel-btn" data-tetel="t4">4. Tétel</button>
           <button class="tetel-btn active" data-tetel="t5">5. Tétel</button>
           <button class="tetel-btn" data-tetel="t6">6. Tétel</button>
@@ -37,6 +38,18 @@
       </div>
     </div>
 
+    <nav id="toc-t3" class="toc-bar" aria-label="3. Tétel fejezetei" hidden>
+      <a href="#t3-intro" class="toc-pill active" data-sec="t3-intro">Bevezető</a>
+      <a href="#t3-sec-1" class="toc-pill" data-sec="t3-sec-1">1. Felügyelt / Nem felügyelt</a>
+      <a href="#t3-sec-2" class="toc-pill" data-sec="t3-sec-2">2. Lineáris regresszió &amp; GD</a>
+      <a href="#t3-sec-3" class="toc-pill" data-sec="t3-sec-3">3. Normálás, Polinom, Normál egy.</a>
+      <a href="#t3-sec-4" class="toc-pill" data-sec="t3-sec-4">4. Logisztikus regresszió</a>
+      <a href="#t3-sec-5" class="toc-pill" data-sec="t3-sec-5">5. Regularizáció</a>
+      <a href="#t3-sec-6" class="toc-pill" data-sec="t3-sec-6">6. Neurális hálók</a>
+      <a href="#t3-sec-7" class="toc-pill" data-sec="t3-sec-7">7. Aktivációs függvények</a>
+      <a href="#t3-sec-8" class="toc-pill" data-sec="t3-sec-8">8. Backpropagation</a>
+      <a href="#t3-sec-9" class="toc-pill" data-sec="t3-sec-9">9. Gradiensellenőrzés</a>
+    </nav>
     <nav id="toc-t4" class="toc-bar" aria-label="4. Tétel fejezetei" hidden>
       <a href="#t4-intro" class="toc-pill active" data-sec="t4-intro">Bevezető</a>
       <a href="#t4-sec-1" class="toc-pill" data-sec="t4-sec-1">1. Adatfelbontás</a>
@@ -110,6 +123,840 @@
     </div>
     <div class="reading-progress"><div id="progress-fill"></div></div>
   </header>
+
+  <main id="main-t3" class="container" hidden>
+    <!-- T3 INTRO -->
+    <section id="t3-intro" class="hero-card section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1/13. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <p class="eyebrow">3. TÉTEL</p>
+            <h1 class="thesis-title">
+              3. TÉTEL: Felügyelt- és nem felügyelt tanulás; Egy és többváltozós lineáris regresszió; Gradiens csökkenési eljárás; Sztochasztikus és mini-batch gradiens csökkentés; Leírók normálása; Polinomiális regresszió; Normál egyenlet; Logisztikus regresszió; Két- és többosztályos osztályozás; Regularizáció (alul- és túltanulás); Regularizált lineáris és logisztikus regresszió; Neurális hálók; Backpropagation algoritmus; Numerikus gradiensellenőrzés.
+            </h1>
+            <hr class="thesis-divider" />
+            <p class="verbatim-p">
+              <strong>A Gépi tanulás (Machine Learning) három fő kategóriából áll: Felügyelt, Nem Felügyelt és Megerősítéses tanulás (Reinforcement Learning) + Ajánló rendszerek -&gt; Arthur Samuel és Tom Mitchell definíciókat határozott meg</strong>
+            </p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Áttekintés &amp; felépítés</div>
+          <div class="explain-box">
+            <h3>Miről szól a 3. tétel?</h3>
+            <p>
+              Ez a tétel a <strong>gépi tanulás teljes alapozó ívét</strong> járja végig: a tanulási típusoktól (felügyelt / nem felügyelt) a lineáris és polinomiális regresszión, normáláson és gradienscsökkenésen át a logisztikus osztályozásig, regularizációig, majd végül a mélytanulás alapjáig (neurális hálók, aktivációs függvények, Backpropagation és gradiensellenőrzés).
+            </p>
+            <div class="roadmap-grid">
+              <div class="roadmap-item"><strong>1–3.</strong> Tanulástípusok, Lineáris/Polinom regresszió, Normálás</div>
+              <div class="roadmap-item"><strong>4–5.</strong> Logisztikus regresszió, Osztályozás &amp; Regularizáció</div>
+              <div class="roadmap-item"><strong>6–7.</strong> Neurális hálók &amp; Aktivációs függvények</div>
+              <div class="roadmap-item"><strong>8–9.</strong> Backpropagation &amp; Numerikus ellenőrzés</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T3 SEC 1: FELÜGYELT ÉS NEM FELÜGYELT TANULÁS -->
+    <section id="t3-sec-1" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">1. Felügyelt- és nem felügyelt tanulás</h2>
+
+            <p class="verbatim-p"><u><strong>Felügyelt tanulás (Supervised Learning)</strong></u></p>
+            <p class="verbatim-p">
+              A felügyelt tanulás egy olyan gépi tanulási technika, amelynél a modell tanítása felcímkézett adatokkal történik. Ez azt jelenti, hogy az adatokhoz tartozik egy bemeneti és egy kívánt kimeneti érték. A modell feladata, hogy megtanulja az összefüggést a bemeneti adatok és a hozzájuk tartozó kimeneti értékek között, hogy később új, nem látott adatok esetén is képes legyen helyes kimeneti értékeket előrejelezni.
+            </p>
+            <p class="verbatim-p">
+              A cél: <strong>megtanulni egy függvényt</strong> <span class="math"><i>f</i><sub><i>θ</i></sub> : <i>X</i> → <i>Y</i></span>, amely bemenetből (<span class="math"><i>x</i></span>) kimenetet (<span class="math"><i>y</i></span>) prediktál. Adott egy tanítóhalmaz:
+            </p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math">D = {(<i>x</i><sup>(<i>i</i>)</sup>, <i>y</i><sup>(<i>i</i>)</sup>)}<sup><i>m</i></sup><sub><i>i</i>=1</sub></span>
+            </div>
+            <p class="verbatim-p">ahol <span class="math"><i>x</i><sup>(<i>i</i>)</sup></span> a bemeneti vektor, <span class="math"><i>y</i><sup>(<i>i</i>)</sup></span> a hozzá tartozó címke (label).</p>
+            <p class="verbatim-p">Például:</p>
+            <ul class="verbatim-ul">
+              <li><strong>Regresszió:</strong> Lakásárak előrejelzése</li>
+              <li><strong>Osztályozás:</strong> spam, nem spam e-mailek osztályozása</li>
+            </ul>
+
+            <p class="verbatim-p"><u><strong>Nem felügyelt tanulás (Unsupervised Learning)</strong></u></p>
+            <p class="verbatim-p">
+              A <strong>nem felügyelt tanulás</strong> esetén a modell olyan adatokkal dolgozik, amelyekhez <strong>nincs hozzárendelve címke vagy kimeneti érték</strong>. A modell feladata, hogy az adatok közötti struktúrát, mintázatokat vagy kapcsolatokat találja meg, anélkül, hogy konkrét iránymutatást kapna arról, hogy mit kellene keresnie.
+            </p>
+            <p class="verbatim-p">Azaz nincsenek címkék, csak <span class="math"><i>x</i><sup>(<i>i</i>)</sup></span> értékek állnak rendelkezésre.</p>
+            <p class="verbatim-p">Például:</p>
+            <ul class="verbatim-ul">
+              <li><strong>Klaszterezés:</strong> K-Means -&gt; Vásárlói szokások alapján a vásárlók csoportosítása</li>
+              <li><strong>Dimenziócsökkentés:</strong> PCA (Principal Component Analysis – Fő komponens alanízis)</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Tanárral vs. önálló felfedezéssel</h3>
+            <p>
+              <strong>Felügyelt tanulás:</strong> Olyan, mintha megoldókulccsal gyakorolnál – minden példához oda van írva a helyes válasz (<span class="math"><i>y</i><sup>(<i>i</i>)</sup></span>). Ha a válasz folytonos szám (pl. ár), az <em>regresszió</em>; ha kategória (pl. spam/nem spam), az <em>osztályozás</em>.
+            </p>
+            <p>
+              <strong>Nem felügyelt tanulás:</strong> Nincs megoldókulcs, csak nyers adatok (<span class="math"><i>x</i><sup>(<i>i</i>)</sup></span>). A gépnek magának kell észrevennie, kik hasonlítanak egymásra (<em>klaszterezés</em>), vagy hogyan lehet kevesebb adattal leírni őket (<em>dimenziócsökkentés</em>).
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Felügyelt (Osztályozás / Regresszió) vs. Nem felügyelt tanulás</strong>
+                <small>Válts a három tanulási feladat között!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-t3-s1-mode="supervised_clf">Felügyelt: Osztályozás</button>
+                <button class="btn-chip" data-t3-s1-mode="supervised_reg">Felügyelt: Regresszió</button>
+                <button class="btn-chip" data-t3-s1-mode="unsupervised">Nem felügyelt</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t3-s1" width="600" height="340"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t3-s1-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T3 SEC 2: LINEÁRIS REGRESSZIÓ & GRADIENSCSÖKKENÉS -->
+    <section id="t3-sec-2" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (2–4. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">2. Egy- és többváltozós lineáris regresszió, Gradienscsökkenés</h2>
+            <p class="verbatim-p">
+              <u><strong>A lineáris regresszió</strong></u> egy statisztikai módszer, amelyet a függő és független változók közötti kapcsolat modellezésére használnak. A függő és független változók között lineáris kapcsolatnak kell fennállnia.
+            </p>
+            <ul class="verbatim-ul">
+              <li><strong>Függő változó:</strong> ház ára</li>
+              <li><strong>Független változó:</strong> ház mérete, szobák száma</li>
+            </ul>
+            <p class="verbatim-p">Két fő típusa van:</p>
+            <ul class="verbatim-ul">
+              <li><strong>egyváltozós lineáris regresszió:</strong> Prediktáljuk y kimeneti változó értékét x bemeneti változó alapján</li>
+              <li><strong>többváltozós lineáris regresszió:</strong> Prediktáljuk y kimeneti változó értékét több (x₁, x₂, … xₙ) bemeneti változó alapján</li>
+            </ul>
+
+            <p class="verbatim-p"><u><strong>Egyváltozós lineáris regresszió (Simple Linear Regression)</strong></u></p>
+            <p class="verbatim-p">
+              Az egyváltozós lineáris regresszióban csak egy független változó (x) és egy függő változó (y) van. A cél a legjobban illeszkedő egyenes illesztése az adatokra.
+            </p>
+            <p class="verbatim-p">Egyszerű lineáris regresszió <strong>Hipotézis függvénye:</strong></p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math"><i>ŷ</i> = <i>h</i><sub><i>θ</i></sub>(<i>x</i>) = <i>θ</i><sub>0</sub> + <i>θ</i><sub>1</sub><i>x</i></span>
+            </div>
+            <p class="verbatim-p"><strong>Mátrixos alakban</strong></p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math"><i>h</i><sub><i>θ</i></sub>(<i>x</i>) = [<i>θ</i><sub>0</sub>, <i>θ</i><sub>1</sub> … <i>θ</i><sub><i>n</i></sub>] <span class="matrix" style="grid-template-columns:auto;"><span><i>x</i><sub>0</sub></span><span>⋮</span><span><i>x</i><sub><i>n</i></sub></span></span> = <i>θ</i><sub>0</sub> * <i>x</i><sup>T</sup></span>
+            </div>
+            <ul class="verbatim-ul">
+              <li>X = A bemeneti változókat tartalmazó mátrix</li>
+              <li><i>θ</i> = súlyvektor</li>
+              <li><i>h</i><sub><i>θ</i></sub>(<i>x</i>) = a kimeneti érték (predikció, azaz a hipotézis függvény)</li>
+            </ul>
+            <p class="verbatim-p">A hibafüggvénye a <strong>négyzetes hibafüggvény:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Az előrejelzett (<strong><i>h</i><sub><i>θ</i></sub>(<i>x</i>)</strong>) és a tényleges (y) értékek közötti négyzetes eltérésének átlagát méri:</li>
+              <li>A legjobb egyenes az lesz, amelynek a szórt pontok átlagos négyzetének távolsága a lehető legkisebb lesz, azaz <strong>minimalizálják a négyzetes hibát:</strong></li>
+            </ul>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math"><i>J</i>(<i>θ</i>) = <span class="frac"><span class="num">1</span><span class="den">2<i>m</i></span></span> ∑<sub><i>i</i>=1</sub><sup><i>m</i></sup> (<i>h</i><sub><i>θ</i></sub>(<i>x</i><sup>(<i>i</i>)</sup>) − <i>y</i><sup>(<i>i</i>)</sup>)<sup>2</sup></span>
+            </div>
+            <ul class="verbatim-ul">
+              <li>m = az adatok száma</li>
+              <li><i>h</i><sub><i>θ</i></sub>(<i>x</i><sup>(<i>i</i>)</sup>) = a hipotézis által becsült érték, azaz a <strong>predikció</strong></li>
+              <li><i>y</i><sup>(<i>i</i>)</sup> = tényleges kimeneti érték, azaz a <strong>címke</strong></li>
+            </ul>
+
+            <p class="verbatim-p"><u><strong>Többváltozós lineáris regresszió (Multiple Linear Regression)</strong></u></p>
+            <p class="verbatim-p">
+              A többváltozós lineáris regresszió célja, hogy <strong>megbecsülje egy függő változó</strong> (<span class="math"><i>y</i></span>) értékét <strong>több független változó</strong> (<span class="math"><i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, …, <i>x</i><sub><i>p</i></sub></span>) alapján, <strong>lineáris kapcsolatot feltételezve köztük.</strong>
+            </p>
+            <p class="verbatim-p">Hipotézis függvénye:</p>
+            <ul class="verbatim-ul">
+              <li>
+                a kimeneti változót <span class="math"><i>y</i></span> próbálja prediktálni a bemeneti változók (<span class="math"><i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, …, <i>x</i><sub><i>n</i></sub></span>) alapján:
+                <div class="formula-box" style="text-align:center;">
+                  <span class="math"><i>h</i><sub><i>θ</i></sub>(<i>x</i>) = <i>θ</i><sup>T</sup><i>x</i> = <i>θ</i><sub>0</sub> + <i>θ</i><sub>1</sub><i>x</i><sub>1</sub> + ⋯ + <i>θ</i><sub><i>n</i></sub><i>x</i><sub><i>n</i></sub></span>
+                </div>
+              </li>
+              <li><i>h</i><sub><i>θ</i></sub>(<i>x</i>) hipotézis függvény</li>
+              <li><i>θ</i> = a [<i>θ</i><sub>0</sub>, <i>θ</i><sub>1</sub>, …, <i>θ</i><sub><i>n</i></sub>]<sup>T</sup> súlyvektor</li>
+              <li>x = [1, x₁, x₂, …, xₙ]<sup>T</sup> bemeneti vektor ahol az első elem mindig 1, hogy a <i>θ</i><sub>0</sub>-t is bele lehessen foglalni a mátrixos formába</li>
+            </ul>
+            <p class="verbatim-p">Hibafüggvénye:</p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math"><i>J</i>(<i>θ</i>) = <span class="frac"><span class="num">1</span><span class="den">2<i>m</i></span></span> (<i>Xθ</i> − <i>y</i>)<sup>T</sup> (<i>Xθ</i> − <i>y</i>)</span>
+            </div>
+
+            <p class="verbatim-p">
+              <u><strong>A gradienscsökkenés (Gradient Descent)</strong></u> egy optimalizálási algoritmus, amelyet gyakran használnak gépi tanulási modellek tanítására, különösen lineáris regresszió és neurális hálózatok esetén. Az algoritmus célja a modell súlyainak optimalizálása úgy, hogy minimalizálja a hibafüggvényt
+            </p>
+            <p class="verbatim-p">Iteratív optimalizálási algoritmus:</p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math"><i>θ</i><sub><i>j</i></sub> := <i>θ</i><sub><i>j</i></sub> − <i>α</i> <span class="frac"><span class="num">∂<i>J</i>(<i>θ</i>)</span><span class="den">∂<i>θ</i><sub><i>j</i></sub></span></span></span>
+            </div>
+            <ul class="verbatim-ul">
+              <li>
+                ahol <i>α</i> a tanulási ráta. A lépés nagyságát határozza meg:
+                <ul class="verbatim-ul">
+                  <li>Ha túl nagy: minimumot átugorhatjuk</li>
+                  <li>Ha túl kicsi: nagyon lassú a konvergencia</li>
+                </ul>
+              </li>
+              <li><span class="math"><span class="frac"><span class="num">∂<i>J</i>(<i>θ</i>)</span><span class="den">∂<i>θ</i><sub><i>j</i></sub></span></span></span> a hibafüggvény (parciális) deriváltja az adott paraméterre vonatkozóan.</li>
+            </ul>
+            <p class="verbatim-p">
+              A derivált megmutatja hogy a hiba melyik irányba változik a legnagyobb mértékben. A hibafüggvény mentén mindig a legmeredekebb csökkenés irányába lépünk.
+            </p>
+
+            <p class="verbatim-p"><strong>Gradienscsökkenési eljárás lépései:</strong></p>
+            <p class="verbatim-p"><strong>1. Kezdőértékek beállítása:</strong><br />- Válasszunk kezdőértékeket a modell paramétereihez (például súlyokhoz és bias-hoz).</p>
+            <p class="verbatim-p"><strong>2. Hibafüggvény meghatározása:</strong><br />- Határozzuk meg a hibafüggvényt, amelyet minimalizálni szeretnénk. Például a lineáris regressziónál ez lehet a négyzetes hibafüggvény (Mean Squared Error - MSE).<br />- Határozzuk meg alpha értékét</p>
+            <p class="verbatim-p"><strong>3. Gradiens számítása:</strong><br />- Számoljuk ki a hibafüggvény gradiensét a paraméterek szerint. A gradiens mutatja meg, hogy a hibafüggvény hogyan változik a paraméterek változásával.</p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math"><i>θ</i><sub><i>j</i></sub> := <i>θ</i><sub><i>j</i></sub> − <i>α</i> <span class="frac"><span class="num">∂<i>J</i>(<i>θ</i>)</span><span class="den">∂<i>θ</i><sub><i>j</i></sub></span></span></span>
+            </div>
+            <p class="verbatim-p"><strong>4. Paraméterek frissítése:</strong><br />- A paramétereket frissítjük úgy, hogy lépünk egy kicsit az ellentétes irányba, mint amerre a gradiens mutat.</p>
+            <p class="verbatim-p"><strong>5. Iteráció és konvergencia:</strong><br />- Ismételjük a gradiens számítását és a paraméterek frissítését addig, amíg a hibafüggvény értéke nem csökken elég alacsonyra, vagy amíg a paraméterek változása elég kicsi nem lesz (konvergencia).</p>
+
+            <p class="verbatim-p"><strong>Gradienscsökkenés típusai:</strong></p>
+            <p class="verbatim-p"><u><strong>- Batch Gradient Descent:</strong></u><br />- Az összes adatpontot használja az egyes gradiens lépések számításához.<br />- Pontos, de nagy adathalmaz esetén lassú lehet.</p>
+            <p class="verbatim-p"><u><strong>- Stochastic Gradient Descent (SGD):</strong></u><br />- Minden egyes adatpont után frissíti a paramétereket.<br />- Gyorsabb, de zajosabb lehet, ami okozhat ingadozásokat a hibafüggvényben.</p>
+            <p class="verbatim-p"><u><strong>- Mini-batch Gradient Descent:</strong></u><br />- Az adatokat kisebb csoportokra (batch-ekre) osztja, és ezekkel a batch-ekkel frissíti a paramétereket.<br />- Kiegyensúlyozottabb megközelítés a pontosság és sebesség között.</p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Hogyan tanulja meg az egyenest a Gradienscsökkenés?</h3>
+            <p>
+              Az egyenesnek két beállítható csavarja van: a tengelymetszet (<span class="math"><i>θ</i><sub>0</sub></span>) és a meredekség (<span class="math"><i>θ</i><sub>1</sub></span>). A négyzetes hiba (<span class="math"><i>J</i>(<i>θ</i>)</span>) megméri, átlagosan mekkorák a piros hibaszakaszok négyzetre emelve. A gradienscsökkenés fokozatosan úgy tekergeti a két csavart, hogy a hiba csökkenjen!
+            </p>
+            <p>
+              <strong>Próbáld ki:</strong> ha az <span class="math"><i>α</i></span> túl nagy, az egyenes túllő és ugrál; az <strong>SGD</strong> pedig 1-1 pont alapján lép, ezért finoman remeg a cél körül!
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Lineáris regresszió illesztése Gradienscsökkenéssel</strong>
+                <small>Kattints a diagramra új pontok felvételéhez, és próbáld ki Batch / SGD / Mini-Batch módokat!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-t3-s2-alg="batch">Batch GD</button>
+                <button class="btn-chip" data-t3-s2-alg="sgd">SGD</button>
+                <button class="btn-chip" data-t3-s2-alg="minibatch">Mini-Batch</button>
+                <button class="btn-play" id="t3-s2-play">Szünet</button>
+                <button class="btn-step" id="t3-s2-reset">Újra</button>
+              </div>
+            </div>
+            <div class="slider-row">
+              <label>Tanulási ráta (α): <strong id="t3-s2-alpha-val">0.030</strong></label>
+              <input type="range" id="t3-s2-alpha" min="0.005" max="0.09" step="0.005" value="0.03" />
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t3-s2" width="600" height="350"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t3-s2-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T3 SEC 3: NORMÁLÁS, POLINOMIÁLIS REGRESSZIÓ, NORMÁL EGYENLET -->
+    <section id="t3-sec-3" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (5–6. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">3. Leírók normálása, Polinomiális regresszió és Normál egyenlet</h2>
+            <p class="verbatim-p">
+              <u><strong>A leírók (feature-ek) normálása</strong></u> fontos lépés az adat előfeldolgozásában, különösen akkor, amikor gépi tanulási algoritmusokat használunk, mivel sok algoritmus érzékeny az adatok méretarányára. A normálás segítségével a különböző skálájú leírókat egy közös skálára hozzuk.
+            </p>
+            <p class="verbatim-p"><strong>1. Min-Max normálás (Min-Max Scaling)</strong></p>
+            <p class="verbatim-p">A Min-Max normálás az adatokat egy előre meghatározott tartományba (általában [0, 1] közé) skálázza.</p>
+            <p class="verbatim-p">Feature normalizációval, például a bemeneti értékek -1 &lt;= X<sub>(i)</sub> &lt;= 1 rendezése révén a folyamat felgyorsítható, mivel minden egyes bemeneti érték ugyanabban a tartományban van.</p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math">x′ = <span class="frac"><span class="num"><i>x</i> − min(<i>x</i>)</span><span class="den">max(<i>x</i>) − min(<i>x</i>)</span></span></span>
+            </div>
+            <p class="verbatim-p"><strong>2. Mean Normalization:</strong> célja, hogy a jellemzők középértéke körül csoportosuljanak:</p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math">x′ = <span class="frac"><span class="num"><i>x</i> − <i>μ</i></span><span class="den"><i>σ</i></span></span></span>
+            </div>
+            <p class="verbatim-p"><strong>3. Standardizálás (Z-score normalizáció)</strong></p>
+            <p class="verbatim-p">A standardizálás az adatokat úgy skálázza, hogy az új adatpontok átlaga 0, szórása pedig 1 legyen.</p>
+            <p class="verbatim-p"><strong>4. Maximum abszolút érték normálás (Max Abs Scaling)</strong></p>
+            <p class="verbatim-p">A Max Abs Scaling az adatokat a maximális abszolút értékével osztja el, így a normált adatok -1 és 1 közé esnek.</p>
+            <p class="verbatim-p"><strong>5. Robust Scaling</strong></p>
+            <p class="verbatim-p">A Robust Scaling az adatokat úgy skálázza, hogy az új adatpontok mediánja 0, interkvartilis tartománya (IQR) pedig 1 legyen. Ez a módszer robusztusabb az outlierekre (szélsőséges értékekre) nézve</p>
+            <p class="verbatim-p"><strong>+Egységvektor skálázás , Logaritmikus skálázás</strong></p>
+
+            <p class="verbatim-p" style="margin-top:14px;">
+              <u><strong>A polinomiális regresszió</strong></u> egy olyan statisztikai technika, amelyet a kapcsolat modellezésére használnak egy függő változó és egy vagy több független változó között, amelyek közötti kapcsolat nem lineáris. Ez a módszer kibővíti a lineáris regressziót azáltal, hogy a prediktor változókat magasabb rendű polinomokkal helyettesíti.
+            </p>
+            <p class="verbatim-p">
+              Nemlineáris problémák megoldására alkalmazható. Megváltoztatjuk az egyenes ívét, ha a hipotézis függvényt különböző hatványokra emeljük (köb, gyök, magasabb fokú)
+            </p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math"><i>h</i><sub><i>θ</i></sub>(<i>x</i>) = <i>θ</i><sub>0</sub> + <i>θ</i><sub>1</sub><i>x</i> + <i>θ</i><sub>2</sub><i>x</i><sup>2</sup> + ⋯ + <i>θ</i><sub><i>d</i></sub><i>x</i><sup><i>d</i></sup></span>
+            </div>
+
+            <p class="verbatim-p">Polinomiális Regresszió Lépései</p>
+            <p class="verbatim-p"><strong>1. Adatok előkészítése</strong><br />- Gyűjtsd össze és tisztítsd meg az adatokat.<br />- Vizsgáld meg a változók közötti kapcsolatot.</p>
+            <p class="verbatim-p"><strong>2. Polinomiális kifejezés létrehozása:</strong><br />- Válassz egy fokszámot (pl. n), amely meghatározza a polinom fokát.<br />- Hozd létre az xⁿ tagokat, ahol n a fokszám.</p>
+            <p class="verbatim-p"><strong>3. Modell illesztése:</strong><br />- Használj egy statisztikai vagy gépi tanulási algoritmust(Lasso és Ridge L1/L2 regresszió) a polinomiális modell illesztéséhez.</p>
+            <p class="verbatim-p"><strong>4. Értékelés és finomítás:</strong><br />- Értékeld a modell teljesítményét (pl. R², RMSE).<br />- Finomítsd a modellt, ha szükséges (pl. változtasd meg a polinom fokát).</p>
+            <p class="verbatim-p">Alkalmazási Területek</p>
+            <p class="verbatim-p">- Gazdasági előrejelzés: Például a GDP és a beruházások közötti nem lineáris kapcsolat modellezése.<br />- Biológiai tudományok: Például a sejtnövekedés és a tápanyagok közötti kapcsolat.<br />- Mérnöki tudományok: Például a stressz és a deformáció közötti kapcsolat az anyagokban.</p>
+            <p class="verbatim-p">A polinomiális regresszió tehát hasznos eszköz lehet, amikor a változók közötti kapcsolat nem lineáris, és rugalmasabb modellt igényel.</p>
+
+            <p class="verbatim-p" style="margin-top:14px;">
+              <u><strong>A normál egyenlet</strong></u> egy lineáris algebrai módszer a lineáris regressziós együtthatók kiszámítására. A normál egyenlet segítségével közvetlenül kaphatjuk meg a legkisebb négyzetek módszerével illesztett egyenlet paramétereit. Ez különösen hasznos lehet, ha a modell nem túl nagy dimenziójú, mivel nagy számú bemeneti változó esetén a számítási költségek gyorsan növekedhetnek.
+            </p>
+            <p class="verbatim-p">Zárt formájú megoldás lineáris regresszióra, gradiens nélkül:</p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math"><i>θ</i> = (<i>X</i><sup>T</sup><i>X</i>)<sup>−1</sup><i>X</i><sup>T</sup><i>y</i></span>
+            </div>
+            <p class="verbatim-p">Nem hatékony nagy dimenzióban (<span class="math"><i>O</i>(<i>n</i><sup>3</sup>)</span> komplexitás), de kis problémákra ideális, nem igényel tanulási rátát, kell, hogy a mátrixnak létezzen inverze.</p>
+            <p class="verbatim-p">Megjegyzések</p>
+            <p class="verbatim-p">- A normál egyenlet hatékony kisebb adatmátrixok esetén, de nagy adatmátrixok esetén a számítási költségek jelentősek lehetnek, mivel az inverz kiszámítása O(n³) időigényű, ahol n a változók száma.</p>
+            <p class="verbatim-p">- Nagyobb adathalmazok esetén általában a gradient descent algoritmusokat használják, mivel azok iteratív módszerek és hatékonyabbak nagy dimenziójú adatok kezelésére.</p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Normálás + Polinomok + Zárt képlet</h3>
+            <p>
+              <strong>Miért normálunk?</strong> Ha az egyik jellemző 1–5 (szobaszám), a másik 50–200 (négyzetméter), vagy polinomnál <span class="math"><i>x</i><sup>4</sup></span> már hatalmas szám, a gradienscsökkenés elhúzott völgyben szenved – a normálás „szabályos körre” hozza a skálákat!
+            </p>
+            <p>
+              <strong>Normál egyenlet:</strong> Kis/közepes <span class="math"><i>n</i></span> változószámnál nem is kell iterálni: az <span class="math">(<i>X</i><sup>T</sup><i>X</i>)<sup>−1</sup><i>X</i><sup>T</sup><i>y</i></span> képlet 1 lépésben megadja az optimális polinomiális görbét!
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Polinomiális regresszió a Normál egyenlettel (d = 1..5)</strong>
+                <small>Próbáld ki a fokszám növelését és figyeld az RMSE változását!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip" data-t3-s3-deg="1">d=1 (Lineáris)</button>
+                <button class="btn-chip active" data-t3-s3-deg="2">d=2 (Kvadratikus)</button>
+                <button class="btn-chip" data-t3-s3-deg="3">d=3</button>
+                <button class="btn-chip" data-t3-s3-deg="5">d=5</button>
+              </div>
+            </div>
+            <div class="slider-row">
+              <label><input type="checkbox" id="t3-s3-norm" checked /> Z-score skálázás megjelenítése</label>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t3-s3" width="600" height="340"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t3-s3-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T3 SEC 4: LOGISZTIKUS REGRESSZIÓ & KÉT-/TÖBBOSZTÁLYOS OSZTÁLYOZÁS -->
+    <section id="t3-sec-4" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (7–8. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">4. Logisztikus regresszió, Két- és többosztályos osztályozás</h2>
+            <p class="verbatim-p">
+              <u><strong>A logisztikus regresszió</strong></u> egy statisztikai módszer (nevével ellentétben osztályozási módszer, nem regresszió), amelyet főként bináris kimenetek (igen/nem, siker/kudarc, stb.) modellezésére használnak. <strong>Cél a bemenetek különböző kategóriákba történő besorolása</strong>, például:
+            </p>
+            <ul class="verbatim-ul">
+              <li><strong>Két osztály esetén</strong> (bináris osztályozás): Egy esemény bekövetkezésének valószínűségét becsüljük, például spam / nem spam.</li>
+              <li><strong>Több osztály esetén</strong> (multi-class classification): Több lehetséges osztály közül választjuk ki a megfelelő osztályt, például egy kép tartalmának osztályozása: Kutya, Macska, Madár.</li>
+            </ul>
+            <p class="verbatim-p">Sigmoid függvényt használja az előrejelzések normalizálására:</p>
+            <p class="verbatim-p">Bináris osztályozásra (<span class="math"><i>y</i> ∈ {0, 1}</span>):</p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math"><i>h</i><sub><i>θ</i></sub>(<i>x</i>) = <i>σ</i>(<i>θ</i><sup>T</sup><i>x</i>) = <span class="frac"><span class="num">1</span><span class="den">1 + <i>e</i><sup>−<i>θ</i><sup>T</sup><i>x</i></sup></span></span></span>
+            </div>
+            <p class="verbatim-p">Ahol <span class="math"><i>h</i><sub><i>θ</i></sub>(<i>x</i>)</span> annak a valószínűségét adja meg, hogy a kimenet az 1. Osztályba tartozik (P(y=1 | x : θ)</p>
+            <p class="verbatim-p">Hogy a valószínűségi kimenetből megkapjuk a 0 vagy 1 osztályozást döntési határt alkalmazunk. A modell 0.5-nél húzza meg a döntési határt:</p>
+            <ul class="verbatim-ul">
+              <li><span class="math"><i>h</i><sub><i>θ</i></sub>(<i>x</i>) &gt;= 0.5</span> &nbsp; -&gt; y=1</li>
+              <li><span class="math"><i>h</i><sub><i>θ</i></sub>(<i>x</i>) &lt;= 0.5</span> &nbsp; -&gt; y=0</li>
+            </ul>
+            <p class="verbatim-p">A célfüggvény (log-veszteség):</p>
+            <p class="verbatim-p">A valós és a becsült valószínűségek közötti eltérést méri és biztosítja a konvexséget, hogy a gradiens módszerrel optimalizálható legyen (konvex -&gt; nincsennek lokális minimumok, így nem esnek csapdába az optimalizáló algoritmusok)</p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math"><i>J</i>(<i>θ</i>) = − <span class="frac"><span class="num">1</span><span class="den"><i>m</i></span></span> ∑<sub><i>i</i>=1</sub><sup><i>m</i></sup> [<i>y</i><sup>(<i>i</i>)</sup> log <i>h</i><sub><i>θ</i></sub>(<i>x</i><sup>(<i>i</i>)</sup>) + (1 − <i>y</i><sup>(<i>i</i>)</sup>) log(1 − <i>h</i><sub><i>θ</i></sub>(<i>x</i><sup>(<i>i</i>)</sup>))] + <span class="frac"><span class="num"><i>λ</i></span><span class="den">2<i>m</i></span></span> ∑<sub><i>j</i>=1</sub><sup><i>n</i></sup> <i>θ</i><sub><i>j</i></sub><sup>2</sup></span>
+            </div>
+            <p class="verbatim-p">Minél nagyobb az eltérés, annál jobban büntet a hibafüggvény.</p>
+
+            <p class="verbatim-p" style="margin-top:14px;">
+              <u><strong>Két- és többosztályos osztályozás</strong></u> különböző gépi tanulási algoritmusok alkalmazását jelenti annak érdekében, hogy egy adott adatot kategóriákba soroljunk.
+            </p>
+            <p class="verbatim-p"><u><strong>Kétosztályos osztályozás:</strong></u></p>
+            <p class="verbatim-p">Ez az osztályozási probléma, ahol az adatokat két kategóriába soroljuk. Például egy e-mail osztályozása spam vagy nem spam kategóriába.</p>
+            <p class="verbatim-p">Gyakori algoritmusok kétosztályos osztályozáshoz:</p>
+            <p class="verbatim-p"><strong>1. Logisztikus regresszió:</strong> Valószínűségi modellezést használ az osztályozásra.</p>
+            <p class="verbatim-p"><strong>2. KNN (K legközelebbi szomszéd):</strong> Az adatok szomszédsági viszonyai alapján osztályoz.</p>
+            <p class="verbatim-p"><strong>3. Support Vector Machine (SVM):</strong> A két osztály közötti legjobb elválasztó vonalat keresi.</p>
+            <p class="verbatim-p"><strong>4. Döntési fák:</strong> Olyan fa struktúrájú modellek, amelyek a döntési szabályok sorozatát alkalmazzák.</p>
+            <p class="verbatim-p"><strong>5. Random Forest:</strong> Több döntési fa kombinációja a jobb teljesítmény érdekében.</p>
+
+            <p class="verbatim-p"><u><strong>Többosztályos osztályozás:</strong></u></p>
+            <p class="verbatim-p">Ez az osztályozási probléma, ahol az adatokat több mint két kategóriába soroljuk. Például képek osztályozása különböző állatok, mint kutya, macska, madár stb.</p>
+            <p class="verbatim-p">Gyakori algoritmusok többosztályos osztályozáshoz:</p>
+            <p class="verbatim-p"><strong>1. One vs. All regresszió:</strong> A logisztikus regresszió kiterjesztése több osztályra.</p>
+            <p class="verbatim-p"><strong>2. KNN (K legközelebbi szomszéd):</strong> Az adatok szomszédsági viszonyai alapján osztályoz több kategóriában is.</p>
+            <p class="verbatim-p"><strong>3. Support Vector Machine (SVM):</strong> A multi-osztályú osztályozásra is kiterjeszthető több bináris osztályozás kombinációjával.</p>
+            <p class="verbatim-p"><strong>4. Döntési fák:</strong> Több osztályra alkalmazható az osztályozási szabályok megfelelő definiálásával.</p>
+            <p class="verbatim-p"><strong>5. Random Forest:</strong> Hatékony többosztályos osztályozásra is több döntési fa kombinálásával.</p>
+            <p class="verbatim-p"><strong>6. Neurális hálózatok:</strong> Különösen hatékonyak nagy adatkészletek esetén és komplex mintázatok felismerésére több kategória esetén.</p>
+            <p class="verbatim-p">Mindkét esetben a modell teljesítményét különböző mérőszámokkal értékeljük, például pontosság, F1-score, recall és precision mutatókkal. Az algoritmusok kiválasztása és finomhangolása az adott probléma és adat specifikus jellemzőitől függ.</p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Hogyan lesz a lineáris egyenesből valószínűség?</h3>
+            <p>
+              Ha a lineáris regressziót használnánk osztályozásra, a jóslat kimehetne 1 fölé vagy 0 alá. A <strong>Sigmoid függvény</strong> (<span class="math"><i>σ</i>(<i>z</i>)</span>) viszont minden valós számot szépen összenyom a <span class="math">(0, 1)</span> tartományba – így valószínűségként értelmezhető! Ha az érték legalább 0.5, az 1. osztályba soroljuk.
+            </p>
+            <p>
+              <strong>Miért log-veszteség és nem MSE?</strong> Sigmoidnál az MSE hullámos, nemkonvex felületet adna; a log-veszteség (<em>Cross-Entropy</em>) viszont garantáltan tál alakú (konvex), így a gradienscsökkenés biztosan megtalálja a globális minimumot!
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Logisztikus regresszió: Sigmoid görbe &amp; 0.5 döntési határ</strong>
+                <small>Állítsd a súlyt (w), az eltolást (b), vagy kattints az x tengelyre!</small>
+              </div>
+            </div>
+            <div class="slider-row">
+              <label>Meredekség (w): <strong id="t3-s4-w-val">1.6</strong></label>
+              <input type="range" id="t3-s4-w" min="0.4" max="4.0" step="0.2" value="1.6" />
+              <label>Eltolás (b): <strong id="t3-s4-b-val">0.4</strong></label>
+              <input type="range" id="t3-s4-b" min="-2.4" max="2.4" step="0.2" value="0.4" />
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t3-s4" width="600" height="340"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t3-s4-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T3 SEC 5: REGULARIZÁCIÓ (ALUL- ÉS TÚLTANULÁS) -->
+    <section id="t3-sec-5" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (9–10. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">5. Regularizáció (alul- és túltanulás, L1, L2, Dropout)</h2>
+            <p class="verbatim-p">
+              <u><strong>A regularizáció</strong></u> egy olyan technika a gépi tanulásban, amely az alul- és túltanulás (underfitting és overfitting) problémáinak kezelésére szolgál.
+            </p>
+            <p class="verbatim-p"><strong>Alultanulás (Underfitting), High Bias:</strong></p>
+            <p class="verbatim-p">- Ez akkor következik be, amikor a modell túl egyszerű ahhoz, hogy a rendelkezésre álló adatokat megfelelően reprezentálja. Ilyen esetben a modell nem tanulja meg az adatokban rejlő mintázatokat.</p>
+            <p class="verbatim-p">- Jellemzője, hogy a modell rosszul teljesít mind a tanuló, mind a teszt adatokon.</p>
+            <p class="verbatim-p">- Példa: egy lineáris modell próbál meg illeszteni egy erősen nemlineáris adatokat tartalmazó adathalmazra.</p>
+            <p class="verbatim-p">- <strong>Fixing High Bias:</strong> Az adathalmaz növelés nem fogja megoldani a problémát. Növelni kell a jellemzők számát, polynomiális feature-ek alkalmazása, learning rate értékének csökkentése.</p>
+            <p class="verbatim-p">- Magas Bias esetén a tanító és validációs hiba is magas</p>
+
+            <p class="verbatim-p"><strong>Túltanulás (Overfitting) Magas Variancia:</strong></p>
+            <p class="verbatim-p">- Ez akkor következik be, amikor a modell túl bonyolult, és nemcsak az adatokban lévő mintázatokat tanulja meg, hanem a zajokat is.</p>
+            <p class="verbatim-p">- Jellemzője, hogy a modell nagyon jól teljesít a tanuló adatokon, de rosszul teljesít a nem látott teszt adatokon.</p>
+            <p class="verbatim-p">- Példa: egy nagyon mély döntési fa, amely minden egyes adatpontot külön osztályoz.</p>
+            <p class="verbatim-p"><strong>Fixing High Variance:</strong> Több tanuló minta alkalmazása, kevesebb feature alkalmazása, learning rate értékének növelése, regularizációs technikák alkalmazása (Dropout, l1, l2)</p>
+
+            <p class="verbatim-p"><strong>Regularizáció:</strong></p>
+            <p class="verbatim-p">A regularizáció célja, hogy megfelelő egyensúlyt találjon a modell egyszerűsége és bonyolultsága között, így elkerülve mind az alul-, mind a túltanulást</p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math"><i>J</i>(<i>θ</i>) = Költségfüggvény + <span class="frac"><span class="num"><i>λ</i></span><span class="den">2</span></span> ∑<sub><i>j</i>=1</sub><sup><i>n</i></sup> <i>θ</i><sub><i>j</i></sub><sup>2</sup></span>
+            </div>
+            <p class="verbatim-p">Regularizációs technikák:</p>
+            <p class="verbatim-p"><strong>1. L1 Regularizáció (Lasso):</strong><br />- A költségfüggvényhez egy büntetési tagot ad hozzá.<br />- Segít a modell súlyait nullára csökkenteni, ezáltal egy ritkított modellt eredményezve, ahol néhány súly valóban nulla lesz.</p>
+            <p class="verbatim-p"><strong>2. L2 Regularizáció (Ridge):</strong><br />- A költségfüggvényhez egy büntetési tagot ad hozzá.<br />- Ez segít megakadályozni, hogy a súlyok túl nagyok legyenek, így csökkentve a modell komplexitását.</p>
+            <p class="verbatim-p"><strong>3. Dropout (neurális hálózatokban):</strong><br />- Ez egy módszer, amely véletlenszerűen „kikapcsol” egyes neuronokat a tanulás során, így csökkentve a hálózat túlzott illeszkedését a tanuló adatokra.</p>
+            <p class="verbatim-p"><strong>4. Korai megállítás (Early Stopping):</strong><br />- A tanulási folyamat során monitorozzuk a teszt adatokon mért hibát, és megállítjuk a tanítást, amikor a hiba növekedni kezd, jelezve a túltanulás kezdetét.</p>
+            <p class="verbatim-p"><strong>5. Adattranszformáció (Data Augmentation):</strong><br />- Az adatokon különböző transzformációk alkalmazásával (pl. forgatás, eltolás), hogy a modell többféle mintát lásson és általánosabbá váljon.</p>
+            <p class="verbatim-p"><strong>6. Keresztvalidáció (Cross-validation):</strong><br />- Az adatok több részhalmazra bontása és a modell többszöri tanítása különböző részhalmazokon, hogy biztosítsuk a modell általánosítási képességét.</p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Hogyan szelídíti meg a λ büntetés a túlbonyolított görbét?</h3>
+            <p>
+              Egy magas fokszámú polinom azért tud össze-vissza hullámozni a zajos pontok között, mert óriási <span class="math"><i>θ</i><sub><i>j</i></sub></span> súlyokat használ. Az L2 regularizáció hozzáad a hibához egy <span class="math">(<i>λ</i>/2) ∑ <i>θ</i><sub><i>j</i></sub><sup>2</sup></span> büntetést: így a modell kénytelen kis súlyokkal, szép sima görbével illeszkedni!
+            </p>
+            <p>
+              Ha viszont <span class="math"><i>λ</i></span> túl hatalmas, lenullázza az összes magasabb tagot és <em>alultanulás</em> lesz belőle.
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Regularizáció (λ) hatása az 5. fokú polinom görbére</strong>
+                <small>Húzd a λ csúszkát 0-tól (túltanulás) a magas értékig (alultanulás)!</small>
+              </div>
+            </div>
+            <div class="slider-row">
+              <label>Regularizáció (λ): <strong id="t3-s5-lam-val">0.00</strong></label>
+              <input type="range" id="t3-s5-lam" min="0" max="15" step="0.05" value="0" />
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t3-s5" width="600" height="340"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t3-s5-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T3 SEC 6: NEURÁLIS HÁLÓK -->
+    <section id="t3-sec-6" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (10–11. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">6. Neurális hálók felépítése és típusai</h2>
+            <p class="verbatim-p">
+              <u><strong>A neurális hálók</strong></u> a gépi tanulás egy olyan részterületét képezik, amely az emberi agy működését modellezi az adatok feldolgozása és mintázatok felismerése céljából. A neurális hálók különböző rétegekből állnak, amelyekben mesterséges neuronok kapcsolódnak egymáshoz. Hibafüggvény:
+            </p>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math"><i>J</i>(Θ) = − <span class="frac"><span class="num">1</span><span class="den"><i>m</i></span></span> ∑<sub><i>i</i>=1</sub><sup><i>m</i></sup> ∑<sub><i>k</i>=1</sub><sup><i>K</i></sup> [<i>y</i><sub><i>k</i></sub><sup>(<i>i</i>)</sup> log(<i>h</i><sub>Θ</sub>(<i>x</i><sup>(<i>i</i>)</sup>)<sub><i>k</i></sub>) + (1 − <i>y</i><sub><i>k</i></sub><sup>(<i>i</i>)</sup>) log(1 − <i>h</i><sub>Θ</sub>(<i>x</i><sup>(<i>i</i>)</sup>)<sub><i>k</i></sub>)] + <span class="frac"><span class="num"><i>λ</i></span><span class="den">2<i>m</i></span></span> ∑<sub><i>l</i>=1</sub><sup><i>L</i>−1</sup> ∑<sub><i>i</i>=1</sub><sup><i>s</i><sub><i>l</i></sub></sup> ∑<sub><i>j</i>=1</sub><sup><i>s</i><sub><i>l</i>+1</sub></sup> (Θ<sub><i>j</i>,<i>i</i></sub><sup>(<i>l</i>)</sup>)<sup>2</sup></span>
+            </div>
+            <p class="verbatim-p">
+              <strong>Neuronok:</strong> Az alapvető feldolgozó egységek. Minden neuron bemeneteket kap, súlyozza őket, összegez, majd egy aktivációs függvényen keresztül meghatározza a kimenetet.
+            </p>
+            <p class="verbatim-p"><strong>Rétegek:</strong> A neuronok csoportjai, amelyek együtt dolgoznak. Három fő típusú réteg létezik:</p>
+            <p class="verbatim-p">
+              A neurális hálózatban (a mesterséges neuronban) a <strong>bias</strong> (torzítás, eltolás) egy kiegészítő, tanulható paraméter, melynek szerepe, hogy rugalmasságot adjon a modellnek, lehetővé téve, hogy a hálózat jobban illeszkedjen az adatokhoz.
+            </p>
+            <ul class="verbatim-ul">
+              <li><strong>Bemeneti réteg:</strong> Az adatok belépési pontja a hálóba.</li>
+              <li><strong>Rejtett rétegek:</strong> Egy vagy több réteg, amelyek a bemeneti réteg és a kimeneti réteg között helyezkednek el.</li>
+              <li><strong>Kimeneti réteg:</strong> A hálózat végső kimenetét adja.</li>
+            </ul>
+
+            <p class="verbatim-p">Neurális hálók típusai</p>
+            <p class="verbatim-p"><strong>1. Hagyományos Neurális Hálók:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Az adatok egy irányban áramlanak a bemeneti rétegtől a kimeneti rétegig.</li>
+              <li>Nincsenek visszacsatolási hurkok.</li>
+              <li>Alkalmas egyszerű osztályozási és regressziós feladatokra.</li>
+            </ul>
+            <p class="verbatim-p"><strong>2. Konvolúciós Neurális Hálók (CNN):</strong></p>
+            <ul class="verbatim-ul">
+              <li>Különösen hatékonyak képfeldolgozásra és objektumfelismerésre.</li>
+              <li>Konvolúciós rétegeket tartalmaznak, amelyek lokális mintázatokat tanulnak meg.</li>
+              <li>Pooling rétegeket használhatnak a dimenzió csökkentésére és a számítási hatékonyság növelésére.</li>
+            </ul>
+            <p class="verbatim-p"><strong>3. Rekurrens Neurális Hálók (RNN):</strong></p>
+            <ul class="verbatim-ul">
+              <li>Az adatok időbeli összefüggéseinek modellezésére szolgálnak.</li>
+              <li>Visszacsatolási hurkokat tartalmaznak, amelyek lehetővé teszik az előző állapotok információjának tárolását.</li>
+              <li>Gyakran használják természetes nyelv feldolgozására (NLP) és időbeli előrejelzésekre.</li>
+            </ul>
+            <p class="verbatim-p"><strong>4. Long Short-Term Memory (LSTM) Hálók:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Az RNN egy speciális változata, amely hatékonyabban kezeli a hosszú távú függőségeket.</li>
+              <li>LSTM cellákból állnak, amelyek képesek fontos információk hosszú távú megőrzésére.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Rétegek, Bias és architektúrák</h3>
+            <p>
+              Egy neuron pont úgy működik, mint egy mini logisztikus regresszió: összeszorozza a bemeneteket a súlyokkal, hozzáad egy <strong>bias</strong> eltolást, majd ráküldi az aktivációs függvényt.
+            </p>
+            <ul>
+              <li><strong>MLP (Hagyományos):</strong> Táblázatos adatokra.</li>
+              <li><strong>CNN:</strong> Képekhez (szűrőkkel keresi az éleket, formákat).</li>
+              <li><strong>RNN / LSTM:</strong> Sorozatokhoz (szöveg, hang, idősor) – emlékeznek az előző lépésre.</li>
+            </ul>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Többrétegű Neurális Hálózat (Bemenet → Rejtett → Kimenet)</strong>
+                <small>Próbáld ki a Dropout gombot a véletlen neuron-kikapcsolás szemléltetésére!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip" id="t3-s6-dropout">Dropout: Ki</button>
+                <button class="btn-play" id="t3-s6-play">Szünet</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t3-s6" width="600" height="350"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t3-s6-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T3 SEC 7: AKTIVÁCIÓS FÜGGVÉNYEK -->
+    <section id="t3-sec-7" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (11–12. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">7. Aktivációs függvények</h2>
+            <p class="verbatim-p"><strong>Aktivációs Függvények:</strong></p>
+
+            <p class="verbatim-p"><strong>ReLU (Rectified Linear Unit):</strong></p>
+            <ul class="verbatim-ul">
+              <li>Gyors konvergencia, minimalizálja a gradiens eltűnés problémáját (főleg a mélyebb rétegekben).</li>
+            </ul>
+            <p class="verbatim-p">Ezek célja, hogy kezeljék a ReLU hibáját: azt, hogy a negatív tartományban a gradiens nulla, így a tanulás ott megállhat.</p>
+
+            <p class="verbatim-p"><strong>Leaky ReLU:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Ahelyett, hogy a negatív értékeket nullára vágná, egy nagyon kicsi, fix meredekséget (pl. 0.01) engedélyez. Így a negatív tartományban is van információáramlás.</li>
+            </ul>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math"><i>f</i>(<i>x</i>) = max(0.01<i>x</i>, <i>x</i>)</span>
+            </div>
+
+            <p class="verbatim-p"><strong>PReLU (Parametric ReLU):</strong></p>
+            <ul class="verbatim-ul">
+              <li>Hasonlít a Leaky ReLU-ra, de a negatív ág meredeksége ($a$) nem fix szám, hanem tanulható paraméter. A hálózat maga dönti el tanulás közben, mennyire legyen meredek a negatív oldal.</li>
+            </ul>
+            <div class="formula-box" style="text-align:center;">
+              <span class="math"><i>f</i>(<i>x</i>) = max(<i>ax</i>, <i>x</i>)</span>
+            </div>
+
+            <p class="verbatim-p"><strong>ELU (Exponential Linear Unit):</strong></p>
+            <ul class="verbatim-ul">
+              <li>A negatív tartományban nem egyenest, hanem egy logaritmikus görbét használ. Ez simább átmenetet biztosít, és segít a kimeneti átlagot nullához közel tartani, ami gyorsíthatja a tanulást.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>Sigmoid:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Kimeneti értéket [0, 1] közötti tartományra szűkíti.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>Tanh (Hyperbolic Tangent):</strong></p>
+            <ul class="verbatim-ul">
+              <li>Kimeneti értéket [-1, 1] közötti tartományra szűkíti.</li>
+            </ul>
+
+            <p class="verbatim-p">
+              <strong>Swish (a Google-től):</strong> Ez egy "önkapuzott" (self-gated) aktivációs függvény. A képlete meglepően egyszerű: a bemenetet megszorozzuk a saját szigmoidjával. Nagyon mély hálózatoknál gyakran jobb eredményt ad, mint a ReLU.
+            </p>
+            <p class="verbatim-p">
+              <strong>GELU (Gaussian Error Linear Unit):</strong> Jelenleg ez az egyik legfontosabb, mert a <strong>BERT, a GPT-3 és a legtöbb modern Transformer</strong> ezt (vagy ennek variánsait) használja. A lényege, hogy a neuron aktiválását a bemenet értékétől függő valószínűséggel súlyozza. Röviden: a ReLU "lekerekített", simább, statisztikailag megalapozottabb változata.
+            </p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Miért kellenek nemlineáris aktivációs függvények?</h3>
+            <p>
+              Aktivációs függvény nélkül egy 100 rétegű neurális háló is csak egyetlen lineáris szorzás maradna (egyeneseket tudna csak húzni). Az aktivációs függvény adja a hálózat „hajlékonyságát” (nemlinearitását)!
+            </p>
+            <p>
+              <strong>Mire figyelj:</strong> Sigmoid/Tanh a széleken ellaposodik („eltűnő gradiens”). A <strong>ReLU</strong> gyors, de negatív oldalon „meghalhat” (gradiens = 0); ezt javítja a <strong>Leaky ReLU / PReLU / ELU / Swish / GELU</strong>.
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Interaktív Aktivációs Függvény Böngésző</strong>
+                <small>Válassz függvényt és kattints a grafikonra a helyi gradiens (f′) megtekintéséhez!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-t3-s7-act="relu">ReLU</button>
+                <button class="btn-chip" data-t3-s7-act="leaky">Leaky ReLU</button>
+                <button class="btn-chip" data-t3-s7-act="prelu">PReLU</button>
+                <button class="btn-chip" data-t3-s7-act="elu">ELU</button>
+                <button class="btn-chip" data-t3-s7-act="sigmoid">Sigmoid</button>
+                <button class="btn-chip" data-t3-s7-act="tanh">Tanh</button>
+                <button class="btn-chip" data-t3-s7-act="swish">Swish</button>
+                <button class="btn-chip" data-t3-s7-act="gelu">GELU</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t3-s7" width="600" height="340"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t3-s7-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T3 SEC 8: TANULÁS, OPTIMALIZÁCIÓ & BACKPROPAGATION -->
+    <section id="t3-sec-8" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (12. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">8. Tanulás, Optimalizáció és Backpropagation algoritmus</h2>
+            <p class="verbatim-p"><strong>Tanulás és Optimalizáció</strong></p>
+            <p class="verbatim-p"><strong>Veszteségfüggvény (Loss Function):</strong></p>
+            <ul class="verbatim-ul">
+              <li>A hálózat teljesítményének mérésére szolgál.</li>
+              <li>Közös veszteségfüggvények: Mean Squared Error (MSE) regresszióra, Cross-Entropy Loss osztályozásra.</li>
+            </ul>
+
+            <p class="verbatim-p"><u><strong>Backpropagation algoritmus</strong></u></p>
+            <p class="verbatim-p"><strong>Visszaterjesztés (Backpropagation):</strong></p>
+            <ul class="verbatim-ul">
+              <li>A gradiens módszer alkalmazása a hálózat súlyainak frissítésére.</li>
+              <li>A hibát visszaterjesztjük a hálózaton, és a súlyokat ennek megfelelően frissítjük.</li>
+            </ul>
+            <p class="verbatim-p"><u>https://www.youtube.com/watch?v=IN2XmBhILt4</u></p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Hogyan tanulja meg minden súly, mennyit hibázott?</h3>
+            <p>
+              A Backpropagation két ütemben működik a láncszabály segítségével:
+            </p>
+            <ol>
+              <li><strong>Előrehaladás (Forward pass):</strong> A bemenet végigmegy a súlyokon, megkapjuk a jóslatot (<span class="math"><i>ŷ</i></span>), és kiszámoljuk a hibát (<span class="math"><i>L</i></span>).</li>
+              <li><strong>Visszaterjesztés (Backward pass):</strong> A kimeneti hibát visszafelé „leosztjuk” az egyes súlyokra annak arányában, mennyire járultak hozzá a tévedéshez, majd a gradiens ellentétes irányában módosítjuk őket!</li>
+            </ol>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Backpropagation animáció: Forward → Backward súlyfrissítés</strong>
+                <small>Figyeld, ahogy az előrehaladás és a visszaterjesztés lecsökkenti az L hibát!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-play" id="t3-s8-play">Szünet</button>
+                <button class="btn-step" id="t3-s8-step">1 ütem</button>
+                <button class="btn-step" id="t3-s8-reset">Újra</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t3-s8" width="600" height="330"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t3-s8-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T3 SEC 9: NUMERIKUS GRADIENSELLENŐRZÉS -->
+    <section id="t3-sec-9" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (13. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">9. Numerikus gradiensellenőrzés</h2>
+            <p class="verbatim-p">
+              <u><strong>A numerikus gradiensellenőrzés</strong></u> egy módszer, amely segítségével ellenőrizhetjük, hogy a visszaterjesztés (backpropagation) során kiszámított gradiensek helyesek-e. Ez fontos, mert a visszaterjesztés algoritmus hibái a modell hibás tanulásához vezethetnek.
+            </p>
+            <p class="verbatim-p">Numerikus gradiensellenőrzés</p>
+            <p class="verbatim-p">A numerikus gradiens kiszámítása a következő lépéseken alapul:</p>
+            <p class="verbatim-p">1. Kiszámítjuk a veszteség függvény értékét kicsit eltolt súlyokkal.</p>
+            <p class="verbatim-p">2. A két eltolt veszteség közötti különbséget használjuk a gradiens becslésére.</p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>A Backpropagation „hibakereső tesztje”</h3>
+            <p>
+              A Backpropagation képleteiben könnyű elrontani egy előjelet vagy indexet. Hogy biztosak legyünk benne, jól számol-e, megnézzük a derivált elemi definíciójával: kicsit jobbra (<span class="math"><i>θ</i> + <i>ε</i></span>) és kicsit balra (<span class="math"><i>θ</i> − <i>ε</i></span>) toljuk a súlyt, és kiszámítjuk a szelő meredekségét:
+              <span class="math"><span class="frac"><span class="num"><i>J</i>(<i>θ</i> + <i>ε</i>) − <i>J</i>(<i>θ</i> − <i>ε</i>)</span><span class="den">2<i>ε</i></span></span></span>.
+            </p>
+            <p>
+              Ha ez nagyon közel van a Backpropagation által adott értékhez (kicsi <span class="math"><i>ε</i> ≈ 10<sup>−4</sup></span> mellett), akkor a visszaterjesztésünk hibátlan! *(Tanítás közben viszont kikapcsoljuk, mert lassú.)*
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Numerikus szelő vs. Analitikus érintő (gradiensellenőrzés)</strong>
+                <small>Csökkentsd ε-t és nézd, ahogy a piros szelő rásimul a zöld érintőre!</small>
+              </div>
+            </div>
+            <div class="slider-row">
+              <label>Eltolás (ε): <strong id="t3-s9-eps-val">0.80</strong></label>
+              <input type="range" id="t3-s9-eps" min="0.05" max="1.2" step="0.05" value="0.80" />
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t3-s9" width="600" height="330"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t3-s9-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
 
   <main id="main-t4" class="container" hidden>
     <!-- T4 INTRO -->
@@ -2386,6 +3233,6 @@
     <span id="footer-text">5. Tétel – Többváltozós optimalizálás • Szó szerinti szöveg + magyarázó labor</span>
   </footer>
 
-  <script type="module" src="js/app.js?v=4"></script>
+  <script type="module" src="js/app.js?v=5"></script>
 </body>
 </html>

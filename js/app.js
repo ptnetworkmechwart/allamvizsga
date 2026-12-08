@@ -29,7 +29,26 @@ import { initT4Section7 } from './t4-sections/t4-sec7-anomaly.js';
 import { initT4Section8 } from './t4-sections/t4-sec8-recsys.js';
 import { initT4Section9 } from './t4-sections/t4-sec9-mapreduce.js';
 
+import { initT3Section1 } from './t3-sections/t3-sec1-ml-types.js';
+import { initT3Section2 } from './t3-sections/t3-sec2-linreg.js';
+import { initT3Section3 } from './t3-sections/t3-sec3-norm-poly.js';
+import { initT3Section4 } from './t3-sections/t3-sec4-logreg.js';
+import { initT3Section5 } from './t3-sections/t3-sec5-reg.js';
+import { initT3Section6 } from './t3-sections/t3-sec6-nn.js';
+import { initT3Section7 } from './t3-sections/t3-sec7-act.js';
+import { initT3Section8 } from './t3-sections/t3-sec8-backprop.js';
+import { initT3Section9 } from './t3-sections/t3-sec9-gradcheck.js';
+
 const sections = [
+  { id: 't3-sec-1', tetel: 't3', ctrl: initT3Section1() },
+  { id: 't3-sec-2', tetel: 't3', ctrl: initT3Section2() },
+  { id: 't3-sec-3', tetel: 't3', ctrl: initT3Section3() },
+  { id: 't3-sec-4', tetel: 't3', ctrl: initT3Section4() },
+  { id: 't3-sec-5', tetel: 't3', ctrl: initT3Section5() },
+  { id: 't3-sec-6', tetel: 't3', ctrl: initT3Section6() },
+  { id: 't3-sec-7', tetel: 't3', ctrl: initT3Section7() },
+  { id: 't3-sec-8', tetel: 't3', ctrl: initT3Section8() },
+  { id: 't3-sec-9', tetel: 't3', ctrl: initT3Section9() },
   { id: 't4-sec-1', tetel: 't4', ctrl: initT4Section1() },
   { id: 't4-sec-2', tetel: 't4', ctrl: initT4Section2() },
   { id: 't4-sec-3', tetel: 't4', ctrl: initT4Section3() },
@@ -62,7 +81,7 @@ const sections = [
 sections.forEach((s) => s.ctrl.draw(0));
 
 const savedTetel = localStorage.getItem('active_tetel_v1');
-let activeTetel = ['t4', 't5', 't6'].includes(savedTetel) ? savedTetel : 't4';
+let activeTetel = ['t3', 't4', 't5', 't6'].includes(savedTetel) ? savedTetel : 't3';
 
 const visibleSet = new Set();
 const visObserver = new IntersectionObserver(
@@ -96,11 +115,13 @@ const editor = initTheoremEditor();
 
 const tetelBtns = document.querySelectorAll('.tetel-btn');
 const mains = {
+  t3: document.getElementById('main-t3'),
   t4: document.getElementById('main-t4'),
   t5: document.getElementById('main-t5'),
   t6: document.getElementById('main-t6')
 };
 const tocs = {
+  t3: document.getElementById('toc-t3'),
   t4: document.getElementById('toc-t4'),
   t5: document.getElementById('toc-t5'),
   t6: document.getElementById('toc-t6')
@@ -110,6 +131,11 @@ const brandTitle = document.getElementById('brand-title');
 const footerText = document.getElementById('footer-text');
 
 const meta = {
+  t3: {
+    badge: '3. TÉTEL',
+    title: 'Gépi tanulás alapjai, regresszió, logisztikus regresszió & neurális hálók',
+    footer: '3. Tétel – Felügyelt/nem felügyelt tanulás & neurális hálók • Szó szerinti szöveg + magyarázó labor'
+  },
   t4: {
     badge: '4. TÉTEL',
     title: 'Gépi tanulás, SVM, klaszterezés, ajánlórendszerek & Map-Reduce',
@@ -132,7 +158,7 @@ function switchTetel(nextTetel, scrollReset = true) {
   localStorage.setItem('active_tetel_v1', activeTetel);
 
   tetelBtns.forEach((b) => b.classList.toggle('active', b.dataset.tetel === activeTetel));
-  for (const key of ['t4', 't5', 't6']) {
+  for (const key of ['t3', 't4', 't5', 't6']) {
     if (mains[key]) mains[key].hidden = key !== activeTetel;
     if (tocs[key]) tocs[key].hidden = key !== activeTetel;
   }

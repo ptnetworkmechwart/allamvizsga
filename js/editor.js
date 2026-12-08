@@ -1,6 +1,7 @@
 // Full rich-text editing, local persistence, GitHub Cloud Sync & JSON backup
 
 const STORAGE_KEYS = {
+  t3: 'tetel3_verbatim_edits_v1',
   t4: 'tetel4_verbatim_edits_v1',
   t5: 'tetel5_verbatim_edits_v1',
   t6: 'tetel6_verbatim_edits_v1'
@@ -155,7 +156,7 @@ export function initTheoremEditor() {
   }
 
   // Initialize sections across all theorems
-  for (const tetel of ['t4', 't5', 't6']) {
+  for (const tetel of ['t3', 't4', 't5', 't6']) {
     const mainEl = document.getElementById(`main-${tetel}`);
     if (!mainEl) continue;
     const saved = loadSavedMap(tetel);
@@ -200,9 +201,9 @@ export function initTheoremEditor() {
 
   updateStatusText();
 
-  // Apply an imported/remote bundle { updatedAt, t4, t5, t6 }
+  // Apply an imported/remote bundle { updatedAt, t3, t4, t5, t6 }
   function applyBundle(bundle, syncTimestamp = null) {
-    for (const tetel of ['t4', 't5', 't6']) {
+    for (const tetel of ['t3', 't4', 't5', 't6']) {
       const map = (bundle && bundle[tetel]) || {};
       for (const [id, info] of contentEls.entries()) {
         if (info.tetel !== tetel) continue;
@@ -222,6 +223,7 @@ export function initTheoremEditor() {
   function buildBundle() {
     return {
       updatedAt: new Date().toISOString(),
+      t3: collectDiffsForTetel('t3'),
       t4: collectDiffsForTetel('t4'),
       t5: collectDiffsForTetel('t5'),
       t6: collectDiffsForTetel('t6')
@@ -537,6 +539,7 @@ export function initTheoremEditor() {
   });
 
   function tetelLabel(t) {
+    if (t === 't3') return '3. Tétel';
     if (t === 't4') return '4. Tétel';
     if (t === 't5') return '5. Tétel';
     return '6. Tétel';
@@ -599,7 +602,7 @@ ${parts.join('\n<hr style="border:0;border-top:1px solid #e5e7eb;margin:24px 0;"
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    const num = activeTetel === 't4' ? '4' : activeTetel === 't5' ? '5' : '6';
+    const num = activeTetel === 't3' ? '3' : activeTetel === 't4' ? '4' : activeTetel === 't5' ? '5' : '6';
     a.download = `${num}-tetel-szerkesztett.html`;
     a.click();
     URL.revokeObjectURL(url);
