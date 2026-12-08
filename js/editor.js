@@ -1,4 +1,4 @@
-// Full rich-text editing & per-theorem local persistence for all verbatim panes
+// Full rich-text editing, local persistence, GitHub Cloud Sync & JSON backup
 
 const STORAGE_KEYS = {
   t4: 'tetel4_verbatim_edits_v1',
@@ -6,12 +6,41 @@ const STORAGE_KEYS = {
   t6: 'tetel6_verbatim_edits_v1'
 };
 
+const SYNC_META_KEY = 'tetel_sync_meta_v1';
+const GITHUB_TOKEN_KEY = 'tetel_github_token_v1';
+const REPO_OWNER = 'ptnetworkmechwart';
+const REPO_NAME = 'allamvizsga';
+const REPO_BRANCH = 'main';
+const EDITS_PATH = 'edits.json';
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) {
+    bin += String.fromCharCode(bytes[i]);
+  }
+  return btoa(bin);
+}
+
 export function initTheoremEditor() {
   const editToggleBtn = document.getElementById('edit-toggle');
   const toolbar = document.getElementById('editor-toolbar');
   const saveStatus = document.getElementById('save-status');
   const resetAllBtn = document.getElementById('reset-all-edits');
   const exportBtn = document.getElementById('export-html');
+
+  const syncPushBtn = document.getElementById('sync-push');
+  const syncPullBtn = document.getElementById('sync-pull');
+  const syncSettingsBtn = document.getElementById('sync-settings-btn');
+
+  const modal = document.getElementById('sync-modal');
+  const modalCloseBtn = document.getElementById('sync-modal-close');
+  const tokenInput = document.getElementById('sync-token-input');
+  const tokenSaveBtn = document.getElementById('sync-token-save');
+  const tokenClearBtn = document.getElementById('sync-token-clear');
+  const modalMsg = document.getElementById('sync-modal-msg');
+  const exportJsonBtn = document.getElementById('export-json');
+  const importJsonInput = document.getElementById('import-json-input');
 
   const originals = new Map(); // id -> html
   const contentEls = new Map(); // id -> { el, tetel }
@@ -22,6 +51,21 @@ export function initTheoremEditor() {
   let activeContent = null;
   let saveTimer = null;
 
+  function loadSyncMeta() {
+    try {
+      const raw = localStorage.getItem(SYNC_META_KEY);
+      return raw ? JSON.parse(raw) : { lastLocalEditAt: null, lastSyncedAt: null };
+    } catch {
+      return { lastLocalEditAt: null, lastSyncedAt: null };
+    }
+  }
+
+  function saveSyncMeta(meta) {
+    try {
+      localStorage.setItem(SYNC_META_KEY, JSON.stringify(meta));
+    } catch {}
+  }
+
   function loadSavedMap(tetel) {
     try {
       const raw = localStorage.getItem(STORAGE_KEYS[tetel]);
@@ -31,28 +75,42 @@ export function initTheoremEditor() {
     }
   }
 
-  function persistTetel(tetel) {
+  function collectDiffsForTetel(tetel) {
     const out = {};
-    let modifiedCount = 0;
     for (const [id, info] of contentEls.entries()) {
       if (info.tetel !== tetel) continue;
       const html = info.el.innerHTML;
       const orig = originals.get(id);
-      const isDiff = html !== orig;
-      if (isDiff) {
+      if (html !== orig) {
         out[id] = html;
-        modifiedCount++;
       }
-      const btn = resetBtns.get(id);
-      if (btn) btn.hidden = !isDiff;
     }
+    return out;
+  }
+
+  function refreshResetButtons() {
+    for (const [id, info] of contentEls.entries()) {
+      const btn = resetBtns.get(id);
+      if (btn) btn.hidden = info.el.innerHTML === originals.get(id);
+    }
+  }
+
+  function persistTetel(tetel, markDirty = true) {
+    const out = collectDiffsForTetel(tetel);
+    const modifiedCount = Object.keys(out).length;
+    refreshResetButtons();
 
     try {
       const key = STORAGE_KEYS[tetel];
-      if (Object.keys(out).length === 0) {
+      if (modifiedCount === 0) {
         localStorage.removeItem(key);
       } else {
         localStorage.setItem(key, JSON.stringify(out));
+      }
+      if (markDirty) {
+        const meta = loadSyncMeta();
+        meta.lastLocalEditAt = new Date().toISOString();
+        saveSyncMeta(meta);
       }
       if (tetel === activeTetel) {
         updateStatusText(modifiedCount);
@@ -65,18 +123,27 @@ export function initTheoremEditor() {
     }
   }
 
-  function updateStatusText(modifiedCount) {
-    if (modifiedCount === undefined) {
-      modifiedCount = 0;
-      for (const [id, info] of contentEls.entries()) {
-        if (info.tetel === activeTetel && info.el.innerHTML !== originals.get(id)) {
-          modifiedCount++;
-        }
-      }
+  function updateStatusText(modifiedCount, customMsg = null) {
+    if (customMsg) {
+      saveStatus.textContent = customMsg;
+      saveStatus.classList.add('saved');
+      return;
     }
-    saveStatus.textContent = modifiedCount > 0
-      ? `Mentve (${modifiedCount} módosított szakasz)`
-      : 'Eredeti szöveg (kattints bárhová az íráshoz)';
+    if (modifiedCount === undefined) {
+      modifiedCount = Object.keys(collectDiffsForTetel(activeTetel)).length;
+    }
+    const meta = loadSyncMeta();
+    const unsynced =
+      meta.lastLocalEditAt &&
+      (!meta.lastSyncedAt || meta.lastLocalEditAt > meta.lastSyncedAt);
+
+    if (modifiedCount > 0) {
+      saveStatus.textContent = unsynced
+        ? `Helyben mentve (${modifiedCount} szakasz – nincs még GitHubon)`
+        : `Mentve és szinkronban (${modifiedCount} szakasz)`;
+    } else {
+      saveStatus.textContent = 'Eredeti szöveg (kattints bárhová az íráshoz)';
+    }
     saveStatus.classList.toggle('saved', modifiedCount > 0);
   }
 
@@ -84,7 +151,7 @@ export function initTheoremEditor() {
     saveStatus.textContent = 'Mentés...';
     saveStatus.classList.remove('saved');
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => persistTetel(tetel), 180);
+    saveTimer = setTimeout(() => persistTetel(tetel, true), 180);
   }
 
   // Initialize sections across all theorems
@@ -119,19 +186,237 @@ export function initTheoremEditor() {
 
       content.addEventListener('blur', () => {
         clearTimeout(saveTimer);
-        persistTetel(tetel);
+        persistTetel(tetel, true);
       });
 
       if (resetBtn) {
         resetBtn.addEventListener('click', () => {
           content.innerHTML = originals.get(id);
-          persistTetel(tetel);
+          persistTetel(tetel, true);
         });
       }
     }
   }
 
   updateStatusText();
+
+  // Apply an imported/remote bundle { updatedAt, t4, t5, t6 }
+  function applyBundle(bundle, syncTimestamp = null) {
+    for (const tetel of ['t4', 't5', 't6']) {
+      const map = (bundle && bundle[tetel]) || {};
+      for (const [id, info] of contentEls.entries()) {
+        if (info.tetel !== tetel) continue;
+        info.el.innerHTML = map[id] ? map[id] : originals.get(id);
+      }
+      persistTetel(tetel, false);
+    }
+    const meta = loadSyncMeta();
+    if (syncTimestamp) {
+      meta.lastSyncedAt = syncTimestamp;
+      meta.lastLocalEditAt = syncTimestamp;
+      saveSyncMeta(meta);
+    }
+    updateStatusText();
+  }
+
+  function buildBundle() {
+    return {
+      updatedAt: new Date().toISOString(),
+      t4: collectDiffsForTetel('t4'),
+      t5: collectDiffsForTetel('t5'),
+      t6: collectDiffsForTetel('t6')
+    };
+  }
+
+  // Pull edits.json from GitHub (public raw URL with local fallback)
+  async function pullFromGitHub(force = false) {
+    const urls = [
+      `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}/${EDITS_PATH}?t=${Date.now()}`,
+      `./${EDITS_PATH}?t=${Date.now()}`
+    ];
+
+    let remote = null;
+    for (const url of urls) {
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (res.ok) {
+          remote = await res.json();
+          break;
+        }
+      } catch {
+        // try next url
+      }
+    }
+
+    if (!remote || !remote.updatedAt) {
+      if (force) {
+        updateStatusText(undefined, 'Nincs még feltöltött felhő-változat a GitHubon.');
+      }
+      return false;
+    }
+
+    const meta = loadSyncMeta();
+    const hasUnsyncedLocal =
+      meta.lastLocalEditAt &&
+      (!meta.lastSyncedAt || meta.lastLocalEditAt > meta.lastSyncedAt) &&
+      meta.lastLocalEditAt > remote.updatedAt;
+
+    if (!force && hasUnsyncedLocal) {
+      updateStatusText();
+      return false;
+    }
+
+    if (force && hasUnsyncedLocal) {
+      const ok = confirm(
+        'Vannak még GitHubra fel nem töltött helyi módosításaid. Felülírjam őket a GitHubon lévő változattal?'
+      );
+      if (!ok) return false;
+    }
+
+    if (!meta.lastSyncedAt || remote.updatedAt > meta.lastSyncedAt || force) {
+      applyBundle(remote, remote.updatedAt);
+      updateStatusText(undefined, 'Frissítve a GitHubról');
+      return true;
+    }
+    return false;
+  }
+
+  async function pushToGitHub() {
+    const token = (localStorage.getItem(GITHUB_TOKEN_KEY) || '').trim();
+    if (!token) {
+      openModal('A feltöltéshez add meg egyszer a GitHub Tokenedet.');
+      return;
+    }
+
+    saveStatus.textContent = 'Feltöltés GitHubra...';
+    saveStatus.classList.remove('saved');
+
+    const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${EDITS_PATH}`;
+    const headers = {
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    };
+
+    try {
+      // 1. Get current file SHA if it exists
+      let sha = undefined;
+      const getRes = await fetch(`${apiUrl}?ref=${REPO_BRANCH}&t=${Date.now()}`, { headers });
+      if (getRes.ok) {
+        const info = await getRes.json();
+        sha = info.sha;
+      } else if (getRes.status === 401 || getRes.status === 403) {
+        openModal('Érvénytelen vagy lejárt GitHub Token (401/403). Kérlek adj meg újat!');
+        updateStatusText();
+        return;
+      }
+
+      // 2. Upload edits.json
+      const bundle = buildBundle();
+      const body = {
+        message: `Tetel szerkesztesek szinkronizalasa (${bundle.updatedAt})`,
+        content: utf8ToBase64(JSON.stringify(bundle, null, 2)),
+        branch: REPO_BRANCH
+      };
+      if (sha) body.sha = sha;
+
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify(body)
+      });
+
+      if (!putRes.ok) {
+        const errData = await putRes.json().catch(() => ({}));
+        if (putRes.status === 401 || putRes.status === 403) {
+          openModal('Nincs írási jogosultság ezzel a tokennel (kell: Contents Read & write).');
+        } else {
+          alert(`GitHub feltöltési hiba (${putRes.status}): ${errData.message || 'Ismeretlen hiba'}`);
+        }
+        updateStatusText();
+        return;
+      }
+
+      saveSyncMeta({
+        lastLocalEditAt: bundle.updatedAt,
+        lastSyncedAt: bundle.updatedAt
+      });
+      updateStatusText(undefined, 'Elmentve GitHubra! Minden eszközön elérhető.');
+    } catch (err) {
+      alert(`Hálózati hiba a GitHub szinkron közben: ${err.message}`);
+      updateStatusText();
+    }
+  }
+
+  // Modal controls
+  function openModal(msg = '') {
+    tokenInput.value = localStorage.getItem(GITHUB_TOKEN_KEY) || '';
+    modalMsg.textContent = msg;
+    modal.hidden = false;
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+  }
+
+  syncSettingsBtn?.addEventListener('click', () => openModal());
+  modalCloseBtn?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  tokenSaveBtn?.addEventListener('click', () => {
+    const val = tokenInput.value.trim();
+    if (!val) {
+      modalMsg.textContent = 'Kérlek írj be egy érvényes tokent!';
+      return;
+    }
+    localStorage.setItem(GITHUB_TOKEN_KEY, val);
+    modalMsg.textContent = 'Token elmentve ebbe az eszközbe! Most már használhatod a „Mentés GitHubra” gombot.';
+  });
+
+  tokenClearBtn?.addEventListener('click', () => {
+    localStorage.removeItem(GITHUB_TOKEN_KEY);
+    tokenInput.value = '';
+    modalMsg.textContent = 'Token törölve erről az eszközről.';
+  });
+
+  exportJsonBtn?.addEventListener('click', () => {
+    const bundle = buildBundle();
+    const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'allamvizsga-jegyzetek.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    modalMsg.textContent = 'JSON mentés letöltve.';
+  });
+
+  importJsonInput?.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const data = JSON.parse(text);
+      applyBundle(data, null);
+      const meta = loadSyncMeta();
+      meta.lastLocalEditAt = new Date().toISOString();
+      saveSyncMeta(meta);
+      modalMsg.textContent = 'JSON jegyzetek sikeresen betöltve!';
+      updateStatusText();
+    } catch {
+      modalMsg.textContent = 'Hibás JSON fájl!';
+    } finally {
+      importJsonInput.value = '';
+    }
+  });
+
+  syncPushBtn?.addEventListener('click', pushToGitHub);
+  syncPullBtn?.addEventListener('click', () => pullFromGitHub(true));
+
+  // Automatically check GitHub edits.json on startup (no token needed!)
+  pullFromGitHub(false);
 
   function syncEditableState() {
     const isQuiz = document.body.classList.contains('view-quiz');
@@ -158,7 +443,7 @@ export function initTheoremEditor() {
   });
 
   toolbar.addEventListener('mousedown', (e) => {
-    if (e.target.closest('button')) {
+    if (e.target.closest('button') && !e.target.closest('label')) {
       e.preventDefault();
     }
   });
@@ -267,11 +552,11 @@ export function initTheoremEditor() {
         info.el.innerHTML = originals.get(id);
       }
     }
-    persistTetel(activeTetel);
+    persistTetel(activeTetel, true);
   });
 
   exportBtn.addEventListener('click', () => {
-    persistTetel(activeTetel);
+    persistTetel(activeTetel, false);
     const label = tetelLabel(activeTetel);
     const parts = [];
     for (const info of contentEls.values()) {

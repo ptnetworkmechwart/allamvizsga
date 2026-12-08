@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>4., 5. &amp; 6. Tétel – Gépi tanulás, Optimalizálás &amp; Többdimenziós statisztika</title>
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <header class="topbar">
@@ -98,6 +98,12 @@
           <button type="button" class="tb-btn" data-cmd="redo" title="Újra">Újra</button>
           <button type="button" class="tb-btn" id="export-html" title="Szerkesztett tétel letöltése HTML fájlként">Mentés (.html)</button>
           <button type="button" class="tb-btn tb-danger" id="reset-all-edits" title="Minden módosítás visszaállítása az eredeti PDF szövegre">Eredeti visszaállítása</button>
+        </div>
+        <div class="tb-sep"></div>
+        <div class="tb-group">
+          <button type="button" class="tb-btn tb-primary" id="sync-push" title="Szerkesztések feltöltése a GitHub repóba (edits.json)">Mentés GitHubra</button>
+          <button type="button" class="tb-btn" id="sync-pull" title="Legfrissebb szerkesztések betöltése GitHubról">Frissítés GitHubról</button>
+          <button type="button" class="tb-btn" id="sync-settings-btn" title="GitHub token beállítása és JSON mentés/betöltés">Szinkron / JSON</button>
         </div>
         <span id="save-status" class="save-status">Kattints bárhová a tételben az íráshoz</span>
       </div>
@@ -2343,10 +2349,43 @@
     </section>
   </main>
 
+  <!-- Sync / Token / JSON Modal -->
+  <div id="sync-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
+      <div class="modal-head">
+        <strong id="sync-modal-title">GitHub felhőszinkron &amp; JSON mentés</strong>
+        <button type="button" id="sync-modal-close" class="tb-btn">Bezárás</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          A repó nyilvános, ezért a <strong>betöltés (olvasás) token nélkül</strong> automatikusan működik minden eszközön.
+          A <strong>feltöltéshez (Mentés GitHubra)</strong> az adott eszközön egyszer meg kell adnod egy GitHub Personal Access Tokent
+          (<code>Fine-grained token</code> → repó: <code>allamvizsga</code> → <code>Contents: Read and write</code>).
+        </p>
+        <label class="modal-label" for="sync-token-input">GitHub Token (csak ebben a böngészőben/appban tárolódik):</label>
+        <div class="modal-row">
+          <input type="password" id="sync-token-input" class="modal-input" placeholder="github_pat_... vagy ghp_..." autocomplete="off" />
+          <button type="button" id="sync-token-save" class="tb-btn tb-primary">Token mentése</button>
+          <button type="button" id="sync-token-clear" class="tb-btn tb-danger">Törlés</button>
+        </div>
+        <p id="sync-modal-msg" class="modal-msg"></p>
+        <hr class="modal-sep" />
+        <p class="modal-desc"><strong>Offline / tartalék átvitel (.json fájl):</strong></p>
+        <div class="modal-row">
+          <button type="button" id="export-json" class="tb-btn">Jegyzetek mentése (.json)</button>
+          <label class="tb-btn" style="display:inline-flex;align-items:center;">
+            Betöltés (.json)
+            <input type="file" id="import-json-input" accept=".json,application/json" hidden />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer class="footer">
     <span id="footer-text">5. Tétel – Többváltozós optimalizálás • Szó szerinti szöveg + magyarázó labor</span>
   </footer>
 
-  <script type="module" src="js/app.js?v=3"></script>
+  <script type="module" src="js/app.js?v=4"></script>
 </body>
 </html>

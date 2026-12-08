@@ -13,6 +13,7 @@ mkdir -p "$MACOS_DIR" "$WEB_DIR/js/t4-sections" "$WEB_DIR/js/sections" "$WEB_DIR
 cp "$ROOT_DIR/desktop-widget/Info.plist" "$APP_DIR/Contents/Info.plist"
 cp "$ROOT_DIR/index.html" "$WEB_DIR/index.html"
 cp "$ROOT_DIR/styles.css" "$WEB_DIR/styles.css"
+cp "$ROOT_DIR/edits.json" "$WEB_DIR/edits.json"
 cp "$ROOT_DIR/js/"*.js "$WEB_DIR/js/"
 cp "$ROOT_DIR/js/t4-sections/"*.js "$WEB_DIR/js/t4-sections/"
 cp "$ROOT_DIR/js/sections/"*.js "$WEB_DIR/js/sections/"

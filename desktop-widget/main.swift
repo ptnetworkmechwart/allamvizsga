@@ -272,7 +272,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
     func download(_ download: WKDownload, decideDestinationUsing response: URLResponse, suggestedFilename: String, completionHandler: @escaping (URL?) -> Void) {
         let panel = NSSavePanel()
         panel.nameFieldStringValue = suggestedFilename
-        panel.allowedContentTypes = [.html]
+        panel.allowedContentTypes = suggestedFilename.hasSuffix(".json") ? [.json] : [.html]
         if panel.runModal() == .OK {
             completionHandler(panel.url)
         } else {
