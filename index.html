@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3., 4., 5. &amp; 6. Tétel – Gépi tanulás, Optimalizálás &amp; Többdimenziós statisztika</title>
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <title>1–6. Tétel – Biztonság, Gépi tanulás, Optimalizálás &amp; Statisztika</title>
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <header class="topbar">
@@ -19,6 +19,8 @@
 
       <div class="topbar-controls">
         <div class="segmented" role="group" aria-label="Tétel választása">
+          <button class="tetel-btn" data-tetel="t1">1. Tétel</button>
+          <button class="tetel-btn" data-tetel="t2">2. Tétel</button>
           <button class="tetel-btn" data-tetel="t3">3. Tétel</button>
           <button class="tetel-btn" data-tetel="t4">4. Tétel</button>
           <button class="tetel-btn active" data-tetel="t5">5. Tétel</button>
@@ -38,6 +40,23 @@
       </div>
     </div>
 
+    <nav id="toc-t1" class="toc-bar" aria-label="1. Tétel fejezetei" hidden>
+      <a href="#t1-intro" class="toc-pill active" data-sec="t1-intro">Bevezető</a>
+      <a href="#t1-sec-1" class="toc-pill" data-sec="t1-sec-1">1. CIA hármas &amp; alapelvek</a>
+      <a href="#t1-sec-2" class="toc-pill" data-sec="t1-sec-2">2. Kiberbiztonság eszközei</a>
+      <a href="#t1-sec-3" class="toc-pill" data-sec="t1-sec-3">3. Malware &amp; Támadások</a>
+      <a href="#t1-sec-4" class="toc-pill" data-sec="t1-sec-4">4. Hozzáférés (DAC–CBAC)</a>
+      <a href="#t1-sec-5" class="toc-pill" data-sec="t1-sec-5">5. Elosztott (ABE &amp; OAuth 2)</a>
+    </nav>
+    <nav id="toc-t2" class="toc-bar" aria-label="2. Tétel fejezetei" hidden>
+      <a href="#t2-intro" class="toc-pill active" data-sec="t2-intro">Bevezető</a>
+      <a href="#t2-sec-1" class="toc-pill" data-sec="t2-sec-1">1. Hitelesítés (SFA/MFA/IAA)</a>
+      <a href="#t2-sec-2" class="toc-pill" data-sec="t2-sec-2">2. Elosztott hitelesítés</a>
+      <a href="#t2-sec-3" class="toc-pill" data-sec="t2-sec-3">3. Nyomonkövethetőség</a>
+      <a href="#t2-sec-4" class="toc-pill" data-sec="t2-sec-4">4. Üzemeltetés &amp; Incidensek</a>
+      <a href="#t2-sec-5" class="toc-pill" data-sec="t2-sec-5">5. MAPE-K hurok</a>
+      <a href="#t2-sec-6" class="toc-pill" data-sec="t2-sec-6">6. Rendeletek &amp; Szabványok</a>
+    </nav>
     <nav id="toc-t3" class="toc-bar" aria-label="3. Tétel fejezetei" hidden>
       <a href="#t3-intro" class="toc-pill active" data-sec="t3-intro">Bevezető</a>
       <a href="#t3-sec-1" class="toc-pill" data-sec="t3-sec-1">1. Felügyelt / Nem felügyelt</a>
@@ -123,6 +142,1030 @@
     </div>
     <div class="reading-progress"><div id="progress-fill"></div></div>
   </header>
+
+  <main id="main-t1" class="container" hidden>
+    <!-- T1 INTRO -->
+    <section id="t1-intro" class="hero-card section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1/6. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <p class="eyebrow">Az adattudomány elméleti hátteréhez kapcsolódó alapismeretek:</p>
+            <h1 class="thesis-title">
+              1. TÉTEL: Az információ biztonság alapfogalmai (CIA hármas); A kiberbiztonság eszközei, céljai, kártékony programok, támadási technológiák; Hozzáférés-szabályozás (DAC, MAC, RBAC, ABAC, CBAC); Hozzáférés-szabályozás elosztott rendszerekben
+            </h1>
+            <hr class="thesis-divider" />
+            <p class="verbatim-p">
+              <strong>Az informatikai biztonság</strong> az informatikai rendszer olyan, a védő számára kielégítő mértékű állapota, amely az informatikai rendszerben kezelt adatok bizalmassága, sértetlensége és rendelkezésre állása, illetve a rendszerelemek sértetlensége és rendelkezésre állása szempontjából zárt, teljes körű, folytonos és a kockázatokkal arányos.
+            </p>
+            <ul class="verbatim-ul">
+              <li><strong>zárt védelem:</strong> olyan védelem, amely az összes releváns fenyegetést figyelembe veszi</li>
+              <li><strong>teljes körű:</strong> a védelmi intézkedések a rendszer összes elemére kiterjednek</li>
+              <li><strong>folytonosság:</strong> a védelem az időben változó körülmények és viszonyok ellenére is folyamatosan megvalósul</li>
+              <li><strong>kockázatokkal arányosság:</strong> egy kellően nagy intervallumban a védelem költségei arányosak a potenciális kárértékkel</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Áttekintés &amp; felépítés</div>
+          <div class="explain-box">
+            <h3>Miről szól az 1. tétel?</h3>
+            <p>
+              Az <strong>informatikai és kiberbiztonság alapköveit</strong> veszi sorra: mit védünk (CIA hármas + nyomonkövethetőség), milyen eszközökkel védjük (tűzfalak, IDS/IPS, EDR, SIEM, titkosítás), mik a fő támadások és kártevők, illetve hogyan döntjük el, ki mihez férhet hozzá (DAC, MAC, RBAC, ABAC, CBAC és OAuth 2 / ABE elosztott rendszerekben).
+            </p>
+            <div class="roadmap-grid">
+              <div class="roadmap-item"><strong>1.</strong> CIA hármas &amp; alapfogalmak</div>
+              <div class="roadmap-item"><strong>2.</strong> Kiberbiztonság eszközei &amp; céljai</div>
+              <div class="roadmap-item"><strong>3.</strong> Malware &amp; támadási technológiák</div>
+              <div class="roadmap-item"><strong>4–5.</strong> Hozzáférés-szabályozás &amp; OAuth 2 / ABE</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T1 SEC 1: CIA HÁRMAS -->
+    <section id="t1-sec-1" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1–2. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">1. Az információbiztonság alapfogalmai (CIA hármas)</h2>
+            <p class="verbatim-p">
+              <u><strong>Az információbiztonság alapfogalmai közé tartozik a CIA hármas, amely a következő három alapelvből áll:</strong></u>
+            </p>
+            <p class="verbatim-p"><strong>1. Confidentiality (Bizalmasság):</strong></p>
+            <ul class="verbatim-ul">
+              <li>Titkos vagy személyes információk (privacy) nem kerülhetnek jogosulatlanok kezébe. A bizalmasságot az adatok tárolásánál, feldolgozásánál és továbbításánál is garantálni kell.</li>
+            </ul>
+            <p class="verbatim-p"><strong>2. Integrity (Sértetlenség):</strong></p>
+            <ul class="verbatim-ul">
+              <li>Adatintegritás (data integrity): Teljesülésekor az adat jogosulatlanul nem módosult tárolása, feldolgozása vagy küldése során.</li>
+              <li>Rendszer sértetlensége (system integrity): A rendszer működése az elvártnak megfelelő, jogosulatlan módosításoktól mentes.</li>
+            </ul>
+            <p class="verbatim-p"><strong>3. Availability (Rendelkezésre állás):</strong></p>
+            <ul class="verbatim-ul">
+              <li>Biztosítja, hogy a szolgáltatás az arra jogosultak számára a szükséges időben és időtartamra használható.</li>
+            </ul>
+            <p class="verbatim-p"><strong>4. Nyomonkövethetőség (Accountability):</strong></p>
+            <ul class="verbatim-ul">
+              <li>Az a tulajdonság, hogy egy entitás által végrehajtott tevékenység visszakövethető legyen az entitáshoz. A tevékenységek ellenőrzés céljára rögzítésre kerülnek azért, hogy visszakövethetőek legyenek, bizonyíték álljon rendelkezésre. Ez a tulajdonság lehetővé teszi a letagadhatatlanságot (non-repudiation), a behatolások (intrusion) detektálását, megelőzését.</li>
+            </ul>
+            <p class="verbatim-p"><strong>5. Garancia, biztosíték (Assurance):</strong></p>
+            <ul class="verbatim-ul">
+              <li>A bizalom abban, hogy a négy másik biztonsági célt (bizalmasság, sértetlenség, rendelkezésre állás, nyomon követhetőség) a biztonsági alrendszer megfelelően ellátja/eléri.</li>
+            </ul>
+            <p class="verbatim-p">
+              <strong>Hitelesség (Authenticity):</strong> Valaminek a forrása az, amit megjelöltek, és a tartalma az eredeti.
+            </p>
+            <ul class="verbatim-ul">
+              <li><strong>Felhasználó hitelesítése (Entity Authentication):</strong> Az a folyamat, amikor egy entitás meggyőződik egy másik entitás identitásáról.</li>
+              <li><strong>Üzenet hitelesítő kód (Message Authentication Code):</strong> Egy rövid, fix hosszúságú érték, mely lehetővé teszi az üzenet sértetlenségének és forrásának ellenőrzését, de nem biztosítja a letagadhatatlanságot.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Hogyan jegyezd meg a CIA hármast + kiegészítő elveket?</h3>
+            <ul>
+              <li><strong>Bizalmasság (C):</strong> „Ne lássa illetéktelen!” (pl. titkosítás).</li>
+              <li><strong>Sértetlenség (I):</strong> „Ne írhassa át illetéktelen!” (pl. hash, MAC).</li>
+              <li><strong>Rendelkezésre állás (A):</strong> „Működjön akkor, amikor kell!” (pl. redundancia, DDoS-védelem).</li>
+              <li><strong>Nyomonkövethetőség &amp; Garancia:</strong> Legyen napló arról, ki mit csinált, és bízhassunk benne, hogy a védelem működik!</li>
+            </ul>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>CIA hármas &amp; Biztonsági pillérek szimulátor</strong>
+                <small>Teszteld, melyik biztonsági elv sérül az egyes incidenseknél!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-t1-s1-sc="ok">Biztonságos</button>
+                <button class="btn-chip" data-t1-s1-sc="leak">Adatszivárgás</button>
+                <button class="btn-chip" data-t1-s1-sc="tamper">Adat-módosítás</button>
+                <button class="btn-chip" data-t1-s1-sc="ddos">DDoS leállás</button>
+                <button class="btn-chip" data-t1-s1-sc="nolog">Nincs napló</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t1-s1" width="600" height="320"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t1-s1-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T1 SEC 2: KIBERBIZTONSÁG ESZKÖZEI ÉS CÉLJAI -->
+    <section id="t1-sec-2" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (2–3. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">2. Kiberbiztonság eszközei és céljai</h2>
+            <p class="verbatim-p">
+              <strong>Definíció:</strong> A kiberbiztonsági eszközök azok a <strong>technológiák, eljárások és gyakorlatok</strong> összessége, amelyek a digitális rendszerek, hálózatok és adatok védelmét szolgálják a kibertámadásokkal, jogosulatlan hozzáférésekkel, sérülésekkel és adatvesztéssel szemben.
+            </p>
+            <p class="verbatim-p">
+              <strong>A Három Pillér:</strong> A hatékony kiberbiztonság ezen eszközökkel a következő három területen valósul meg:
+            </p>
+            <ol class="verbatim-ol">
+              <li><strong>Technológia (eszközök):</strong> Hardveres és szoftveres megoldások.</li>
+              <li><strong>Folyamatok (eljárások):</strong> Szabályzatok, protokollok, incidenskezelési tervek.</li>
+              <li><strong>Emberek (gyakorlatok):</strong> Felhasználói tudatosság, oktatás, képzés.</li>
+            </ol>
+
+            <table class="cm-table left-align">
+              <thead>
+                <tr><th>Kategória</th><th>Eszköz / Eljárás</th><th>Kifejtés / Funkció</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td rowspan="3">Hálózat</td>
+                  <td>Tűzfalak (Firewall)</td>
+                  <td><strong>Hálózati forgalom szűrése</strong> előre meghatározott szabályok alapján. Blokkolja a jogosulatlan hozzáférést. Ma már a <strong>Next Generation Firewall (NGFW)</strong> az elterjedt, amely alkalmazásszintű ellenőrzést is végez.</td>
+                </tr>
+                <tr>
+                  <td>Betörésészlelési és Megelőző Rendszerek (IDS/IPS)</td>
+                  <td>Az IDS (Detection) monitorozza a hálózati forgalmat, és gyanú esetén riaszt. Az IPS (Prevention) <strong>aktívan blokkolja</strong> a rosszindulatú forgalmat, mielőtt kárt okozna.</td>
+                </tr>
+                <tr>
+                  <td>VPN (Virtual Private Network)</td>
+                  <td><strong>Titkosított alagút létrehozása</strong> publikus hálózaton keresztül. Biztonságos távoli munkavégzést és adatok privát átvitelét teszi lehetővé.</td>
+                </tr>
+                <tr>
+                  <td rowspan="2">Végpontvédelem</td>
+                  <td>Antivírus és Antimalware szoftverek</td>
+                  <td>Védelmet nyújtanak <strong>vírusok, trójaiak, zsarolóvírusok (ransomware)</strong> ellen. A modern <strong>EDR (Endpoint Detection and Response)</strong> rendszerek már a <strong>viselkedés alapú elemzést</strong> is használják a fájl nélküli támadások ellen.</td>
+                </tr>
+                <tr>
+                  <td>Patch menedzsment</td>
+                  <td>A szoftverek és operációs rendszerek <strong>biztonsági réseinek (sebezhetőségeinek) rendszeres foltozása</strong>. Ez kritikus a legtöbb támadás megelőzésében.</td>
+                </tr>
+                <tr>
+                  <td rowspan="2">Adatvédelem</td>
+                  <td><strong>Titkosítás (Encryption)</strong></td>
+                  <td>Az adatok olvashatatlanná tétele jogosulatlan személyek számára. Fontos a <strong>nyugalmi állapotban lévő adatok</strong> (pl. merevlemezen) és a <strong>mozgásban lévő adatok</strong> (pl. SSL/TLS) titkosítása.</td>
+                </tr>
+                <tr>
+                  <td>Hozzáférés-szabályozás (Access Control)</td>
+                  <td>A felhasználók azonosítása (<strong>autentikáció</strong>) és a jogosultságok pontos meghatározása (<strong>autorizáció</strong>). Elengedhetetlen a <strong>Többfaktoros hitelesítés (MFA)</strong> használata és a <strong>legkisebb jogosultság elve</strong> alkalmazása.</td>
+                </tr>
+                <tr>
+                  <td rowspan="3">Folyamat- és Menedzsment</td>
+                  <td>Biztonsági Információ- és Eseménykezelő Rendszerek (SIEM)</td>
+                  <td>A különböző forrásokból (tűzfalak, szerverek, EDR) származó <strong>biztonsági naplók központi gyűjtése és elemzése</strong>. Célja a biztonsági események valós idejű <strong>korrelálása</strong> és incidens-riasztások generálása.</td>
+                </tr>
+                <tr>
+                  <td>Adatmentés és Helyreállítás (Disaster Recovery)</td>
+                  <td>Biztosítja a rendszerek és adatok gyors visszaállítását egy támadás (pl. zsarolóvírus) vagy hiba után. A <strong>3-2-1 szabály</strong> betartása kritikus (3 másolat, 2 különböző médiumon, 1 helyszínen kívül).</td>
+                </tr>
+                <tr>
+                  <td>Incidenskezelési Terv (Kiegészítő, de lényeges)</td>
+                  <td>Egy írásban rögzített eljárás, amely meghatározza a szükséges lépéseket egy sikeres támadás esetén: <strong>észlelés, elszigetelés, felszámolás és helyreállítás</strong>.</td>
+                </tr>
+                <tr>
+                  <td rowspan="2">Emberi Tényező</td>
+                  <td>Biztonsági Oktatás és Képzés (Awareness Training)</td>
+                  <td>A felhasználók tudatosságának növelése a leggyakoribb támadásokkal, például az <strong>adathalászattal (phishing)</strong> és a social engineering technikákkal szemben. Gyakran <strong>szimulált támadásokkal</strong> tesztelik a dolgozók felkészültségét.</td>
+                </tr>
+                <tr>
+                  <td>Biztonsági Szabályzatok (Kiegészítő)</td>
+                  <td>Azok az írásos dokumentumok, amelyek meghatározzák a munkatársak kötelező biztonsági gyakorlatait (pl. jelszóerősség, eszközhasználat).</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="verbatim-p" style="margin-top:12px;"><u><strong>A kiberbiztonság céljai:</strong></u></p>
+            <p class="verbatim-p">
+              A kiberbiztonság céljai messze túlmutatnak a pusztán technikai védekezésen. A fő cél a <strong>CIA hármas</strong> (Bizalmasság, Sértetlenség, Rendelkezésre állás) elérése, amelyet az <strong>üzleti célok</strong> (Folyamatosság, Hírnév, Megfelelés) támogatnak, és amelyek sikerének kulcsa az <strong>emberi tényező</strong> megerősítése.
+            </p>
+            <ol class="verbatim-ol">
+              <li>Adatok védelme</li>
+              <li>Rendszerek és hálózatok védelme</li>
+              <li>Szellemi tulajdon védelme</li>
+              <li>Vállalati működés folyamatosságának biztosítása</li>
+              <li>Jogszabályi és szabályozási megfelelés biztosítása</li>
+              <li>Fenyegetések és támadások megelőzése</li>
+              <li>Anyagi károk megelőzése</li>
+              <li>Felhasználói tudatosság növelése</li>
+              <li>Hírnév és bizalom megőrzése</li>
+              <li>Technológiai újítások biztonságos bevezetése</li>
+            </ol>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Rétegzett védelem: ha az egyik fal elesik, a következő megfogja</h3>
+            <p>
+              Egyetlen vírusirtó vagy tűzfal önmagában nem elég. A hatékony védelem egymásra épülő rétegekből áll: a határnál szűr a <strong>Tűzfal (NGFW)</strong> és az <strong>IDS/IPS</strong>, a hálózaton véd a <strong>VPN/TLS</strong>, a gépen az <strong>EDR</strong> és a rendszeres <strong>frissítések (Patch)</strong>, mindent összefog a <strong>SIEM</strong>, végül pedig a <strong>3-2-1 mentés</strong> ment meg a legrosszabb esetben is.
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Rétegzett védelmi lánc (Defense in Depth) animáció</strong>
+                <small>Küldj be különböző forgalmakat és nézd meg, melyik védelmi réteg fogja meg!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-t1-s2-pkt="normal">Jogos VPN</button>
+                <button class="btn-chip" data-t1-s2-pkt="portscan">Tiltott port</button>
+                <button class="btn-chip" data-t1-s2-pkt="exploit">Betörés (IPS)</button>
+                <button class="btn-chip" data-t1-s2-pkt="ransomware">Zsarolóvírus</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t1-s2" width="600" height="310"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t1-s2-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T1 SEC 3: KÁRTÉKONY PROGRAMOK & TÁMADÁSI TECHNOLÓGIÁK -->
+    <section id="t1-sec-3" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (4. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">3. Kártékony programok és támadási technológiák</h2>
+            <p class="verbatim-p">
+              <u><strong>A kártékony programok (malware)</strong></u> Olyan program, mely valamely rendszerbe beépülve az áldozat adatainak, szoftvereinek bizalmasságát, integritását, rendelkezésre állását veszélyezteti, vagy erkölcsi károkat okoznak, mert pénz, időt, embert kötnek le. <strong>Kategóriái: Terjedés és büntető rutin</strong>
+            </p>
+            <p class="verbatim-p"><strong>Terjedés:</strong> Vírusok (Virus), Férgek (Worms), Trójai programok (Trojans)</p>
+            <p class="verbatim-p"><strong>Büntető rutin:</strong> Botnet, Adathalászat (phising), Kémprogramok (Spyware), Zsarolóprogramok (Ransomware), Gyökércsomagok (Rootkit)</p>
+            <p class="verbatim-p"><strong>(Aktív és Passzív támadásokról beszélünk)</strong></p>
+
+            <p class="verbatim-p">
+              <u><strong>A támadási technológiák</strong></u> olyan módszerek és technikák, amelyeket a támadók használnak informatikai rendszerek, hálózatok és adatok kompromittálására, megzavarására vagy ellopására. Ezek a technológiák különböző szintű és típusú támadásokat tartalmaznak, és gyakran kombinálják őket a maximális hatékonyság érdekében.
+            </p>
+            <p class="verbatim-p"><strong>1. Phishing (Adathalászat):</strong><br />Olyan módszer, amelyben a támadók megtévesztő üzeneteket küldenek (általában e-mailben), hogy rávegyék az áldozatokat érzékeny információk, például jelszavak, hitelkártyaszámok vagy személyes adatok megadására.</p>
+            <p class="verbatim-p"><strong>2. Malware (Kártékony programok):</strong><br />Olyan szoftverek, mint vírusok, férgek, trójaiak, zsarolóprogramok és kémprogramok, amelyeket a támadók használnak a rendszerek megfertőzésére és kompromittálására.</p>
+            <p class="verbatim-p"><strong>3. Ransomware (Zsarolóprogramok):</strong><br />Olyan kártékony programok, amelyek titkosítják az áldozat adatait, és váltságdíjat követelnek a dekódolási kulcsért cserébe.</p>
+            <p class="verbatim-p"><strong>4. DoS vagy DDoS (Distributed Denial of Service) támadások:</strong><br />A hálózatok vagy szolgáltatások túlterhelése nagyszámú egyidejű kérés küldésével, hogy azokat elérhetetlenné tegyék a felhasználók számára.</p>
+            <p class="verbatim-p"><strong>5. SQL Injection:</strong><br />Olyan technika, amelyben a támadók rosszindulatú SQL parancsokat illesztenek be egy alkalmazás adatbázisába, hogy jogosulatlanul hozzáférjenek vagy módosítsák az adatokat.</p>
+            <p class="verbatim-p"><strong>6. Man-in-the-Middle (MitM) támadások:</strong><br />Olyan támadás, amelyben a támadó közbeékelődik két kommunikáló fél közé, hogy lehallgassa vagy módosítsa az általuk küldött adatokat.</p>
+            <p class="verbatim-p">
+              <strong>7. Cross-Site Scripting (XSS), 8. Buffer Overflow (Puffertúlcsordulás), 9. Brute-Force és Szótártámadás, 10. Zero-Day Exploit (Zéró-napi sebezhetőség kihasználása), 11. Social Engineering (Szociális Mérnökség), 12. Unpatched software támadás</strong>
+            </p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Hogyan különböztesd meg a kártevőket?</h3>
+            <ul>
+              <li><strong>Vírus:</strong> Másik fájlhoz/programhoz tapad, emberi indítás kell hozzá.</li>
+              <li><strong>Féreg (Worm):</strong> Önállóan terjed a hálózaton keresztül emberi segítség nélkül.</li>
+              <li><strong>Trójai:</strong> Hasznos programnak álcázza magát, közben hátsó ajtót nyit.</li>
+              <li><strong>Aktív vs. Passzív:</strong> A passzív támadás csak lehallgat (nem módosít), az aktív módosít, blokkol vagy titkosít!</li>
+            </ul>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Támadási technológiák működése élőben</strong>
+                <small>Válassz támadástípust a működési elv megtekintéséhez!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-t1-s3-atk="mitm">MitM</button>
+                <button class="btn-chip" data-t1-s3-atk="sqli">SQL Injection</button>
+                <button class="btn-chip" data-t1-s3-atk="ddos">DDoS (Botnet)</button>
+                <button class="btn-chip" data-t1-s3-atk="ransomware">Ransomware</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t1-s3" width="600" height="300"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t1-s3-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T1 SEC 4: HOZZÁFÉRÉS-SZABÁLYOZÁS -->
+    <section id="t1-sec-4" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (5. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">4. Hozzáférés-szabályozás (DAC, MAC, RBAC, ABAC, CBAC)</h2>
+            <p class="verbatim-p"><u><strong>Hozzáférés-szabályozás (DAC, MAC, RBAC, ABAC, CBAC):</strong></u></p>
+            <p class="verbatim-p"><strong>RFC(Request For Comments) 4949: Azonosítás, Hitelesítés, Feljogosítás, Naplózás (IAAA technology)</strong></p>
+
+            <p class="verbatim-p"><strong>Diszkrecionális, decentralizált védelmi stratégia (Discretionary Access Control (DAC)):</strong></p>
+            <ul class="verbatim-ul">
+              <li>Az adatok kezelése decentralizáltan történik.</li>
+              <li>Az objektumhoz való hozzáférést alapvetően az objektum tulajdonosa, az objektumot létrehozó határozza meg.</li>
+              <li>Az objektum tulajdonosa adományozhat, illetve vonhat meg hozzáférési jogokat más személyektől.</li>
+              <li>Előnye, hogy nem szükséges központi nyilvántartás, a tulajdonos felelősége az adatok megfelelő védelmi szinten való megőrzése. Ez a szabadság azonban bizonyos esetekben már a biztonság rovására mehet.</li>
+            </ul>
+            <p class="verbatim-p">(Objektum és a szereplők kapcsolatát megadhatjuk: Hozzáférési Mátrix, Hozzáférési lista, Hozzáférési képességi lista, Hozzáférési tábla, Kiterjesztett hozzáférési mátrix)</p>
+
+            <p class="verbatim-p"><strong>Központi irányítású védelmi stratégia (Mandatory Access Control (MAC)):</strong></p>
+            <ul class="verbatim-ul">
+              <li>Minden egyed és objektum védelmi címkéjét egyetlen központi helyről határozzák meg.</li>
+              <li>Alapötlete az erőforrások biztonsági címkéjének (pl. bizalmas, titkos, szigorúan titkos) az entitások jogosultságainak összehasonlítása.</li>
+              <li>Az objektum tulajdonosa nem határozhatja meg, hogy ki és milyen formában érheti el az objektumot.</li>
+              <li>A biztonsági mechanizmus ellenőrzi minden objektum hozzáférési jogosultságát, és azt egyetlen felhasználó sem tudja megváltoztatni.</li>
+              <li>Csak olyan környezetben (államigazgatás, katonai) alkalmazzák, ahol a biztonsági minősítésnek különböző szintjei léteznek.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>Szerepalapú védelmi stratégia (Role-Based Access Control (RBAC)):</strong></p>
+            <ul class="verbatim-ul">
+              <li>A hozzáférés ellenőrzésére egy adott szerepkörhöz kapcsolt szabályrendszert használ.</li>
+              <li>Minden felhasználóhoz szerepek különböző csoportja rendelhető.</li>
+              <li>A szerepek meghatározzák, leírják, hogy adott szerepkörben milyen objektumon milyen műveletek végezhetők.</li>
+              <li>A jogosultságok nem a személyekhez, hanem (pl. a vállalat életében játszott) szerepek szerint kerülnek definiálásra.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>Attribútum-alapú védelmi stratégia (Attribute-Based Access Control (ABAC)):</strong></p>
+            <ul class="verbatim-ul">
+              <li>A modell a felhasználó, az erőforrás és az aktuális környezeti feltételek (pl. idő) attribútumain alapul.</li>
+              <li>Az ABAC a tűzfal, a kiszolgáló, az alkalmazás, az adatbázis és az adatok szintjén egyaránt használható</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>Kód alapú védelmi stratégia (A Code-based Access Control (CBAC)):</strong></p>
+            <ul class="verbatim-ul">
+              <li>A futtatható állományokhoz rendel hozzáférési jogokat. A szabályok a kód eredetére, a kód identitására (pl. a végrehajtható fájl hash-jára) vagy a végrehajtható fájl egyéb tulajdonságaira vonatkoznak, nem pedig a végrehajtható fájlt elindító felhasználó kilétére.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Az 5 hozzáférési modell egy mondatban</h3>
+            <ul>
+              <li><strong>DAC:</strong> A fájl tulajdonosa dönti el, ki nyithatja meg (mint a Google Drive megosztás).</li>
+              <li><strong>MAC:</strong> Központi szigorú titkosítási szintek (pl. katonai minősítés), még a létrehozó sem írhatja felül.</li>
+              <li><strong>RBAC:</strong> A munkakör/szerep (pl. Admin, Orvos, Hallgató) adja a jogot.</li>
+              <li><strong>ABAC:</strong> Okos szabályok tulajdonságok és környezet alapján (pl. „csak munkaidőben, belső hálóról”).</li>
+              <li><strong>CBAC:</strong> Maga a futó program aláírása/hash-e dönt, nem a felhasználó.</li>
+            </ul>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>DAC / MAC / RBAC / ABAC / CBAC döntésszimulátor</strong>
+                <small>Válassz modellt és válts a teljesülő vs. sérülő feltétel között!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-t1-s4-model="dac">DAC</button>
+                <button class="btn-chip" data-t1-s4-model="mac">MAC</button>
+                <button class="btn-chip" data-t1-s4-model="rbac">RBAC</button>
+                <button class="btn-chip" data-t1-s4-model="abac">ABAC</button>
+                <button class="btn-chip" data-t1-s4-model="cbac">CBAC</button>
+                <button class="btn-step" id="t1-s4-toggle">Feltétel váltása</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t1-s4" width="600" height="290"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t1-s4-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T1 SEC 5: HOZZÁFÉRÉS-SZABÁLYOZÁS ELOSZTOTT RENDSZEREKBEN -->
+    <section id="t1-sec-5" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (6. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">5. Hozzáférés-szabályozás elosztott rendszerekben (ABE &amp; OAuth 2)</h2>
+            <p class="verbatim-p"><u><strong>Hozzáférés-szabályozás elosztott rendszerekben;</strong></u></p>
+            <p class="verbatim-p">
+              Mechanizmusok szükségesek a hozzáférési kérelmek, attribútumok, szabályok és döntések csomópontok közötti biztonságos továbbítására. Ezek a mechanizmusok nagyrészt kriptográfián alapulnak.
+            </p>
+            <p class="verbatim-p"><strong>• Attribútum-alapú titkosítás</strong></p>
+            <p class="verbatim-p">Felhőrendszerek használatánál merült fel, hogy csak adott attribútummal rendelkezők ismerhessék meg az adatokat</p>
+            <ul class="verbatim-ul">
+              <li><strong>Key-Policy Attribute-based Encryption (KP-ABE):</strong> A titkos kulcs tartalmazza az attribútumokat, és ezek a feltételek döntik el, mely titkosított szövegeket (ciphertext) tudja visszafejteni a felhasználó.</li>
+              <li><strong>Ciphertext-Policy Attribute-based Encryption (CP-ABE):</strong> A titkosított dokumentum (ciphertext) tartalmazza az attribútumokat (a hozzáférési politikát), és a felhasználó akkor tudja visszafejteni, ha a kulcsában lévő attribútumok megfelelnek a dokumentum feltételeinek.</li>
+            </ul>
+            <p class="verbatim-p">
+              Résztvevők: erőforrás tulajdonos (felhasználó), erőforrás szerver, kliens applikáció, feljogosító szerver (<strong>Authorisation Server (AS)</strong>) -- a hozzáférés-szabályozási rendszerek, különösen az <strong>OAuth/OpenID Connect</strong> alapú rendszerek kulcsszereplői.
+            </p>
+            <p class="verbatim-p">Kliens applikáció kér hozzáférést a szolgáltatásokhoz, erőforrásokhoz -&gt; AS hitelesíti a felhasználókat és alkalmazásokat</p>
+            <p class="verbatim-p">Feltétel: A kliens applikáció regisztrációs követelményei</p>
+            <ul class="verbatim-ul">
+              <li>nyilvános ID, és szimmetrikus titkos kulcs (AS-kliens app. közötti, biztonságos kommunikációhoz)</li>
+              <li>redirect_URI-k regisztrálása -&gt; felhasználókat (böngésző) csak ezekhez az URI-khez irányítják</li>
+            </ul>
+            <p class="verbatim-p"><strong>OAuth 2</strong></p>
+            <ol class="verbatim-ol">
+              <li>A felhasználó (browser) kap egy jogosultság kérést a kliens applikációtól, a kérés tartalmaz redirect_URI-t is</li>
+              <li>A felhasználó továbbítja a kérést AS felé, jelezve jóváhagyását, <span style="color:#dc2626;">titkos csatornán</span></li>
+              <li>Ha jogosult, akkor AS elküldi az engedélyt a felhasználónak, ami a redirect_URI –nek küldi</li>
+              <li>Kliens app. átküldi a kapott engedélyt és redirect_URI-t, mely alapján AS hitelesíti.</li>
+              <li>Sikeres hitelesítésnél AS hozzáférési tokent (Bearer) (JWT- JSON Web Token) küld a redirect_URI-nek.</li>
+              <li>A hozzáférési token segítségével erőforráshoz jut a kliens app.</li>
+            </ol>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>KP-ABE vs. CP-ABE és hogyan működik az OAuth 2?</h3>
+            <p>
+              <strong>KP-ABE vs. CP-ABE:</strong> KP-ABE esetén a <em>kulcsodban</em> van a szabály („milyen iratokat nyithatsz ki”), CP-ABE esetén viszont maga a <em>titkosított fájl</em> mondja meg, ki nyithatja ki („pl. csak aki Pénzügyes ÉS Vezető”).
+            </p>
+            <p>
+              <strong>OAuth 2:</strong> Ez az a mechanizmus, amikor egy appba „Bejelentkezés Google-lel” gombbal lépsz be: sosem adod oda a Google-jelszavadat az idegen appnak, hanem a feljogosító szerver (AS) ad neki egy korlátozott jogú <strong>JWT hozzáférési tokent</strong>!
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>OAuth 2 (6 lépéses) szekvencia-animáció</strong>
+                <small>Kövesd végig a Felhasználó, Kliens App, AS és Erőforrás Szerver közötti üzeneteket!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-play" id="t1-s5-play">Szünet</button>
+                <button class="btn-step" id="t1-s5-step">Következő lépés</button>
+                <button class="btn-step" id="t1-s5-reset">Újra</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t1-s5" width="600" height="340"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t1-s5-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <main id="main-t2" class="container" hidden>
+    <!-- T2 INTRO -->
+    <section id="t2-intro" class="hero-card section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1/7. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <p class="eyebrow">2. TÉTEL</p>
+            <h1 class="thesis-title">
+              2. TÉTEL: Hitelesítés, felhasználó hitelesítés; Hitelesítés elosztott rendszerekben; Nyomonkövethetőség; Biztonságos üzemeltetés és incidenskezelés; Monitor Analyze Plan Execute-Knowledge (MAPE-K); Rendeletek, szabványok.
+            </h1>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Áttekintés &amp; felépítés</div>
+          <div class="explain-box">
+            <h3>Miről szól a 2. tétel?</h3>
+            <p>
+              A 2. tétel az <strong>azonosság-ellenőrzéstől (SFA/MFA, elosztott hitelesítés)</strong> és a <strong>nyomonkövethetőségtől</strong> jut el a <strong>biztonságos üzemeltetésig</strong>, az incidensek kezeléséig, az önadaptív <strong>MAPE-K hurokig</strong>, végül pedig a legfontosabb jogszabályokig (<strong>GDPR, NIS2, E-törvény</strong>) és szabványokig (<strong>ISO 27001, 20000, 27035, ITIL</strong>).
+            </p>
+            <div class="roadmap-grid">
+              <div class="roadmap-item"><strong>1–2.</strong> Hitelesítés (SFA/MFA, Kerberos, SSO)</div>
+              <div class="roadmap-item"><strong>3.</strong> Nyomonkövethetőség (Log, Git, Blockchain)</div>
+              <div class="roadmap-item"><strong>4–5.</strong> Üzemeltetés, Incidensek &amp; MAPE-K</div>
+              <div class="roadmap-item"><strong>6.</strong> Rendeletek &amp; Szabványok</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T2 SEC 1: HITELESÍTÉS & FELHASZNÁLÓ HITELESÍTÉS -->
+    <section id="t2-sec-1" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">1. Hitelesítés, felhasználó hitelesítés (SFA, MFA, IAA)</h2>
+            <p class="verbatim-p"><u><strong>Hitelesítés (Authentication)</strong></u></p>
+            <p class="verbatim-p">
+              A hitelesítés az a folyamat, amelynek során egy rendszer megerősíti egy entitás (például egy felhasználó vagy egy eszköz) azonosságát. A hitelesítés célja annak biztosítása, hogy az adott entitás valóban az, akinek vagy aminek állítja magát. A hitelesítés több lépcsős folyamat lehet, amely különböző technikákat és módszereket alkalmaz.
+            </p>
+            <p class="verbatim-p"><strong>Hitelesítési módszerek:</strong></p>
+            <p class="verbatim-p"><strong>1. Valamit tud (Something you know):</strong> Ez általában egy jelszó vagy PIN-kód, amit a felhasználó tud.</p>
+            <p class="verbatim-p"><strong>2. Valamivel rendelkezik (Something you have):</strong> Ez lehet egy fizikai eszköz, például egy okostelefon, biztonsági token, okos kártya.</p>
+            <p class="verbatim-p"><strong>3. Valami, ami Ön (Something you are):</strong> Ez a biometrikus hitelesítést jelenti, például ujjlenyomat, arcfelismerés, írisz-szkennelés.</p>
+            <p class="verbatim-p">- <strong>Egylépcsős hitelesítés (Single-Factor Authentication - SFA):</strong> Csak egy hitelesítési tényezőt használ, például csak jelszót.</p>
+            <p class="verbatim-p">- <strong>Többtényezős hitelesítés (Multi-Factor Authentication - MFA):</strong> Több hitelesítési tényezőt kombinál a nagyobb biztonság érdekében, például jelszó és ujjlenyomat. (Authenticator és egyébb alkalmazások, FaceID, ujjlenyomat)</p>
+
+            <p class="verbatim-p" style="margin-top:14px;"><u><strong>Felhasználó hitelesítés</strong></u></p>
+            <p class="verbatim-p">
+              A felhasználó hitelesítés egy speciális típusa a hitelesítésnek, amely kifejezetten az emberek azonosságának megerősítésére irányul. Ez az informatikai rendszerek egyik alapvető biztonsági mechanizmusa, amely biztosítja, hogy a rendszerhez csak azok a felhasználók férjenek hozzá, akik jogosultak rá.
+            </p>
+            <p class="verbatim-p"><strong>Felhasználó hitelesítési folyamata: (IAA technology)</strong></p>
+            <p class="verbatim-p"><strong>1. Azonosítás (Identification):</strong> A felhasználó megadja az azonosítóját (például felhasználónév vagy email cím).</p>
+            <p class="verbatim-p"><strong>2. Hitelesítés (Authentication):</strong> A felhasználó bemutat egy hitelesítési faktort (például jelszót), amely megerősíti az azonosítót.</p>
+            <p class="verbatim-p"><strong>3. Engedélyezés (Authorization):</strong> Ha a hitelesítés sikeres, a rendszer meghatározza, milyen jogosultságokkal rendelkezik a felhasználó (például mely fájlokat érheti el, milyen műveleteket végezhet).</p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Azonosítás ≠ Hitelesítés ≠ Engedélyezés (IAA)</h3>
+            <p>
+              <strong>1. Azonosítás:</strong> Bemondod a nevedet (<em>„Én vagyok Kovács János”</em>).<br />
+              <strong>2. Hitelesítés:</strong> Igazolod is, hogy tényleg te vagy (jelszó + telefonos kód).<br />
+              <strong>3. Engedélyezés:</strong> Miután beengedtek, megnézik, mely ajtókhoz van kulcsod.
+            </p>
+            <p>
+              <strong>Fontos vizsgakérdés:</strong> Két különböző jelszó még mindig csak <em>1 faktor</em> (mindkettő „valamit tud”)! Az igazi MFA legalább két <strong>eltérő</strong> kategóriát kombinál!
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>IAA folyamat &amp; SFA vs. MFA támadásteszt</strong>
+                <small>Teszteld, mi történik ellopott jelszó esetén SFA és MFA mellett!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-t2-s1-mode="mfa">MFA (2 faktor)</button>
+                <button class="btn-chip" data-t2-s1-mode="sfa">SFA (1 faktor)</button>
+                <button class="btn-chip" id="t2-s1-atk">Szimuláció: Normál belépés</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t2-s1" width="600" height="275"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t2-s1-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T2 SEC 2: HITELESÍTÉS ELOSZTOTT RENDSZEREKBEN -->
+    <section id="t2-sec-2" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (2–3. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">2. Hitelesítés elosztott rendszerekben</h2>
+            <p class="verbatim-p">
+              Az elosztott rendszerekben a hitelesítés különösen fontos és kihívásokkal teli feladat, mivel az ilyen rendszerek több, egymástól földrajzilag távol elhelyezkedő, különböző hálózati csomópontból állnak. Az elosztott rendszerekben történő hitelesítés biztosítja, hogy csak jogosult felhasználók és szolgáltatások férjenek hozzá az erőforrásokhoz és végezzenek műveleteket.
+            </p>
+            <p class="verbatim-p"><strong>Hitelesítés kihívásai elosztott rendszerekben:</strong></p>
+            <p class="verbatim-p"><strong>1. Kommunikációs biztonság:</strong> Az adatok biztonságos továbbítása a hálózaton keresztül.</p>
+            <p class="verbatim-p"><strong>2. Skálázhatóság:</strong> A hitelesítési rendszernek képesnek kell lennie nagyszámú felhasználót és tranzakciót kezelni.</p>
+            <p class="verbatim-p"><strong>3. Különböző hitelesítési módszerek integrálása:</strong> Az elosztott rendszerek heterogenitása miatt különböző hitelesítési módszerek használata válhat szükségessé.</p>
+            <p class="verbatim-p"><strong>4. Teljesítmény:</strong> A hitelesítési folyamatoknak gyorsnak és hatékonynak kell lenniük, hogy ne akadályozzák a rendszer működését.</p>
+
+            <p class="verbatim-p"><strong>Hitelesítési módszerek elosztott rendszerekben:</strong></p>
+            <p class="verbatim-p"><strong>1. Központi hitelesítés (Centralized Authentication):</strong> Egy központi hitelesítési szerver kezel minden hitelesítési kérést.</p>
+            <ul class="verbatim-ul">
+              <li>Előnyök: Egyszerűbb kezelhetőség és adminisztráció, központi naplózás.</li>
+              <li>Hátrányok: Egypontos meghibásodási pont(Single Point of Failure), nagy terhelés esetén teljesítménybeli problémák.</li>
+            </ul>
+            <p class="verbatim-p"><strong>2. Elosztott hitelesítés (Distributed Authentication):</strong> Több hitelesítési szerver, amelyek együttműködnek.</p>
+            <ul class="verbatim-ul">
+              <li>Előnyök: Magas rendelkezésre állás, terheléselosztás.</li>
+              <li>Hátrányok: Komplexebb szinkronizáció és adminisztráció.</li>
+            </ul>
+            <p class="verbatim-p"><strong>3. Federált hitelesítés (Federated Authentication):</strong> Különböző szervezetek hitelesítési rendszerei közötti együttműködés.</p>
+            <ul class="verbatim-ul">
+              <li>Előnyök: Felhasználók számára kényelmes, mivel egyetlen azonosítóval több rendszert érhetnek el.(Single Sing-On – SSO)</li>
+              <li>Hátrányok: Magasabb bizalmi követelmények, komplex szabályozás.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>Hitelesítési protokollok és technológiák</strong></p>
+            <p class="verbatim-p"><strong>1. Kerberos:</strong> Szimmetrikus kulcsú kriptográfiát használó hitelesítési protokoll, amely egy jegy-alapú rendszert alkalmaz. Jellemzően a központi hitelesítési architektúra alapja (például a Windows Active Directory környezetben).</p>
+            <p class="verbatim-p"><strong>2. OAuth és OpenID Connect:</strong> Modern, token-alapú hitelesítési és engedélyezési protokollok, amelyeket széles körben használnak webes és mobil alkalmazásokban.</p>
+            <p class="verbatim-p"><strong>3. Public Key Infrastructure (PKI):</strong> Nyilvános kulcsú kriptográfia alkalmazása digitális tanúsítványok és aláírások révén.</p>
+            <p class="verbatim-p"><strong>4. LDAP (Lightweight Directory Access Protocol):</strong> Központi hitelesítési és címtárszolgáltatásokhoz használható protokoll.</p>
+
+            <p class="verbatim-p"><strong>Biztonsági megfontolások:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Titkosítás:</strong> Az adatok titkosítása a hálózati átvitel során (pl. SSL/TLS használata).</li>
+              <li><strong>Egységes bejelentkezés (Single Sign-On - SSO):</strong> Egyetlen hitelesítési folyamat, amely lehetővé teszi a felhasználók számára több rendszerhez való hozzáférést.</li>
+              <li><strong>Többtényezős hitelesítés (MFA):</strong> Több hitelesítési tényező alkalmazása a nagyobb biztonság érdekében.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Központi vs. Elosztott vs. Federált (SSO)</h3>
+            <ul>
+              <li><strong>Központi:</strong> Egyetlen kapuőr – könnyű felügyelni, de ha kidől (<em>Single Point of Failure</em>), senki nem tud belépni.</li>
+              <li><strong>Elosztott:</strong> Több kapuőr párhuzamosan – ha az egyik kiesik, a többi átveszi a munkát.</li>
+              <li><strong>Federált (SSO):</strong> Különböző cégek/egyetemek megbíznak egymás igazolványában (pl. Neptun/eduID vagy Google belépés).</li>
+            </ul>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Elosztott hitelesítési architektúrák &amp; hibatűrés</strong>
+                <small>Próbáld ki, mi történik szerverleálláskor központi vs. elosztott módban!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-t2-s2-arch="central">Központi</button>
+                <button class="btn-chip" data-t2-s2-arch="distributed">Elosztott</button>
+                <button class="btn-chip" data-t2-s2-arch="federated">Federált (SSO)</button>
+                <button class="btn-chip" id="t2-s2-fail">1 szerver leállítása</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t2-s2" width="600" height="310"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t2-s2-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T2 SEC 3: NYOMONKÖVETHETŐSÉG -->
+    <section id="t2-sec-3" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (3. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">3. Nyomonkövethetőség</h2>
+            <p class="verbatim-p"><u><strong>Nyomonkövethetőség fogalma:</strong></u></p>
+            <p class="verbatim-p">
+              A nyomonkövethetőség (traceability) annak a képessége, hogy egy termék, szolgáltatás, adat vagy folyamat eredetét, útját és történetét vissza lehessen követni. Ez magában foglalja annak dokumentálását és megértését, hogy ki, mikor, hol és milyen körülmények között végzett el egy adott műveletet vagy hozott létre egy adott elemet.
+            </p>
+            <p class="verbatim-p"><strong>Nyomonkövethetőség céljai</strong></p>
+            <p class="verbatim-p"><strong>1. Minőségbiztosítás:</strong> Az összes tevékenység és változás rögzítése lehetővé teszi a minőségi problémák gyors azonosítását és kezelését.</p>
+            <p class="verbatim-p"><strong>2. Visszakereshetőség:</strong> Lehetővé teszi, hogy egy probléma vagy incidens esetén visszakereshessük az eredetet, és azonosítsuk a forrását.</p>
+            <p class="verbatim-p"><strong>3. Szabályozási megfelelés:</strong> Számos iparágban jogszabályok és szabványok írják elő a nyomonkövethetőség fenntartását.</p>
+            <p class="verbatim-p"><strong>4. Biztonság és integritás:</strong> Az adatok és folyamatok nyomon követése növeli az információbiztonságot és az adatintegritást.</p>
+            <p class="verbatim-p"><strong>5. Hatékonyság és optimalizálás:</strong> Az ellátási lánc és a folyamatok optimalizálása érdekében fontos a tevékenységek és változások nyomon követése.</p>
+
+            <p class="verbatim-p"><strong>Megvalósítása:</strong></p>
+            <p class="verbatim-p"><strong>1. Dokumentáció és naplózás</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Log fájlok:</strong> Számítógépes rendszerekben a log fájlok rögzítik az eseményeket, változásokat és hozzáféréseket.</li>
+              <li><strong>Version Control Systems (VCS):</strong> Szoftverfejlesztésben a VCS-ek, mint például a Git, lehetővé teszik a kód változásainak nyomon követését.</li>
+            </ul>
+            <p class="verbatim-p"><strong>2. Automatizált rendszerek</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>RFID és vonalkódok:</strong> Fizikai termékek esetében az RFID és vonalkódok használata segít a termékek mozgásának és állapotának nyomon követésében.</li>
+              <li><strong>IoT eszközök:</strong> Az Internet of Things (IoT) eszközök érzékelők és hálózatok segítségével gyűjtenek adatokat és követik nyomon a folyamatokat valós időben.</li>
+            </ul>
+            <p class="verbatim-p"><strong>3. Adatbázisok és rendszerek integrációja</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>ERP rendszerek:</strong> Az Enterprise Resource Planning (ERP) rendszerek integrálják a vállalat különböző folyamatait, és lehetővé teszik az adatok és tevékenységek nyomon követését.</li>
+              <li><strong>Blockchain:</strong> A blockchain technológia biztosítja a tranzakciók és adatok megváltoztathatatlan és átlátható nyomon követését.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Ki, mikor, hol és mit csinált?</h3>
+            <p>
+              A nyomonkövethetőség egy „digitális fekete doboz”: szoftverben a <strong>Git</strong> és a <strong>Log fájlok</strong>, fizikai áruknál az <strong>RFID/vonalkód</strong> és az <strong>IoT</strong>, a hamisíthatatlan tranzakcióknál pedig a <strong>Blockchain</strong> hash-láncolása garantálja, hogy utólag senki ne tudja észrevétlenül átírni a múltat!
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Megváltoztathatatlan nyomonkövetési lánc (Hash-láncolás)</strong>
+                <small>Teszteld, hogyan bukik le egy utólagos adat-módosítás a láncban!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip" id="t2-s3-tamper">2. blokk módosítása (teszt)</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t2-s3" width="600" height="280"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t2-s3-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T2 SEC 4: BIZTONSÁGOS ÜZEMELTETÉS & INCIDENSKEZELÉS -->
+    <section id="t2-sec-4" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (4–5. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">4. Biztonságos üzemeltetés és Incidenskezelés</h2>
+            <p class="verbatim-p"><u><strong>Biztonságos üzemeltetés:</strong></u></p>
+            <p class="verbatim-p">
+              A biztonságos üzemeltetés az informatikai rendszerek és szolgáltatások folyamatos és megbízható működésének biztosítását jelenti, miközben megvédik azokat a különböző fenyegetésektől és sérülékenységektől.
+            </p>
+            <p class="verbatim-p"><strong>Céljai:</strong></p>
+            <p class="verbatim-p"><strong>1. Adatbiztonság:</strong> Az érzékeny adatok védelme a jogosulatlan hozzáférés, módosítás vagy elvesztés ellen.</p>
+            <p class="verbatim-p"><strong>2. Rendelkezésre állás:</strong> A rendszerek és szolgáltatások folyamatos elérhetőségének biztosítása.</p>
+            <p class="verbatim-p"><strong>3. Integritás:</strong> Az adatok és rendszerek megbízhatóságának és pontosságának megőrzése.</p>
+            <p class="verbatim-p"><strong>4. Megfelelőség:</strong> Jogszabályoknak, szabványoknak és belső szabályzatoknak való megfelelés biztosítása.</p>
+
+            <p class="verbatim-p"><strong>Megvalósítási módok:</strong></p>
+            <p class="verbatim-p"><strong>1. Hozzáférés-kezelés:</strong> Erős azonosítási és hozzáférés-ellenőrzési mechanizmusok alkalmazása.</p>
+            <p class="verbatim-p"><strong>2. Rendszerfrissítések:</strong> A szoftverek és rendszerek rendszeres frissítése és javítása a sérülékenységek kiküszöbölése érdekében.</p>
+            <p class="verbatim-p"><strong>3. Biztonsági protokollok:</strong> Titkosítási és kommunikációs protokollok használata a biztonságos adatátvitel érdekében.</p>
+            <p class="verbatim-p"><strong>4. Biztonsági mentések:</strong> Rendszeres adatmentések készítése és biztonságos tárolása.</p>
+            <p class="verbatim-p"><strong>5. Rendszerfelügyelet:</strong> Folyamatos monitorozás és naplózás a rendszerek állapotának figyelemmel kísérése érdekében.</p>
+
+            <p class="verbatim-p" style="margin-top:14px;"><u><strong>Incidenskezelés</strong></u></p>
+            <p class="verbatim-p">
+              Az incidenskezelés azon folyamatok és eljárások összessége, amelyek célja az informatikai biztonsági események gyors és hatékony kezelése, minimalizálva azok hatását és helyreállítva a normál működést.
+            </p>
+            <p class="verbatim-p"><strong>Céljai:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Gyors reagálás:</strong> Az incidensek gyors felismerése és kezelése a károk minimalizálása érdekében.</li>
+              <li><strong>Kárminimalizálás:</strong> Az incidensek által okozott kár és üzleti hatás minimalizálása.</li>
+              <li><strong>Helyreállítás:</strong> Az érintett rendszerek és szolgáltatások gyors visszaállítása a normál működésbe.</li>
+              <li><strong>Elemzés és tanulás:</strong> Az incidensek kivizsgálása és tanulságok levonása a jövőbeli megelőzés érdekében.</li>
+            </ul>
+            <p class="verbatim-p"><strong>Incidenskezelési folyamat:</strong></p>
+            <p class="verbatim-p"><strong>1. Előkészítés:</strong> Incidenskezelési tervek és protokollok kidolgozása, csapatok képzése és eszközök beszerzése.</p>
+            <p class="verbatim-p"><strong>2. Felismerés és jelentés:</strong> Az incidensek azonosítása és jelentése a megfelelő csapatoknak.</p>
+            <p class="verbatim-p"><strong>3. Elemzés:</strong> Az incidensek részletes elemzése, hogy meghatározzák a forrást, hatást és a szükséges válaszintézkedéseket.</p>
+            <p class="verbatim-p"><strong>4. Válaszadás:</strong> Az incidensek kezelése, beleértve a rendszerek izolálását, javítását és a támadások megszüntetését.</p>
+            <p class="verbatim-p"><strong>5. Helyreállítás:</strong> A rendszerek és adatok visszaállítása a normál állapotba.</p>
+            <p class="verbatim-p"><strong>6. Utasítás és tanulságok levonása:</strong> Az incidens utólagos vizsgálata, a folyamatok értékelése és szükséges fejlesztések bevezetése.</p>
+
+            <p class="verbatim-p"><strong>Incidenskezelési stratégiák és technikák:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>SIEM rendszerek (Security Information and Event Management):</strong> Az események valós idejű figyelése, elemzése és jelentése.</li>
+              <li><strong>Intrusion Detection and Prevention Systems (IDPS):</strong> Betörések észlelése és megelőzése.</li>
+              <li><strong>Forensics:</strong> Digitális igazságügyi vizsgálatok az incidensek részletes elemzésére.</li>
+              <li><strong>Playbookok:</strong> Előre kidolgozott forgatókönyvek a különböző típusú incidensek kezelésére.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Hogyan kezelünk egy kibertámadást pánik nélkül?</h3>
+            <p>
+              Ha baj történik, a <strong>Playbook</strong> (forgatókönyv) pontosan megmondja a 6 lépést: előkészülsz (mielőtt baj lenne), észlelsz (<strong>SIEM/IDPS</strong>), elemzel (<strong>Forensics</strong>), elszigeteled a fertőzött gépet (válaszadás), visszaállítasz a mentésből (helyreállítás), végül befoltozod a rést (tanulságok).
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>6 lépéses Incidenskezelési Playbook animáció</strong>
+                <small>Kövesd végig a reagálási lépéseket az észleléstől a tanulságokig!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-play" id="t2-s4-play">Szünet</button>
+                <button class="btn-step" id="t2-s4-step">Következő lépés</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t2-s4" width="600" height="320"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t2-s4-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T2 SEC 5: MAPE-K -->
+    <section id="t2-sec-5" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (5–6. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">5. Monitor Analyze Plan Execute-Knowledge (MAPE-K)</h2>
+            <p class="verbatim-p">
+              <u><strong>A MAPE-K (Monitor, Analyze, Plan, Execute, Knowledge) hurok</strong></u> egy adaptív rendszertervezési és -menedzsment megközelítés, amelyet gyakran használnak önálló rendszerek és számítástechnikai infrastruktúrák esetében. Ez a keretrendszer lehetővé teszi a rendszerek számára, hogy dinamikusan alkalmazkodjanak a változó körülményekhez és optimalizálják teljesítményüket.
+            </p>
+
+            <p class="verbatim-p"><strong>1. Monitor (Megfigyelés)</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Funkciója:</strong> Az információgyűjtés a rendszer állapotáról és a környezeti feltételekről.</li>
+              <li><strong>Tevékenységek:</strong> Az érzékelők és naplófájlok használata a rendszer állapotának folyamatos figyelemmel kísérésére. Ez magában foglalja a teljesítménymutatók (KPI-k), erőforrás-felhasználás és egyéb releváns adatok gyűjtését.</li>
+              <li><strong>Eszközök:</strong> Rendszermonitorozó eszközök, naplózó szoftverek, hálózati forgalomelemző eszközök.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>2. Analyze (Elemzés)</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Funkciója:</strong> Az összegyűjtött adatok kiértékelése, hogy megértsék a rendszer állapotát és azonosítsák a problémákat vagy lehetőségeket.</li>
+              <li><strong>Tevékenységek:</strong> Az adatok elemzése, trendek és anomáliák azonosítása, prediktív elemzések végrehajtása a jövőbeli állapotok előrejelzésére.</li>
+              <li><strong>Eszközök:</strong> Adatbányászati és elemzési eszközök, gépi tanulási algoritmusok, statisztikai elemző szoftverek.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>3. Plan (Tervezés)</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Funkciója:</strong> Az elemzési eredmények alapján stratégiák és akciótervek kidolgozása a rendszer optimalizálására vagy problémák megoldására.</li>
+              <li><strong>Tevékenységek:</strong> Akciótervek készítése, erőforrás-allokáció tervezése, alternatív megoldások kidolgozása és értékelése.</li>
+              <li><strong>Eszközök:</strong> Tervezési és szimulációs eszközök, döntéstámogató rendszerek.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>4. Execute (Végrehajtás)</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Funkciója:</strong> A tervezett akciók végrehajtása a rendszer működésének optimalizálása érdekében.</li>
+              <li><strong>Tevékenységek:</strong> Konfigurációk módosítása, erőforrások átcsoportosítása, automatikus beavatkozások végrehajtása.</li>
+              <li><strong>Eszközök:</strong> Automatikus telepítési eszközök, konfigurációkezelő rendszerek, automatizált szkriptelési eszközök.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>5. Knowledge (Tudás)</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Funkciója:</strong> A rendszer működéséről és a végrehajtott műveletekről szerzett tudás tárolása és felhasználása a jövőbeni döntések támogatására.</li>
+              <li><strong>Tevékenységek:</strong> Tudásbázisok létrehozása és karbantartása, a tanulságok dokumentálása, gépi tanulási modellek frissítése.</li>
+              <li><strong>Eszközök:</strong> Tudáskezelő rendszerek, adatbázisok, gépi tanulási platformok.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>MAPE-K Modell Jelentősége</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Adaptivitás:</strong> Lehetővé teszi a rendszerek számára, hogy dinamikusan alkalmazkodjanak a változó körülményekhez, és reagáljanak a váratlan eseményekre.</li>
+              <li><strong>Automatizáció:</strong> Az emberi beavatkozás minimalizálása révén csökkenti a hibalehetőségeket és növeli a hatékonyságot.</li>
+              <li><strong>Optimalizálás:</strong> Folyamatosan javítja a rendszer teljesítményét és erőforrás-felhasználását a valós idejű adatok és elemzések alapján.</li>
+              <li><strong>Hatékonyság:</strong> Csökkenti az üzemeltetési költségeket és az erőforrások pazarlását, miközben növeli a szolgáltatási szinteket.</li>
+              <li><strong>Proaktív menedzsment:</strong> Az előrejelző elemzések és a tervezési folyamatok révén lehetővé teszi a proaktív problémakezelést és az incidensek megelőzését.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Öngyógyító rendszerek „agyköre”</h3>
+            <p>
+              Képzelj el egy okos termosztátot vagy felhős autoscaling rendszert: folyamatosan mér (<strong>Monitor</strong>), észreveszi, ha baj van vagy nő a terhelés (<strong>Analyze</strong>), kitalálja a megoldást (<strong>Plan</strong>), automatikusan végrehajtja (<strong>Execute</strong>), miközben minden lépést megjegyez a központi tudásbázisban (<strong>Knowledge</strong>), hogy legközelebb még gyorsabb legyen!
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>MAPE-K adaptív szabályozási hurok szimulátor</strong>
+                <small>Állítsd a szerverterhelést (CPU %) és nézd, hogyan reagál a hurok!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-play" id="t2-s5-play">Szünet</button>
+              </div>
+            </div>
+            <div class="slider-row">
+              <label>Rendszerterhelés: <strong id="t2-s5-load-val">85%</strong></label>
+              <input type="range" id="t2-s5-load" min="15" max="98" step="1" value="85" />
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t2-s5" width="600" height="335"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t2-s5-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- T2 SEC 6: RENDELETEK, SZABVÁNYOK -->
+    <section id="t2-sec-6" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (7. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">6. Rendeletek és Szabványok</h2>
+
+            <p class="verbatim-p"><u><strong>Rendeletek</strong></u></p>
+            <table class="cm-table left-align">
+              <thead>
+                <tr><th>Kategória</th><th>Rendelet</th><th>Fókusz</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Adatvédelem (GDPR)</strong></td>
+                  <td><strong>Az Európai Parlament és a Tanács (EU) 2016/679 rendelete</strong> (Általános Adatvédelmi Rendelet)</td>
+                  <td>A magánszemélyek személyes adatainak védelme. Magában foglalja a <strong>hitelesítési</strong> elvárásokat, a <strong>nyomonkövethetőségi</strong> követelményeket (ki, mikor, hol fért hozzá adatokhoz), és kötelező <strong>incidenskezelési</strong> eljárásokat.</td>
+                </tr>
+                <tr>
+                  <td><strong>Kiberbiztonság (NIS2)</strong></td>
+                  <td><strong>Az Európai Parlament és a Tanács (EU) 2022/2555 irányelve (NIS2)</strong></td>
+                  <td>Magas szintű közös kiberbiztonsági követelmények bevezetése. Erős elvárások a <strong>biztonságos üzemeltetésre</strong> és az <strong>incidenskezelésre</strong> vonatkozóan.</td>
+                </tr>
+                <tr>
+                  <td><strong>Állami IT Biztonság</strong></td>
+                  <td><strong>2013. évi L. törvény</strong> az állami és önkormányzati szervek elektronikus információs rendszereinek biztonságáról (E-törvény)</td>
+                  <td>Magyarországon a közigazgatásban működő informatikai rendszerek biztonsági követelményeit és felügyeletét szabályozza, beleértve a <strong>biztonságos üzemeltetést</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="verbatim-p" style="margin-top:14px;"><u><strong>Szabványok</strong></u></p>
+            <table class="cm-table left-align">
+              <thead>
+                <tr><th>Kategória</th><th>Szabvány</th><th>Fókusz</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Információbiztonsági Menedzsment</strong></td>
+                  <td><strong>ISO/IEC 27001</strong> (Információbiztonsági Irányítási Rendszer - ISMS)</td>
+                  <td>Keretrendszer a <strong>biztonságos üzemeltetés</strong> megtervezéséhez, bevezetéséhez, fenntartásához és folyamatos javításához. Szabályozza a <strong>hozzáférés-kezelést (hitelesítés)</strong> és az <strong>incidenskezelést</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>IT Szolgáltatás Menedzsment</strong></td>
+                  <td><strong>ISO/IEC 20000</strong></td>
+                  <td>A szervezet IT-szolgáltatásainak menedzselése, ami érinti a <strong>biztonságos üzemeltetést</strong> és a rendelkezésre állást.</td>
+                </tr>
+                <tr>
+                  <td><strong>Incidenskezelés</strong></td>
+                  <td><strong>ISO/IEC 27035</strong> (Információbiztonsági incidensek menedzsmentje)</td>
+                  <td>Részletes irányelveket és folyamatot ad az <strong>incidenskezelés</strong> minden lépéséhez (felismerés, elemzés, válaszadás, tanulságok levonása).</td>
+                </tr>
+                <tr>
+                  <td><strong>Folyamatirányítás</strong></td>
+                  <td><strong>ITIL</strong> (Information Technology Infrastructure Library)</td>
+                  <td>Szolgáltatásmenedzsment keretrendszer, amely gyakorlati útmutatást ad a <strong>biztonságos üzemeltetési</strong> folyamatokhoz, beleértve a változáskezelést és a problémakezelést.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Gyors puskázó a rendeletekhez és szabványokhoz</h3>
+            <ul>
+              <li><strong>GDPR (2016/679):</strong> Személyes adatok védelme (EU).</li>
+              <li><strong>NIS2 (2022/2555):</strong> Kiberbiztonság + kötelező incidensjelentés (EU).</li>
+              <li><strong>2013. évi L. tv.:</strong> Magyar állami/önkormányzati rendszerek biztonsága.</li>
+              <li><strong>ISO 27001:</strong> Információbiztonsági irányítási rendszer (ISMS).</li>
+              <li><strong>ISO 20000 &amp; ITIL:</strong> IT szolgáltatás- és üzemeltetés-menedzsment.</li>
+              <li><strong>ISO 27035:</strong> Kifejezetten incidenskezelési szabvány.</li>
+            </ul>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Rendeletek &amp; Szabványok fókusz-térkép</strong>
+                <small>Kattints bármelyik előírásra a fő területeinek megjelöléséhez!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-t2-s6-item="gdpr">GDPR</button>
+                <button class="btn-chip" data-t2-s6-item="nis2">NIS2</button>
+                <button class="btn-chip" data-t2-s6-item="etv">2013. L. tv.</button>
+                <button class="btn-chip" data-t2-s6-item="iso27001">ISO 27001</button>
+                <button class="btn-chip" data-t2-s6-item="iso20000">ISO 20000</button>
+                <button class="btn-chip" data-t2-s6-item="iso27035">ISO 27035</button>
+                <button class="btn-chip" data-t2-s6-item="itil">ITIL</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-t2-s6" width="600" height="275"></canvas>
+            </div>
+            <div class="telemetry-bar" id="t2-s6-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
 
   <main id="main-t3" class="container" hidden>
     <!-- T3 INTRO -->
@@ -3233,6 +4276,6 @@
     <span id="footer-text">5. Tétel – Többváltozós optimalizálás • Szó szerinti szöveg + magyarázó labor</span>
   </footer>
 
-  <script type="module" src="js/app.js?v=5"></script>
+  <script type="module" src="js/app.js?v=6"></script>
 </body>
 </html>

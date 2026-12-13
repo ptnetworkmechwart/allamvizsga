@@ -629,6 +629,11 @@ mark {
   color: var(--heading);
   font-weight: 700;
 }
+.cm-table.left-align th,
+.cm-table.left-align td {
+  text-align: left;
+  vertical-align: top;
+}
 .cm-tp,
 .cm-tn {
   color: var(--accent-primary);

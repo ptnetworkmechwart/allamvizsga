@@ -39,7 +39,31 @@ import { initT3Section7 } from './t3-sections/t3-sec7-act.js';
 import { initT3Section8 } from './t3-sections/t3-sec8-backprop.js';
 import { initT3Section9 } from './t3-sections/t3-sec9-gradcheck.js';
 
+import { initT2Section1 } from './t2-sections/t2-sec1-mfa.js';
+import { initT2Section2 } from './t2-sections/t2-sec2-dist-auth.js';
+import { initT2Section3 } from './t2-sections/t2-sec3-trace.js';
+import { initT2Section4 } from './t2-sections/t2-sec4-incident.js';
+import { initT2Section5 } from './t2-sections/t2-sec5-mapek.js';
+import { initT2Section6 } from './t2-sections/t2-sec6-compliance.js';
+
+import { initT1Section1 } from './t1-sections/t1-sec1-cia.js';
+import { initT1Section2 } from './t1-sections/t1-sec2-defense.js';
+import { initT1Section3 } from './t1-sections/t1-sec3-attacks.js';
+import { initT1Section4 } from './t1-sections/t1-sec4-access.js';
+import { initT1Section5 } from './t1-sections/t1-sec5-oauth.js';
+
 const sections = [
+  { id: 't1-sec-1', tetel: 't1', ctrl: initT1Section1() },
+  { id: 't1-sec-2', tetel: 't1', ctrl: initT1Section2() },
+  { id: 't1-sec-3', tetel: 't1', ctrl: initT1Section3() },
+  { id: 't1-sec-4', tetel: 't1', ctrl: initT1Section4() },
+  { id: 't1-sec-5', tetel: 't1', ctrl: initT1Section5() },
+  { id: 't2-sec-1', tetel: 't2', ctrl: initT2Section1() },
+  { id: 't2-sec-2', tetel: 't2', ctrl: initT2Section2() },
+  { id: 't2-sec-3', tetel: 't2', ctrl: initT2Section3() },
+  { id: 't2-sec-4', tetel: 't2', ctrl: initT2Section4() },
+  { id: 't2-sec-5', tetel: 't2', ctrl: initT2Section5() },
+  { id: 't2-sec-6', tetel: 't2', ctrl: initT2Section6() },
   { id: 't3-sec-1', tetel: 't3', ctrl: initT3Section1() },
   { id: 't3-sec-2', tetel: 't3', ctrl: initT3Section2() },
   { id: 't3-sec-3', tetel: 't3', ctrl: initT3Section3() },
@@ -80,8 +104,9 @@ const sections = [
 
 sections.forEach((s) => s.ctrl.draw(0));
 
+const ALL_TETELS = ['t1', 't2', 't3', 't4', 't5', 't6'];
 const savedTetel = localStorage.getItem('active_tetel_v1');
-let activeTetel = ['t3', 't4', 't5', 't6'].includes(savedTetel) ? savedTetel : 't3';
+let activeTetel = ALL_TETELS.includes(savedTetel) ? savedTetel : 't1';
 
 const visibleSet = new Set();
 const visObserver = new IntersectionObserver(
@@ -114,23 +139,23 @@ requestAnimationFrame(loop);
 const editor = initTheoremEditor();
 
 const tetelBtns = document.querySelectorAll('.tetel-btn');
-const mains = {
-  t3: document.getElementById('main-t3'),
-  t4: document.getElementById('main-t4'),
-  t5: document.getElementById('main-t5'),
-  t6: document.getElementById('main-t6')
-};
-const tocs = {
-  t3: document.getElementById('toc-t3'),
-  t4: document.getElementById('toc-t4'),
-  t5: document.getElementById('toc-t5'),
-  t6: document.getElementById('toc-t6')
-};
+const mains = Object.fromEntries(ALL_TETELS.map((k) => [k, document.getElementById(`main-${k}`)]));
+const tocs = Object.fromEntries(ALL_TETELS.map((k) => [k, document.getElementById(`toc-${k}`)]));
 const brandBadge = document.getElementById('brand-badge');
 const brandTitle = document.getElementById('brand-title');
 const footerText = document.getElementById('footer-text');
 
 const meta = {
+  t1: {
+    badge: '1. TÉTEL',
+    title: 'Információbiztonság, CIA hármas, támadások & hozzáférés-szabályozás',
+    footer: '1. Tétel – Kiberbiztonság és hozzáférés-szabályozás • Szó szerinti szöveg + magyarázó labor'
+  },
+  t2: {
+    badge: '2. TÉTEL',
+    title: 'Hitelesítés, nyomonkövethetőség, incidenskezelés, MAPE-K & szabványok',
+    footer: '2. Tétel – Hitelesítés és biztonságos üzemeltetés • Szó szerinti szöveg + magyarázó labor'
+  },
   t3: {
     badge: '3. TÉTEL',
     title: 'Gépi tanulás alapjai, regresszió, logisztikus regresszió & neurális hálók',
@@ -158,7 +183,7 @@ function switchTetel(nextTetel, scrollReset = true) {
   localStorage.setItem('active_tetel_v1', activeTetel);
 
   tetelBtns.forEach((b) => b.classList.toggle('active', b.dataset.tetel === activeTetel));
-  for (const key of ['t3', 't4', 't5', 't6']) {
+  for (const key of ALL_TETELS) {
     if (mains[key]) mains[key].hidden = key !== activeTetel;
     if (tocs[key]) tocs[key].hidden = key !== activeTetel;
   }
