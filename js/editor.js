@@ -159,7 +159,7 @@ export function initTheoremEditor() {
   }
 
   // Initialize sections across all theorems
-  for (const tetel of ['t1', 't2', 't3', 't4', 't5', 't6']) {
+  for (const tetel of ['t1', 't2', 't3', 't4', 't5', 't6', 'p5']) {
     const mainEl = document.getElementById(`main-${tetel}`);
     if (!mainEl) continue;
     const saved = loadSavedMap(tetel);

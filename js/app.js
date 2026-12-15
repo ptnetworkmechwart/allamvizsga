@@ -1,4 +1,4 @@
-import { initTheoremEditor } from './editor.js';
+import { initTheoremEditor } from './editor.js?v=8';
 import { initSection1 } from './sections/sec1-unconstrained.js';
 import { initSection2 } from './sections/sec2-lagrange.js';
 import { initSection3 } from './sections/sec3-gradient.js';
@@ -52,12 +52,12 @@ import { initT1Section3 } from './t1-sections/t1-sec3-attacks.js';
 import { initT1Section4 } from './t1-sections/t1-sec4-access.js';
 import { initT1Section5 } from './t1-sections/t1-sec5-oauth.js';
 
-import { initP5Section1 } from './p5-sections/p5-sec1-history.js';
-import { initP5Section2 } from './p5-sections/p5-sec2-roles.js';
-import { initP5Section3 } from './p5-sections/p5-sec3-principles.js';
-import { initP5Section4 } from './p5-sections/p5-sec4-rights.js';
-import { initP5Section5 } from './p5-sections/p5-sec5-incident.js';
-import { initP5Section6 } from './p5-sections/p5-sec6-eprivacy.js';
+import { initP5Section1 } from './p5-sections/p5-sec1-history.js?v=8';
+import { initP5Section2 } from './p5-sections/p5-sec2-roles.js?v=8';
+import { initP5Section3 } from './p5-sections/p5-sec3-principles.js?v=8';
+import { initP5Section4 } from './p5-sections/p5-sec4-rights.js?v=8';
+import { initP5Section5 } from './p5-sections/p5-sec5-incident.js?v=8';
+import { initP5Section6 } from './p5-sections/p5-sec6-eprivacy.js?v=8';
 
 const sections = [
   { id: 't1-sec-1', tetel: 't1', ctrl: initT1Section1() },

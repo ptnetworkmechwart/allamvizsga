@@ -93,7 +93,7 @@ export function initP5Section4() {
     ctx.fillStyle = '#334155';
     ctx.font = '500 11px sans-serif';
     ctx.fillText(isRemedy ? 'Vizsgálat & jogorvoslat' : 'Teljesítési kötelezettség', 413, 102);
-    ctx.fillText(isRemedy ? 'Határozat / bírság /', 413, 120);
+    ctx.fillText(isRemedy ? 'Határozat / bírság /' : 'Átlátható és gyors eljárás:', 413, 120);
     ctx.fillText(isRemedy ? 'kártérítés megítélése' : 'Indokolatlan késedelem', 413, 138);
     if (!isRemedy) ctx.fillText('nélkül válaszolni kell', 413, 156);
 
