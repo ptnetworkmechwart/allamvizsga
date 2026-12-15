@@ -1,4 +1,4 @@
-import { initTheoremEditor } from './editor.js?v=8';
+import { initTheoremEditor } from './editor.js?v=9';
 import { initSection1 } from './sections/sec1-unconstrained.js';
 import { initSection2 } from './sections/sec2-lagrange.js';
 import { initSection3 } from './sections/sec3-gradient.js';
@@ -190,9 +190,9 @@ const meta = {
     footer: '6. Tétel – Többdimenziós statisztikai módszerek • Szó szerinti szöveg + magyarázó labor'
   },
   p5: {
-    badge: '5. TÉTEL (GYAK.)',
+    badge: '5. TÉTEL',
     title: 'Adatvédelem, GDPR alapelvek, érintetti jogok, incidenskezelés & ePrivacy',
-    footer: '5. Tétel (Gyakorlati rész) – Adatvédelem és GDPR • Szó szerinti szöveg + magyarázó labor'
+    footer: '5. Tétel – Adatvédelem és GDPR • Szó szerinti szöveg + magyarázó labor'
   }
 };
 

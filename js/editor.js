@@ -545,7 +545,7 @@ export function initTheoremEditor() {
   });
 
   function tetelLabel(t) {
-    if (t === 'p5') return '5. Tétel (Gyak.)';
+    if (t === 'p5') return '5. Tétel';
     return `${t.slice(1)}. Tétel`;
   }
 
