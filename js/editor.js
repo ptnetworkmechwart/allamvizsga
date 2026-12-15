@@ -6,7 +6,8 @@ const STORAGE_KEYS = {
   t3: 'tetel3_verbatim_edits_v1',
   t4: 'tetel4_verbatim_edits_v1',
   t5: 'tetel5_verbatim_edits_v1',
-  t6: 'tetel6_verbatim_edits_v1'
+  t6: 'tetel6_verbatim_edits_v1',
+  p5: 'tetel5_gyakorlati_verbatim_edits_v1'
 };
 
 const SYNC_META_KEY = 'tetel_sync_meta_v1';
@@ -203,9 +204,9 @@ export function initTheoremEditor() {
 
   updateStatusText();
 
-  // Apply an imported/remote bundle { updatedAt, t1..t6 }
+  // Apply an imported/remote bundle { updatedAt, t1..t6, p5 }
   function applyBundle(bundle, syncTimestamp = null) {
-    for (const tetel of ['t1', 't2', 't3', 't4', 't5', 't6']) {
+    for (const tetel of ['t1', 't2', 't3', 't4', 't5', 't6', 'p5']) {
       const map = (bundle && bundle[tetel]) || {};
       for (const [id, info] of contentEls.entries()) {
         if (info.tetel !== tetel) continue;
@@ -230,7 +231,8 @@ export function initTheoremEditor() {
       t3: collectDiffsForTetel('t3'),
       t4: collectDiffsForTetel('t4'),
       t5: collectDiffsForTetel('t5'),
-      t6: collectDiffsForTetel('t6')
+      t6: collectDiffsForTetel('t6'),
+      p5: collectDiffsForTetel('p5')
     };
   }
 
@@ -543,6 +545,7 @@ export function initTheoremEditor() {
   });
 
   function tetelLabel(t) {
+    if (t === 'p5') return '5. Tétel (Gyak.)';
     return `${t.slice(1)}. Tétel`;
   }
 
@@ -603,7 +606,7 @@ ${parts.join('\n<hr style="border:0;border-top:1px solid #e5e7eb;margin:24px 0;"
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    const num = activeTetel.slice(1);
+    const num = activeTetel === 'p5' ? '5-gyak' : activeTetel.slice(1);
     a.download = `${num}-tetel-szerkesztett.html`;
     a.click();
     URL.revokeObjectURL(url);

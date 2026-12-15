@@ -152,6 +152,75 @@ body {
   color: #ffffff;
 }
 
+.tetel-btn.tetel-btn-red {
+  color: #b91c1c;
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+}
+
+.tetel-btn.tetel-btn-red:hover {
+  color: #991b1b;
+  background: rgba(220, 38, 38, 0.18);
+  border-color: rgba(220, 38, 38, 0.55);
+}
+
+.tetel-btn.tetel-btn-red.active {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .tetel-btn.tetel-btn-red {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+[data-theme="dark"] .tetel-btn.tetel-btn-red:hover {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.25);
+}
+
+[data-theme="dark"] .tetel-btn.tetel-btn-red.active {
+  background: #dc2626;
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+.badge.badge-red {
+  background: #dc2626;
+}
+
+body.is-red-tetel #progress-fill {
+  background: #dc2626;
+}
+
+body.is-red-tetel #toc-p5 .toc-pill.active {
+  background: rgba(220, 38, 38, 0.1);
+  color: #dc2626;
+  border-color: #dc2626;
+}
+
+[data-theme="dark"] body.is-red-tetel #toc-p5 .toc-pill.active {
+  background: rgba(239, 68, 68, 0.18);
+  color: #f87171;
+  border-color: #ef4444;
+}
+
+#main-p5 .sec-heading,
+#main-p5 .eyebrow {
+  color: #dc2626;
+}
+
+[data-theme="dark"] #main-p5 .sec-heading,
+[data-theme="dark"] #main-p5 .eyebrow {
+  color: #f87171;
+}
+
+#main-p5 .thesis-divider {
+  background: #dc2626;
+}
+
 .icon-btn {
   border: 1px solid var(--border);
   background: var(--surface-2);

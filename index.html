@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1–6. Tétel – Biztonság, Gépi tanulás, Optimalizálás &amp; Statisztika</title>
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <title>1–6. + Gyakorlati 5. Tétel – Biztonság, Adatvédelem, Gépi tanulás &amp; Optimalizálás</title>
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <header class="topbar">
@@ -25,6 +25,7 @@
           <button class="tetel-btn" data-tetel="t4">4. Tétel</button>
           <button class="tetel-btn active" data-tetel="t5">5. Tétel</button>
           <button class="tetel-btn" data-tetel="t6">6. Tétel</button>
+          <button class="tetel-btn tetel-btn-red" data-tetel="p5" title="Gyakorlati rész – Adatvédelem / GDPR">5. Tétel (Gyak.)</button>
         </div>
         <div class="segmented" role="group" aria-label="Nézetmód">
           <button class="seg-btn active" data-view="split" title="Szó szerinti tétel és magyarázat egymás mellett">Osztott nézet</button>
@@ -104,6 +105,15 @@
       <a href="#t6-sec-7" class="toc-pill" data-sec="t6-sec-7">7. LDA &amp; QDA</a>
       <a href="#t6-sec-8" class="toc-pill" data-sec="t6-sec-8">8. Legközelebbi társ (k-NN)</a>
       <a href="#t6-sec-9" class="toc-pill" data-sec="t6-sec-9">9. Többdimenziós skálázás</a>
+    </nav>
+    <nav id="toc-p5" class="toc-bar" aria-label="5. Tétel (Gyakorlati) fejezetei" hidden>
+      <a href="#p5-intro" class="toc-pill active" data-sec="p5-intro">Bevezető</a>
+      <a href="#p5-sec-1" class="toc-pill" data-sec="p5-sec-1">1. Elmélet &amp; EU fejlődés</a>
+      <a href="#p5-sec-2" class="toc-pill" data-sec="p5-sec-2">2. Személyes adat &amp; Szereplők</a>
+      <a href="#p5-sec-3" class="toc-pill" data-sec="p5-sec-3">3. GDPR alapelvei (7)</a>
+      <a href="#p5-sec-4" class="toc-pill" data-sec="p5-sec-4">4. Adatalany jogai</a>
+      <a href="#p5-sec-5" class="toc-pill" data-sec="p5-sec-5">5. Incidens &amp; NAIH</a>
+      <a href="#p5-sec-6" class="toc-pill" data-sec="p5-sec-6">6. Szankciók &amp; ePrivacy</a>
     </nav>
     <div id="editor-toolbar" class="editor-toolbar" role="toolbar" aria-label="Tételszerkesztő eszköztár">
       <div class="editor-toolbar-inner">
@@ -4239,6 +4249,530 @@
     </section>
   </main>
 
+  <main id="main-p5" class="container" hidden>
+    <!-- P5 INTRO -->
+    <section id="p5-intro" class="hero-card section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1/6. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <p class="eyebrow">Gyakorlati rész • 5. Tétel</p>
+            <h1 class="thesis-title">
+              5. TÉTEL: Az adatvédelem elmélete és fejlődése az európai jogi kultúrában; A személyes adatok köre; Adatkezelők és adatfeldolgozók; A GDPR alapelvei; Az adatalany jogai; Adatvédelmi incidens, jelentési kötelezettség, vizsgálat, a nemzeti adatvédelmi hatóságok szerepe; A személyes adatok védelméhez fűződő jog megsértésének jogkövetkezményei; ePrivacy az Európai Unióban.
+            </h1>
+            <hr class="thesis-divider" />
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Áttekintés &amp; felépítés</div>
+          <div class="explain-box">
+            <h3>Miről szól a gyakorlati 5. tétel?</h3>
+            <p>
+              Ez a tétel az <strong>európai és magyar adatvédelem teljes rendszerét</strong> foglalja össze az alapjogi gyökerektől a gyakorlati GDPR-szabályokig: ki minősül adatkezelőnek és adatfeldolgozónak, mit takar a 7 GDPR alapelv és az érintettek jogai, hogyan kell kezelni egy adatvédelmi incidenst (72 órás szabály, NAIH), milyen szankciók járnak jogsértéskor, és hogyan egészíti ki mindezt az <strong>ePrivacy</strong>.
+            </p>
+            <div class="roadmap-grid">
+              <div class="roadmap-item"><strong>1.</strong> Elmélet, önrendelkezés &amp; EU mérföldkövek</div>
+              <div class="roadmap-item"><strong>2.</strong> Személyes adat, Controller &amp; Processor</div>
+              <div class="roadmap-item"><strong>3.</strong> A GDPR 7 alapelve</div>
+              <div class="roadmap-item"><strong>4.</strong> Az adatalany jogai</div>
+              <div class="roadmap-item"><strong>5.</strong> Incidenskezelés (72h) &amp; NAIH szerepe</div>
+              <div class="roadmap-item"><strong>6.</strong> Jogkövetkezmények &amp; ePrivacy</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P5 SEC 1: ADATVÉDELEM ELMÉLETE ÉS FEJLŐDÉSE -->
+    <section id="p5-sec-1" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">1. Az adatvédelem elmélete és fejlődése az európai jogi kultúrában</h2>
+            <p class="verbatim-p">
+              <u><strong>Az adatvédelem:</strong></u> Az adatvédelem elmélete az adatok védelmének és kezelésének különböző aspektusait vizsgálja. Ez a terület szorosan kapcsolódik jogi és etikai kérdésekhez, valamint az adatok gyűjtésével, tárolásával és feldolgozásával kapcsolatos kihívásokhoz.
+            </p>
+            <p class="verbatim-p">
+              Azonban <strong>az európai jogi kultúrában</strong> az adatvédelem elmélete egy speciális, <strong>alapjogi fókusszal</strong> bír. Nem csupán egy technikai vagy gazdasági szabályrendszer, hanem az <strong>emberi méltósághoz</strong> fűződő alapvető jog.
+            </p>
+            <ul class="verbatim-ul">
+              <li>
+                <strong>Az elmélet magja: Az információs önrendelkezési jog.</strong> Ez az európai megközelítés alapja. Azt jelenti, hogy minden egyénnek joga van dönteni a saját személyes adatainak sorsáról (tudnia kell, ki, mikor, miért és mit csinál az adataival).
+              </li>
+              <li>
+                <strong>Adatvédelem vs. Adatbiztonság:</strong> Fontos különbséget tenni:
+                <ul class="verbatim-ul">
+                  <li><strong>Adatvédelem (Data Protection):</strong> A személyes adatok jogszerű kezelését, az érintett személyek védelmét biztosító alapelvek, szabályok, eljárások, adatkezelési eszközök és módszerek összessége (NAIH – Nemzeti Adatvédelmi és Információs Hatóság)</li>
+                  <li><strong>Adatbiztonság (Data Security):</strong> Az informatikai biztonság részhalmaza, az adatok jogosulatlan megszerzése, módosítása és megsemmisítése elleni műszaki és szervezési megoldások rendszere. (NAIH)</li>
+                </ul>
+              </li>
+            </ul>
+
+            <p class="verbatim-p">
+              <u><strong>Az adatvédelem fejlődése az európai jogi kultúrákban:</strong></u> jelentős mértékben kapcsolódik az adatvédelmi jogszabályok és irányelvek létrehozásához, amelyek az évtizedek során fokozatosan formálódtak és fejlődtek. Az Európai Unióban kifejtett jelentős hatással bírnak az adatvédelem területén az alábbi fontos mérföldkövek mentén:
+            </p>
+            <ul class="verbatim-ul">
+              <li><strong>Adatvédelmi irányelv (1995):</strong> Az Európai Unió 1995-ben elfogadta az első nagy adatvédelmi jogszabályt. Ennek célja a tagállami jogok <strong>minimális harmonizálása</strong> volt, hogy biztosítsa az adatok szabad áramlását a belső piacon.</li>
+              <li><strong>EU Alapjogi Charta (2000, kötelező erő 2009):</strong> A fejlődés kulcsfontosságú lépése. A Charta külön alapjogként rögzítette a személyes adatok védelméhez való jogot. Ez jogi alapot teremtett a GDPR-nak.</li>
+              <li><strong>Általános Adatvédelmi Rendelet (GDPR) (2018):</strong> Az EU-ban 2018 májusában hatályba lépett az Általános Adatvédelmi Rendelet (GDPR), amely az előző irányelvet váltotta fel, és egységes adatvédelmi keretrendszert vezetett be az Európai Unióban. A GDPR szigorúbb adatvédelmi követelményeket állapít meg, növelve az egyének jogait és erősítve az adatvédelmi szabályok betartását.</li>
+              <li><strong>Intézményi fejlődés (Európai Adatvédelmi Biztos - EDPS):</strong> Létrejött az Európai Adatvédelmi Biztos (EDPS) hivatala, aki felelős az uniós intézmények és szervek által végrehajtott adatfeldolgozás felügyeletéért.</li>
+              <li><strong>ePrivacy Rendelet (tervezet):</strong> Az Európai Unió tervezi az ePrivacy Rendeletet, amely kiegészíti a GDPR-t. Ez kifejezetten az elektronikus hírközlési szolgáltatásokra (pl. cookie-k, online nyomkövetés, direkt marketing) fog koncentrálni, felváltva a korábbi ePrivacy Irányelvet.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Mi a különbség az adatvédelem és az adatbiztonság között?</h3>
+            <ul>
+              <li><strong>Adatvédelem (jogi kérdés):</strong> „Szabad-e nekem egyáltalán kezelni ezt az adatot, és mire?”</li>
+              <li><strong>Adatbiztonság (technikai kérdés):</strong> „Ha már jogszerűen kezelem, hogyan védem meg (titkosítás, jelszó, tűzfal), hogy ne lopják el?”</li>
+              <li><strong>Fejlődési ív:</strong> 1995-ben még csak irányelv (tagállami eltérések) → 2009-ben alapjog lett a Charta révén → 2018-tól közvetlenül kötelező, egységes rendelet a GDPR!</li>
+            </ul>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Európai adatvédelmi idővonal &amp; fogalompár</strong>
+                <small>Kattints a mérföldkövekre az evolúció megértéséhez!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip" data-p5-s1-step="1995">1995 Irányelv</button>
+                <button class="btn-chip" data-p5-s1-step="2000">2000/2009 Charta</button>
+                <button class="btn-chip active" data-p5-s1-step="2018">2018 GDPR</button>
+                <button class="btn-chip" data-p5-s1-step="edps">EDPS &amp; NAIH</button>
+                <button class="btn-chip" data-p5-s1-step="eprivacy">ePrivacy</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-p5-s1" width="600" height="320"></canvas>
+            </div>
+            <div class="telemetry-bar" id="p5-s1-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P5 SEC 2: SZEMÉLYES ADATOK KÖRE, ADATKEZELŐ ÉS ADATFELDOLGOZÓ -->
+    <section id="p5-sec-2" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (2. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">2. A személyes adatok köre; Adatkezelők és adatfeldolgozók</h2>
+            <p class="verbatim-p">
+              <u><strong>A személyes adatok köre:</strong></u> ide tartoznak azok az információk, amelyek <strong>azonosított vagy azonosítható természetes személyekre</strong> vonatkoznak. Az "azonosítható" jelentése, hogy az adatok alapján valaki <strong>közvetlenül</strong> (pl. név alapján) vagy <strong>közvetetten</strong> (pl. egy online azonosító vagy egy fizikai jellemző alapján) beazonosítható.
+            </p>
+            <p class="verbatim-p">A személyes adatok köre rendkívül tág, magában foglalhatja többek között:</p>
+            <ul class="verbatim-ul">
+              <li><strong>Alapvető azonosító adatok:</strong> Név, lakcím, születési dátum, telefonszám, e-mail cím, személyi azonosítószám.</li>
+              <li><strong>Online azonosítók:</strong> IP-cím, cookie-azonosító, eszközazonosító, helymeghatározási adatok.</li>
+              <li><strong>Fizikai és fiziológiai adatok:</strong> Fotók és videók (amelyek az arcot vagy más azonosító információkat tartalmaznak), hangminta.</li>
+              <li><strong>Pénzügyi információk:</strong> Bankszámlaszám, hitelkártya-adatok, jövedelem.</li>
+              <li><strong>Munkával kapcsolatos adatok:</strong> Munkahelyi pozíció, céges e-mail cím, munkavállalói azonosító.</li>
+            </ul>
+            <p class="verbatim-p">
+              <strong>Különleges adat:</strong> Faji vagy etnikai származás, Politikai vélemény, <strong>Vallási vagy világnézeti meggyőződés</strong>, Szakszervezeti tagság, Genetikai és biometrikus adatok (azonosítás céljából), <strong>Egészségügyi adatok</strong>, Szexuális életre vagy szexuális irányultságra vonatkozó adatok
+            </p>
+            <p class="verbatim-p">+Közérdekű adat és Közérdekből nyilvános adat</p>
+
+            <p class="verbatim-p" style="margin-top:14px;">
+              <u><strong>Adatkezelők (Data Controller):</strong></u> Az adatkezelő az a szervezet (pl. cég, hatóság) vagy természetes személy, aki a személyes adatok kezelésének <strong>céljait és eszközeit önállóan, vagy másokkal együtt meghatározza.</strong>
+            </p>
+            <ul class="verbatim-ul">
+              <li><strong>Kulcsszerep:</strong> Az adatkezelőé a döntéshozó szerep. Ő dönti el, hogy <strong>MIÉRT</strong> (mi a cél?) és <strong>HOGYAN</strong> (milyen főbb eszközökkel?) történik az adatkezelés.</li>
+              <li><strong>Felelősség:</strong> Az adatkezelő az <strong>elsődleges felelős</strong> a GDPR-nak való megfelelésért. Neki kell biztosítania a jogalapot (pl. hozzájárulás, szerződés), neki kell tájékoztatnia az érintetteket, és ő felel az érintetti jogok (pl. törléshez való jog) biztosításáért.</li>
+            </ul>
+
+            <p class="verbatim-p" style="margin-top:14px;">
+              <u><strong>Adatfeldolgozók (Data Processor):</strong></u> Az adatfeldolgozó az a szervezet vagy személy, aki az adatkezelő <strong>nevében és utasításai alapján</strong> személyes adatokat kezel.
+            </p>
+            <ul class="verbatim-ul">
+              <li><strong>Kulcsszerep:</strong> Az adatfeldolgozó <strong>nem hoz önálló döntéseket</strong> az adatkezelés céljáról. Ő egy "szolgáltató", aki végrehajtja az adatkezelő által meghatározott feladatokat.</li>
+              <li><strong>Felelősség:</strong> Az adatfeldolgozót <strong>jogi felelősség</strong> terheli az adatok biztonságának (pl. titkosítás, hozzáférés-kezelés) szavatolásáért. Csak az adatkezelő írásos utasításai alapján cselekedhet.</li>
+              <li><strong>Szerződéses kötelezettség:</strong> Az adatkezelőnek és az adatfeldolgozónak kötelezően <strong>adatfeldolgozói szerződést (DPA)</strong> kell kötnie. Ez a szerződés rögzíti az adatfeldolgozó feladatait és az adatbiztonsági követelményeket.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Hétköznapi példa a Controller vs. Processor különbségre</h3>
+            <p>
+              Ha egy webshop (<strong>Adatkezelő</strong>) megbízza a futárszolgálatot vagy a felhős számlázót (<strong>Adatfeldolgozó</strong>), hogy kézbesítse a csomagot vagy állítsa ki a számlát: a webshop dönti el, <em>miért</em> és <em>mit</em> gyűjt, míg a futár/számlázó kizárólag a megkapott utasítás szerint, <strong>DPA-szerződéssel</strong> dolgozhat, és vigyáznia kell az adatok biztonságára.
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Adat-kategorizáló &amp; Controller → Processor kapcsolat</strong>
+                <small>Válassz adatfajtát és nézd meg a két szereplő felelősségét!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p5-s2-item="basic">Név / Lakcím</button>
+                <button class="btn-chip" data-p5-s2-item="online">IP / Cookie</button>
+                <button class="btn-chip" data-p5-s2-item="special">Különleges adat</button>
+                <button class="btn-chip" data-p5-s2-item="finance">Bankszámla</button>
+                <button class="btn-chip" data-p5-s2-item="public">Közérdekű</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-p5-s2" width="600" height="310"></canvas>
+            </div>
+            <div class="telemetry-bar" id="p5-s2-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P5 SEC 3: A GDPR ALAPELVEI -->
+    <section id="p5-sec-3" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (3. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">3. A GDPR alapelvei</h2>
+            <p class="verbatim-p">
+              <u><strong>A GDPR alapelvei:</strong></u> Az Európai Unió Általános Adatvédelmi Rendeletének (GDPR) alapelvei meghatározzák az adatvédelmi szabályokat és elveket, amelyeknek az adatkezelőknek és adatfeldolgozóknak meg kell felelniük az uniós területen. Ezek az alapelvek az egyének jogait védik, valamint biztosítják, hogy az adatkezelés tisztességes, átlátható és biztonságos legyen.
+            </p>
+            <p class="verbatim-p"><strong>1. Jogszerűség, tisztességes eljárás és átláthatóság:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Jogszerűség:</strong> Az adatkezelésnek mindig valamilyen jogalappal kell rendelkeznie (pl. szerződés, jogi kötelezettség, jogos érdek vagy az érintett hozzájárulása).</li>
+              <li><strong>Tisztesség:</strong> Az adatkezelés nem lehet jogszerűtlen vagy méltánytalan az érintettel szemben.</li>
+              <li><strong>Átláthatóság:</strong> Az érintettet egyértelműen és közérthetően tájékoztatni kell az adatkezelés minden részletéről (pl. céljáról, jogairól).</li>
+            </ul>
+            <p class="verbatim-p"><strong>2. Célhoz kötöttség:</strong></p>
+            <ul class="verbatim-ul">
+              <li>A személyes adatokat csak <strong>egyértelmű, jogszerű és meghatározott célból</strong> szabad gyűjteni.</li>
+              <li>Az adatokat tilos ezen célokkal össze nem egyezthető módon tovább kezelni (pl. egy hírlevélre feliratkozó adatát nem lehet eladni marketing célra).</li>
+            </ul>
+            <p class="verbatim-p"><strong>3. Adattakarékosság:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Az adatkezelésnek a cél eléréséhez <strong>szükséges és arányos</strong> mértékűnek kell lennie.</li>
+              <li>Csak azokat az adatokat szabad gyűjteni és kezelni, amelyek a meghatározott cél eléréséhez elengedhetetlenül szükségesek. (Pl. egy hírlevélhez nem kell elkérni a születési dátumot).</li>
+            </ul>
+            <p class="verbatim-p"><strong>4. Pontosság:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Az adatoknak pontosnak és naprakésznek kell lenniük.</li>
+              <li>Az adatkezelőnek minden ésszerű lépést meg kell tennie, hogy a pontatlan adatokat (a célra való tekintettel) haladéktalanul töröljék vagy helyesbítsék.</li>
+            </ul>
+            <p class="verbatim-p"><strong>5. Korlátozott tárolhatóság:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Az adatokat csak a céljaik eléréséhez <strong>szükséges ideig</strong> szabad tárolni.</li>
+              <li>Az adatokat nem lehet "örökre" tárolni; ha a cél (pl. a szerződés) megszűnt, az adatot törölni kell (kivéve, ha más jogszabály írja elő a további tárolást).</li>
+            </ul>
+            <p class="verbatim-p"><strong>6. Integritás és bizalmas jelleg:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Az adatokat megfelelő technikai vagy szervezési intézkedésekkel kell védeni a <strong>jogosulatlan hozzáférés</strong>, a véletlen elvesztés, megsemmisülés vagy károsodás ellen.</li>
+              <li>Ez az elv írja elő a gyakorlatban az adatbiztonság (pl. titkosítás, jelszóvédelem) szükségességét.</li>
+            </ul>
+            <p class="verbatim-p"><strong>7. Elszámoltathatóság (Accountability):</strong></p>
+            <ul class="verbatim-ul">
+              <li>Ez egy új, kulcsfontosságú elv a GDPR-ban.</li>
+              <li><strong>Az adatkezelő felelős</strong> a fenti hat elvnek való megfelelésért.</li>
+              <li>Nem elég betartani a szabályokat, az adatkezelőnek képesnek kell lennie igazolni is (pl. belső szabályzatokkal, nyilvántartásokkal), hogy megfelel az elveknek.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Hogyan jegyezd meg a 7 alapelvet?</h3>
+            <p>
+              Az első hat elv azt írja le, hogyan bánj az adatokkal (<em>jogalappal, csak adott célra, minél kevesebbet, pontosan, csak a szükséges ideig, biztonságosan</em>), a <strong>7. elv (Elszámoltathatóság)</strong> pedig az egész „ernyője”: egy ellenőrzéskor papíron és naplókkal <strong>bizonyítanod is kell</strong>, hogy mind a hatot betartottad!
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>GDPR 7 alapelv esettanulmány-tesztelő</strong>
+                <small>Teszteld, mely alapelv sérül egy-egy tipikus hibánál!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p5-s3-sc="ok">Szabályos</button>
+                <button class="btn-chip" data-p5-s3-sc="birthday">Születési dátum hírlevélhez</button>
+                <button class="btn-chip" data-p5-s3-sc="sell">Adat eladása</button>
+                <button class="btn-chip" data-p5-s3-sc="forever">Örök tárolás</button>
+                <button class="btn-chip" data-p5-s3-sc="plaintext">Nyílt jelszavak</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-p5-s3" width="600" height="316"></canvas>
+            </div>
+            <div class="telemetry-bar" id="p5-s3-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P5 SEC 4: AZ ADATALANY JOGAI -->
+    <section id="p5-sec-4" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (4. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">4. Az adatalany jogai</h2>
+            <p class="verbatim-p">
+              <u><strong>Az adatalany jogai:</strong></u> Az adatvédelmi jogszabályok, például az Európai Unió Általános Adatvédelmi Rendelete (GDPR), az adatalanyoknak (az érintetteknek) különböző jogokat biztosítanak a saját személyes adataik felett. Az adatalany jogai lehetőséget nyújtanak az egyéneknek arra, hogy ellenőrizzék és védelmezzék az adataikat az adatkezelők és adatfeldolgozók ellen.
+            </p>
+            <p class="verbatim-p">Az adatalanyok főbb jogai a GDPR alapján:</p>
+
+            <p class="verbatim-p"><strong>1. Átláthatósággal kapcsolatos jogok</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Tájékoztatáshoz való jog:</strong> Ez az egyik legalapvetőbb jog. Az érintettnek joga van <strong>még az adatkezelés megkezdése előtt</strong> világos, közérthető tájékoztatást kapni az adatkezelés minden fontos körülményéről (ki az adatkezelő, mi a cél, mi a jogalap, meddig tárolják az adatot, és milyen jogai vannak).</li>
+              <li><strong>Hozzáférési jog:</strong> Az adatalanyoknak joga van visszajelzést kapni arról, hogy milyen személyes adataikat kezelik, és joguk van <strong>másolatot kérni</strong> az általuk kezelt adatokról.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>2. Beavatkozási jogok</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Helyesbítési jog:</strong> Az adatalanyok jogosultak arra, hogy kérésükre az adatkezelő javítsa vagy kiegészítse a rájuk vonatkozó pontatlan vagy hiányos személyes adatokat.</li>
+              <li>
+                <strong>Törlési jog ("az elfelejtéshez való jog"):</strong> Az adatalanyoknak joga van arra, hogy kérjék a rájuk vonatkozó személyes adatok törlését bizonyos körülmények között, például:
+                <ul class="verbatim-ul">
+                  <li>ha az adatokra már nincs szükség abból a célból, amelyből gyűjtötték;</li>
+                  <li>ha az adatalany visszavonja a hozzájárulását (és nincs más jogalap);</li>
+                  <li>ha az adatokat jogellenesen kezelték.</li>
+                </ul>
+              </li>
+              <li><strong>Adatkezelés korlátozásának joga:</strong> Az adatalanyok jogosultak kérni az adatkezelés korlátozását (az adatok zárolását), például ha vitatják az adatok pontosságát, vagy ha az adatkezelés jogellenes, de ők a törlés helyett korlátozást kérnek.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>3. Tiltakozási és adatmozgatási jogok</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Az adathordozhatóság joga:</strong> Ez egy új jog. Az adatalanyok jogosultak arra, hogy a hozzájárulásuk vagy szerződés alapján kezelt, <strong>automatizált módon</strong> kezelt adataikat tagolt, széles körben használt, géppel olvasható formátumban megkapják, és azokat egy másik adatkezelőnek átadják.</li>
+              <li><strong>Tiltakozási jog:</strong> Az adatalanyoknak joguk van tiltakozni a személyes adataik kezelése ellen, különösen ha az adatkezelés <strong>jogos érdeken</strong> vagy közérdeken alapul. A direkt marketing (közvetlen üzletszerzés) célú adatkezelés ellen a tiltakozás feltétel nélküli jog.</li>
+              <li><strong>Automatizált döntéshozatallal kapcsolatos jogok:</strong> Az adatalanynak joga van ahhoz, hogy <strong>ne terjedjen ki rá</strong> olyan, kizárólag automatizált adatkezelésen (pl. profilalkotáson) alapuló döntés, amely rá nézve joghatással járna (pl. automatikus hitelbírálat). Ilyen esetekben joga van <strong>emberi beavatkozást</strong> kérni.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>4. Jogorvoslati jogok</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Panasztételhez való jog:</strong> Az érintettnek joga van panaszt tenni a nemzeti adatvédelmi hatóságnál (Magyarországon a NAIH-nál).</li>
+              <li><strong>Hatósági és bírósági jogorvoslathoz való jog:</strong> Az érintettnek joga van bírósághoz fordulni, ha a hatóság nem foglalkozik a panaszával, vagy ha közvetlenül az adatkezelővel szemben szeretne fellépni a jogai megsértése miatt.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>4 dobozban a legfontosabb érintetti jogok</h3>
+            <ul>
+              <li><strong>1. Látom:</strong> Előzetes tájékoztatás + másolatkérés.</li>
+              <li><strong>2. Módosítom / törlöm:</strong> Helyesbítés, „elfelejtés”, korlátozás (zárolás).</li>
+              <li><strong>3. Elköltözöm / tiltakozom:</strong> Adathordozhatóság (pl. JSON), reklámtiltás, emberi felülvizsgálat gép helyett.</li>
+              <li><strong>4. Panaszolok:</strong> NAIH + bíróság.</li>
+            </ul>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Érintetti jogok kérelem-szimulátor</strong>
+                <small>Kattints egy jogra, és lásd a kérelem–válasz folyamatot!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p5-s4-right="access">Hozzáférés</button>
+                <button class="btn-chip" data-p5-s4-right="erasure">Törlés / Elfelejtés</button>
+                <button class="btn-chip" data-p5-s4-right="portability">Adathordozhatóság</button>
+                <button class="btn-chip" data-p5-s4-right="object">Tiltakozás / AI</button>
+                <button class="btn-chip" data-p5-s4-right="remedy">NAIH / Bíróság</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-p5-s4" width="600" height="316"></canvas>
+            </div>
+            <div class="telemetry-bar" id="p5-s4-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P5 SEC 5: ADATVÉDELMI INCIDENS ÉS NAIH -->
+    <section id="p5-sec-5" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (5. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">5. Adatvédelmi incidens, jelentési kötelezettség, vizsgálat, a nemzeti adatvédelmi hatóságok szerepe</h2>
+            <p class="verbatim-p"><u><strong>Az Adatvédelmi incidens fogalma</strong></u></p>
+            <p class="verbatim-p">
+              Az adatvédelmi incidens a GDPR szerint "a biztonság olyan sérülése, amely a továbbított, tárolt vagy más módon kezelt személyes adatok <strong>véletlen vagy jogellenes megsemmisítését, elvesztését, megváltoztatását, jogosulatlan közlését</strong> vagy az azokhoz való <strong>jogosulatlan hozzáférést</strong> eredményezi."
+            </p>
+            <p class="verbatim-p">Ez tehát bármilyen esemény lehet, amely a személyes adatok...</p>
+            <ul class="verbatim-ul">
+              <li><strong>Bizalmasságának sérülését</strong> (pl. jogosulatlanul hozzáférnek, kiszivárogtatják),</li>
+              <li><strong>Integritásának sérülését</strong> (pl. jogellenesen megváltoztatják), vagy</li>
+              <li><strong>Rendelkezésre állásának sérülését</strong> (pl. elvesznek, megsemmisülnek, zsarolóvírus miatt elérhetetlenné válnak) ...okozza.</li>
+            </ul>
+
+            <p class="verbatim-p" style="margin-top:14px;"><u><strong>Jelentési kötelezettség (Kockázatalapú megközelítés)</strong></u></p>
+            <p class="verbatim-p">
+              <strong>Téves az az állítás, hogy minden incidenst jelenteni kell mindenkinek.</strong> A GDPR a jelentést a kockázat mértékétől teszi függővé:
+            </p>
+            <p class="verbatim-p"><strong>A) Jelentés a Hatóságnak (Magyarországon a NAIH):</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Mikor kötelező?</strong> Az adatkezelőnek jelentenie kell az incidenst, ha az valószínűsíthetően <strong>kockázattal jár</strong> a természetes személyek jogaira és szabadságaira nézve.</li>
+              <li><strong>Mikor nem kötelező?</strong> Ha az incidens valószínűsíthetően nem jár kockázattal</li>
+              <li><strong>Határidő:</strong> Ha jelenteni kell, azt "indokolatlan késedelem nélkül", de legkésőbb <strong>72 órával</strong> azután kell megtenni, hogy az adatkezelő tudomására jutott.</li>
+            </ul>
+            <p class="verbatim-p"><strong>B) Az Érintettek (Felhasználók) Tájékoztatása:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Mikor kötelező?</strong> Az érintetteket csak akkor kötelező tájékoztatni (indokolatlan késedelem nélkül), ha az incidens valószínűsíthetően <strong>magas kockázattal</strong> jár a jogaikra nézve.</li>
+              <li><strong>Mikor nem kötelező?</strong> Nem kell tájékoztatni az érintetteket, ha pl. az adatok titkosítva voltak, vagy az adatkezelő már megtette azokat a lépéseket, amelyekkel a magas kockázatot elhárította.</li>
+            </ul>
+
+            <p class="verbatim-p" style="margin-top:14px;"><u><strong>A nemzeti adatvédelmi hatóságok szerepe:</strong></u></p>
+            <p class="verbatim-p">
+              A nemzeti adatvédelmi hatóságok (Data Protection Authority, DPA) azok a <strong>független állami szervek</strong>, amelyeket a GDPR (és a tagállami jog) az adatvédelmi jogszabályok betartatására és felügyeletére hozott létre.
+            </p>
+            <p class="verbatim-p">
+              Gyakorlatilag ők az adatvédelem "őrei" vagy "rendőrsége". Magyarországon ezt a szerepet a <strong>Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH)</strong> tölti be.
+            </p>
+            <p class="verbatim-p">Felügyelet (Rendőr), Jogérvényesítés (Panasziroda), Tanácsadás(Szakértő)</p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>A kockázati lépcső vizsgán aranyat ér</h3>
+            <ul>
+              <li><strong>Nincs kockázat</strong> (pl. titkosított laptop elvesztése mentéssel): senkinek nem kell jelenteni (csak belső naplóba írni).</li>
+              <li><strong>Van kockázat:</strong> <strong>72 órán belül</strong> jelentés a NAIH-nak.</li>
+              <li><strong>Magas kockázat:</strong> NAIH (72h) + az érintett felhasználókat is értesíteni kell!</li>
+            </ul>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>72 órás incidens-döntési szimulátor &amp; NAIH</strong>
+                <small>Teszteld, mikor kell a hatóságnak és mikor a felhasználóknak szólni!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip" data-p5-s5-inc="encrypted">Titkosított laptop</button>
+                <button class="btn-chip" data-p5-s5-inc="medium">Közepes kockázat</button>
+                <button class="btn-chip active" data-p5-s5-inc="high">Magas kockázat</button>
+                <button class="btn-chip" data-p5-s5-inc="mitigated">Elhárított kockázat</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-p5-s5" width="600" height="316"></canvas>
+            </div>
+            <div class="telemetry-bar" id="p5-s5-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P5 SEC 6: JOGKÖVETKEZMÉNYEK ÉS EPRIVACY -->
+    <section id="p5-sec-6" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (6. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">6. A személyes adatok védelméhez fűződő jog megsértésének jogkövetkezményei; ePrivacy az Európai Unióban</h2>
+            <p class="verbatim-p">
+              <strong>A személyes adatok védelméhez fűződő jog megsértésének jogkövetkezményei</strong> országonként változhatnak, mivel a jogi rendelkezések és büntetőintézkedések eltérőek lehetnek. Általában azonban a személyes adatok védelmére vonatkozó jogszabályok megsértése súlyos következményekkel járhat az érintett szervezetek vagy személyek számára. Például pénzbírságok, engedélyek és engedélyek elvesztése, büntetőjogi következmények.
+            </p>
+            <ol class="verbatim-ol">
+              <li>A Hatóság Általi Közigazgatási Szankciók (Bírságok)</li>
+              <li>A Hatóság Általi Egyéb Intézkedések (Korrekciós Hatáskör)</li>
+              <li>Az Érintett Általi Kártérítési Igény (Polgári Jogi Következmény)</li>
+              <li>Nemzeti Büntetőjogi Következmények</li>
+            </ol>
+
+            <p class="verbatim-p" style="margin-top:14px;"><u><strong>ePrivacy az Európai Unióban</strong></u></p>
+            <p class="verbatim-p">
+              Az <strong>ePrivacy</strong> szabályozás az Európai Unió adatvédelmi keretrendszerének másik fontos pillére a GDPR mellett.
+            </p>
+            <p class="verbatim-p">
+              Míg a <strong>GDPR általánosan</strong> véd minden személyes adatot, az ePrivacy szabályozás <strong>kifejezetten az elektronikus hírközlési ágazatra</strong> fókuszál.
+            </p>
+
+            <p class="verbatim-p"><strong>1. A jelenlegi szabályozás: Az ePrivacy Irányelv</strong></p>
+            <p class="verbatim-p">
+              Jelenleg még mindig az úgynevezett <strong>ePrivacy Irányelv</strong> van érvényben, amelyet 2002-ben fogadtak el és 2009-ben módosítottak.
+            </p>
+            <ul class="verbatim-ul">
+              <li>
+                <strong>Ez az Irányelv a "Cookie-törvény":</strong> Ennek az irányelvnek "köszönhetők" a weboldalakon felugró <strong>cookie-bannerek</strong>. Ez írta elő, hogy a felhasználó eszközén (pl. számítógép, telefon) tárolt információkhoz (mint a cookie-k) csak az érintett előzetes hozzájárulásával szabad hozzáférni, kivéve, ha az technikailag elengedhetetlen a szolgáltatás nyújtásához.
+              </li>
+            </ul>
+
+            <p class="verbatim-p"><strong>2. A jövő: Az ePrivacy Rendelet (Tervezet)</strong></p>
+            <p class="verbatim-p">
+              Mivel a 2002-es Irányelv elavult (nem számolt pl. a Facebook Messengerrel, a WhatsApp-pal, a Skype-pal vagy a modern online nyomkövetéssel), az EU egy új <strong>ePrivacy Rendelet</strong> megalkotásán dolgozik, amely a GDPR-t egészítené ki.
+            </p>
+            <ul class="verbatim-ul">
+              <li><strong>Szélesebb körű alkalmazás:</strong> Nemcsak a hagyományos telekommunikációs cégekre (mint a Telekom) vonatkozna, hanem az új, internetalapú szolgáltatókra (ún. "Over-The-Top" vagy OTT szolgáltatók), mint a <strong>WhatsApp, Messenger, Viber, Skype, Gmail</strong> is.</li>
+              <li><strong>Cookie-k és nyomkövetés:</strong> Célja, hogy egyszerűsítse a cookie-szabályokat. A tervek szerint a felhasználók a <strong>böngészőjük beállításaival</strong> adhatnának általános hozzájárulást (vagy tilthatnák le) a nyomkövető cookie-kat, ahelyett, hogy minden weboldalon külön kattintanának.</li>
+              <li><strong>Direkt marketing:</strong> Tovább szigorítaná a kéretlen megkeresések szabályait.</li>
+              <li><strong>Metaadatok:</strong> Erős védelmet biztosítana a kommunikációs metaadatoknak (pl. ki, kivel, mikor, milyen hosszan beszélt), amelyeket ugyanolyan bizalmasnak tekintene, mint a kommunikáció tartalmát.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>GDPR + ePrivacy: miért kell mindkettő?</h3>
+            <p>
+              A GDPR az <em>általános</em> szabály minden személyes adatra. Az <strong>ePrivacy</strong> viszont kifejezetten az <em>elektronikus kommunikáció</em> (sütik/cookie-k, spam, metaadatok, chat appok) speciális szabálya: míg a 2002-es irányelv csak a telkókra és webes cookie-bannerekre íródott, az új tervezett rendelet az <strong>OTT-appokra (WhatsApp, Messenger)</strong> és a <strong>metaadatokra</strong> is kiterjeszti a szigorú védelmet.
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>ePrivacy Irányelv vs. Rendelet &amp; Szankciók</strong>
+                <small>Válts a jelenlegi irányelv, a jövőbeli rendelet és a szankciók között!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p5-s6-mode="directive">ePrivacy Irányelv</button>
+                <button class="btn-chip" data-p5-s6-mode="regulation">ePrivacy Rendelet</button>
+                <button class="btn-chip" data-p5-s6-mode="sanctions">4 Jogkövetkezmény</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-p5-s6" width="600" height="310"></canvas>
+            </div>
+            <div class="telemetry-bar" id="p5-s6-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
   <!-- Sync / Token / JSON Modal -->
   <div id="sync-modal" class="modal-backdrop" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
@@ -4276,6 +4810,6 @@
     <span id="footer-text">5. Tétel – Többváltozós optimalizálás • Szó szerinti szöveg + magyarázó labor</span>
   </footer>
 
-  <script type="module" src="js/app.js?v=6"></script>
+  <script type="module" src="js/app.js?v=7"></script>
 </body>
 </html>

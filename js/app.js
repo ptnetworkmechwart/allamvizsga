@@ -52,6 +52,13 @@ import { initT1Section3 } from './t1-sections/t1-sec3-attacks.js';
 import { initT1Section4 } from './t1-sections/t1-sec4-access.js';
 import { initT1Section5 } from './t1-sections/t1-sec5-oauth.js';
 
+import { initP5Section1 } from './p5-sections/p5-sec1-history.js';
+import { initP5Section2 } from './p5-sections/p5-sec2-roles.js';
+import { initP5Section3 } from './p5-sections/p5-sec3-principles.js';
+import { initP5Section4 } from './p5-sections/p5-sec4-rights.js';
+import { initP5Section5 } from './p5-sections/p5-sec5-incident.js';
+import { initP5Section6 } from './p5-sections/p5-sec6-eprivacy.js';
+
 const sections = [
   { id: 't1-sec-1', tetel: 't1', ctrl: initT1Section1() },
   { id: 't1-sec-2', tetel: 't1', ctrl: initT1Section2() },
@@ -99,12 +106,18 @@ const sections = [
   { id: 't6-sec-6', tetel: 't6', ctrl: initT6Section6() },
   { id: 't6-sec-7', tetel: 't6', ctrl: initT6Section7() },
   { id: 't6-sec-8', tetel: 't6', ctrl: initT6Section8() },
-  { id: 't6-sec-9', tetel: 't6', ctrl: initT6Section9() }
+  { id: 't6-sec-9', tetel: 't6', ctrl: initT6Section9() },
+  { id: 'p5-sec-1', tetel: 'p5', ctrl: initP5Section1() },
+  { id: 'p5-sec-2', tetel: 'p5', ctrl: initP5Section2() },
+  { id: 'p5-sec-3', tetel: 'p5', ctrl: initP5Section3() },
+  { id: 'p5-sec-4', tetel: 'p5', ctrl: initP5Section4() },
+  { id: 'p5-sec-5', tetel: 'p5', ctrl: initP5Section5() },
+  { id: 'p5-sec-6', tetel: 'p5', ctrl: initP5Section6() }
 ];
 
 sections.forEach((s) => s.ctrl.draw(0));
 
-const ALL_TETELS = ['t1', 't2', 't3', 't4', 't5', 't6'];
+const ALL_TETELS = ['t1', 't2', 't3', 't4', 't5', 't6', 'p5'];
 const savedTetel = localStorage.getItem('active_tetel_v1');
 let activeTetel = ALL_TETELS.includes(savedTetel) ? savedTetel : 't1';
 
@@ -175,6 +188,11 @@ const meta = {
     badge: '6. TÉTEL',
     title: 'Többdimenziós statisztika és osztályozás',
     footer: '6. Tétel – Többdimenziós statisztikai módszerek • Szó szerinti szöveg + magyarázó labor'
+  },
+  p5: {
+    badge: '5. TÉTEL (GYAK.)',
+    title: 'Adatvédelem, GDPR alapelvek, érintetti jogok, incidenskezelés & ePrivacy',
+    footer: '5. Tétel (Gyakorlati rész) – Adatvédelem és GDPR • Szó szerinti szöveg + magyarázó labor'
   }
 };
 
@@ -189,6 +207,8 @@ function switchTetel(nextTetel, scrollReset = true) {
   }
 
   brandBadge.textContent = meta[activeTetel].badge;
+  brandBadge.classList.toggle('badge-red', activeTetel === 'p5');
+  document.body.classList.toggle('is-red-tetel', activeTetel === 'p5');
   brandTitle.textContent = meta[activeTetel].title;
   footerText.textContent = meta[activeTetel].footer;
 
