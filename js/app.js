@@ -1,4 +1,4 @@
-import { initTheoremEditor } from './editor.js?v=11';
+import { initTheoremEditor } from './editor.js?v=12';
 import { initSection1 } from './sections/sec1-unconstrained.js';
 import { initSection2 } from './sections/sec2-lagrange.js';
 import { initSection3 } from './sections/sec3-gradient.js';
@@ -88,6 +88,15 @@ import { initP3Section5 } from './p3-sections/p3-sec5-charts2.js?v=11';
 import { initP3Section6 } from './p3-sections/p3-sec6-graphs.js?v=11';
 import { initP3Section7 } from './p3-sections/p3-sec7-uxcolor.js?v=11';
 
+import { initP4Section1 } from './p4-sections/p4-sec1-bigviz.js?v=12';
+import { initP4Section2 } from './p4-sections/p4-sec2-dimred.js?v=12';
+import { initP4Section3 } from './p4-sections/p4-sec3-eda.js?v=12';
+import { initP4Section4 } from './p4-sections/p4-sec4-dashstory.js?v=12';
+import { initP4Section5 } from './p4-sections/p4-sec5-tools.js?v=12';
+
+import { initP7Section1 } from './p7-sections/p7-sec1-libs.js?v=12';
+import { initP7Section2 } from './p7-sections/p7-sec2-kernels.js?v=12';
+
 const sections = [
   { id: 't1-sec-1', tetel: 't1', ctrl: initT1Section1() },
   { id: 't1-sec-2', tetel: 't1', ctrl: initT1Section2() },
@@ -166,12 +175,19 @@ const sections = [
   { id: 'p3-sec-4', tetel: 'p3', ctrl: initP3Section4() },
   { id: 'p3-sec-5', tetel: 'p3', ctrl: initP3Section5() },
   { id: 'p3-sec-6', tetel: 'p3', ctrl: initP3Section6() },
-  { id: 'p3-sec-7', tetel: 'p3', ctrl: initP3Section7() }
+  { id: 'p3-sec-7', tetel: 'p3', ctrl: initP3Section7() },
+  { id: 'p4-sec-1', tetel: 'p4', ctrl: initP4Section1() },
+  { id: 'p4-sec-2', tetel: 'p4', ctrl: initP4Section2() },
+  { id: 'p4-sec-3', tetel: 'p4', ctrl: initP4Section3() },
+  { id: 'p4-sec-4', tetel: 'p4', ctrl: initP4Section4() },
+  { id: 'p4-sec-5', tetel: 'p4', ctrl: initP4Section5() },
+  { id: 'p7-sec-1', tetel: 'p7', ctrl: initP7Section1() },
+  { id: 'p7-sec-2', tetel: 'p7', ctrl: initP7Section2() }
 ];
 
 sections.forEach((s) => s.ctrl.draw(0));
 
-const ALL_TETELS = ['t1', 't2', 't3', 't4', 't5', 't6', 'p1', 'p2', 'p3', 'p5', 'p6'];
+const ALL_TETELS = ['t1', 't2', 't3', 't4', 't5', 't6', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'];
 const savedTetel = localStorage.getItem('active_tetel_v1');
 let activeTetel = ALL_TETELS.includes(savedTetel) ? savedTetel : 't1';
 
@@ -258,6 +274,11 @@ const meta = {
     title: 'Adatvizualizáció alapjai, érzékelés, előkészítés, diagramtípusok, gráfok & színek',
     footer: '3. Tétel – Adatvizualizáció • Szó szerinti szöveg + magyarázó labor'
   },
+  p4: {
+    badge: '4. TÉTEL',
+    title: 'Nagy adatok vizualizálása, dimenziócsökkentés, EDA, Dashboard, Storytelling & Eszközök',
+    footer: '4. Tétel – Nagy adatok vizualizálása és dimenziócsökkentés • Szó szerinti szöveg + magyarázó labor'
+  },
   p5: {
     badge: '5. TÉTEL',
     title: 'Adatvédelem, GDPR alapelvek, érintetti jogok, incidenskezelés & ePrivacy',
@@ -267,6 +288,11 @@ const meta = {
     badge: '6. TÉTEL',
     title: 'Etikai kódexek, információszabadság, EUB esetjog, etika, Big Data & IoT',
     footer: '6. Tétel – Adatetika, információszabadság, Big Data & IoT • Szó szerinti szöveg + magyarázó labor'
+  },
+  p7: {
+    badge: '7. TÉTEL',
+    title: 'MI függvénykönyvtárak (NumPy, Pandas, Sklearn, Keras, TF, PyTorch) & Kernel környezetek',
+    footer: '7. Tétel – MI programozási könyvtárak & Kernel környezetek • Szó szerinti szöveg + magyarázó labor'
   }
 };
 

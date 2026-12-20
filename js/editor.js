@@ -10,8 +10,10 @@ const STORAGE_KEYS = {
   p1: 'tetel1_gyakorlati_verbatim_edits_v1',
   p2: 'tetel2_gyakorlati_verbatim_edits_v1',
   p3: 'tetel3_gyakorlati_verbatim_edits_v1',
+  p4: 'tetel4_gyakorlati_verbatim_edits_v1',
   p5: 'tetel5_gyakorlati_verbatim_edits_v1',
-  p6: 'tetel6_gyakorlati_verbatim_edits_v1'
+  p6: 'tetel6_gyakorlati_verbatim_edits_v1',
+  p7: 'tetel7_gyakorlati_verbatim_edits_v1'
 };
 
 const ALL_KEYS = Object.keys(STORAGE_KEYS);

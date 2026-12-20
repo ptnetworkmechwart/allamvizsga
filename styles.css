@@ -199,8 +199,10 @@ body.is-red-tetel #progress-fill {
 body.is-red-tetel #toc-p1 .toc-pill.active,
 body.is-red-tetel #toc-p2 .toc-pill.active,
 body.is-red-tetel #toc-p3 .toc-pill.active,
+body.is-red-tetel #toc-p4 .toc-pill.active,
 body.is-red-tetel #toc-p5 .toc-pill.active,
-body.is-red-tetel #toc-p6 .toc-pill.active {
+body.is-red-tetel #toc-p6 .toc-pill.active,
+body.is-red-tetel #toc-p7 .toc-pill.active {
   background: rgba(220, 38, 38, 0.1);
   color: #dc2626;
   border-color: #dc2626;
@@ -209,8 +211,10 @@ body.is-red-tetel #toc-p6 .toc-pill.active {
 [data-theme="dark"] body.is-red-tetel #toc-p1 .toc-pill.active,
 [data-theme="dark"] body.is-red-tetel #toc-p2 .toc-pill.active,
 [data-theme="dark"] body.is-red-tetel #toc-p3 .toc-pill.active,
+[data-theme="dark"] body.is-red-tetel #toc-p4 .toc-pill.active,
 [data-theme="dark"] body.is-red-tetel #toc-p5 .toc-pill.active,
-[data-theme="dark"] body.is-red-tetel #toc-p6 .toc-pill.active {
+[data-theme="dark"] body.is-red-tetel #toc-p6 .toc-pill.active,
+[data-theme="dark"] body.is-red-tetel #toc-p7 .toc-pill.active {
   background: rgba(239, 68, 68, 0.18);
   color: #f87171;
   border-color: #ef4444;
@@ -222,10 +226,14 @@ body.is-red-tetel #toc-p6 .toc-pill.active {
 #main-p2 .eyebrow,
 #main-p3 .sec-heading,
 #main-p3 .eyebrow,
+#main-p4 .sec-heading,
+#main-p4 .eyebrow,
 #main-p5 .sec-heading,
 #main-p5 .eyebrow,
 #main-p6 .sec-heading,
-#main-p6 .eyebrow {
+#main-p6 .eyebrow,
+#main-p7 .sec-heading,
+#main-p7 .eyebrow {
   color: #dc2626;
 }
 
@@ -235,18 +243,24 @@ body.is-red-tetel #toc-p6 .toc-pill.active {
 [data-theme="dark"] #main-p2 .eyebrow,
 [data-theme="dark"] #main-p3 .sec-heading,
 [data-theme="dark"] #main-p3 .eyebrow,
+[data-theme="dark"] #main-p4 .sec-heading,
+[data-theme="dark"] #main-p4 .eyebrow,
 [data-theme="dark"] #main-p5 .sec-heading,
 [data-theme="dark"] #main-p5 .eyebrow,
 [data-theme="dark"] #main-p6 .sec-heading,
-[data-theme="dark"] #main-p6 .eyebrow {
+[data-theme="dark"] #main-p6 .eyebrow,
+[data-theme="dark"] #main-p7 .sec-heading,
+[data-theme="dark"] #main-p7 .eyebrow {
   color: #f87171;
 }
 
 #main-p1 .thesis-divider,
 #main-p2 .thesis-divider,
 #main-p3 .thesis-divider,
+#main-p4 .thesis-divider,
 #main-p5 .thesis-divider,
-#main-p6 .thesis-divider {
+#main-p6 .thesis-divider,
+#main-p7 .thesis-divider {
   background: #dc2626;
 }
 

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1–6. + 1–3, 5–6. Tétel – Biztonság, Felhő, Adatvizualizáció, Adatvédelem &amp; Optimalizálás</title>
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <title>Államvizsga – 1–6. (Elmélet) &amp; 1–7. (Gyakorlat) Tételek</title>
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <header class="topbar">
@@ -30,8 +30,10 @@
           <button class="tetel-btn tetel-btn-red" data-tetel="p1" title="Felhőinfrastruktúra, IaaS/PaaS/SaaS, költségek &amp; mérőszámok">1. Tétel</button>
           <button class="tetel-btn tetel-btn-red" data-tetel="p2" title="Felhőmegvalósítás, virtualizáció, FinOps, DR/Backup, felügyelet &amp; biztonság">2. Tétel</button>
           <button class="tetel-btn tetel-btn-red" data-tetel="p3" title="Adatvizualizáció alapjai, érzékelés, diagramtípusok, gráfok &amp; színek">3. Tétel</button>
+          <button class="tetel-btn tetel-btn-red" data-tetel="p4" title="Nagy adatok vizualizálása, dimenziócsökkentés, EDA, Dashboard &amp; Storytelling">4. Tétel</button>
           <button class="tetel-btn tetel-btn-red" data-tetel="p5" title="Adatvédelem és GDPR">5. Tétel</button>
           <button class="tetel-btn tetel-btn-red" data-tetel="p6" title="Etikai kódexek, Információszabadság, EUB, Big Data &amp; IoT">6. Tétel</button>
+          <button class="tetel-btn tetel-btn-red" data-tetel="p7" title="MI függvénykönyvtárak &amp; Kernel szintű futtató és fordító környezetek">7. Tétel</button>
         </div>
         <div class="segmented" role="group" aria-label="Nézetmód">
           <button class="seg-btn active" data-view="split" title="Szó szerinti tétel és magyarázat egymás mellett">Osztott nézet</button>
@@ -140,6 +142,14 @@
       <a href="#p3-sec-6" class="toc-pill" data-sec="p3-sec-6">6. Fák, Gráfok, Hálózatok</a>
       <a href="#p3-sec-7" class="toc-pill" data-sec="p3-sec-7">7. Interakció, Animáció &amp; Színek</a>
     </nav>
+    <nav id="toc-p4" class="toc-bar" aria-label="4. Tétel (Gyakorlati) fejezetei" hidden>
+      <a href="#p4-intro" class="toc-pill active" data-sec="p4-intro">Bevezető</a>
+      <a href="#p4-sec-1" class="toc-pill" data-sec="p4-sec-1">1. Nagy adat megjelenítése</a>
+      <a href="#p4-sec-2" class="toc-pill" data-sec="p4-sec-2">2. Dimenziócsökkentés</a>
+      <a href="#p4-sec-3" class="toc-pill" data-sec="p4-sec-3">3. EDA &amp; Anscombe</a>
+      <a href="#p4-sec-4" class="toc-pill" data-sec="p4-sec-4">4. Dashboard &amp; Storytelling</a>
+      <a href="#p4-sec-5" class="toc-pill" data-sec="p4-sec-5">5. Könyvtárak &amp; Szoftverek</a>
+    </nav>
     <nav id="toc-p5" class="toc-bar" aria-label="5. Tétel (Gyakorlati) fejezetei" hidden>
       <a href="#p5-intro" class="toc-pill active" data-sec="p5-intro">Bevezető</a>
       <a href="#p5-sec-1" class="toc-pill" data-sec="p5-sec-1">1. Elmélet &amp; EU fejlődés</a>
@@ -157,6 +167,11 @@
       <a href="#p6-sec-4" class="toc-pill" data-sec="p6-sec-4">4. Adatvédelem &amp; Etika</a>
       <a href="#p6-sec-5" class="toc-pill" data-sec="p6-sec-5">5. Big Data</a>
       <a href="#p6-sec-6" class="toc-pill" data-sec="p6-sec-6">6. IoT</a>
+    </nav>
+    <nav id="toc-p7" class="toc-bar" aria-label="7. Tétel (Gyakorlati) fejezetei" hidden>
+      <a href="#p7-intro" class="toc-pill active" data-sec="p7-intro">Bevezető</a>
+      <a href="#p7-sec-1" class="toc-pill" data-sec="p7-sec-1">1. MI függvénykönyvtárak</a>
+      <a href="#p7-sec-2" class="toc-pill" data-sec="p7-sec-2">2. Kernel futtató &amp; fordító</a>
     </nav>
     <div id="editor-toolbar" class="editor-toolbar" role="toolbar" aria-label="Tételszerkesztő eszköztár">
       <div class="editor-toolbar-inner">
@@ -7105,6 +7120,700 @@
     </section>
   </main>
 
+  <main id="main-p4" class="container" hidden>
+    <!-- P4 INTRO -->
+    <section id="p4-intro" class="hero-card section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1/6. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <p class="eyebrow">Gyakorlati rész • 4. Tétel</p>
+            <h1 class="thesis-title">
+              <u><strong>4. TÉTEL:</strong></u> Nagy mennyiségű adat megjelenítési lehetőségei; Dimenziócsökkentési technikák; A vizualizáció fontossága a feltáró adatelemzésben; Dashboard készítése; Storytelling; Az adatvizualizációt segítő korszerű függvénykönyvtárak és szoftverek.
+            </h1>
+            <hr class="thesis-divider" />
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Áttekintés &amp; felépítés</div>
+          <div class="explain-box">
+            <h3>Miről szól a gyakorlati 4. tétel?</h3>
+            <p>
+              Hogyan kezeljünk és tegyünk érthetővé <strong>nagy mennyiségű és sokdimenziós adatokat</strong>: modern BI/Big Data eszközök, <strong>dimenziócsökkentési módszerek</strong> (PCA, SVD, LDA, FA, Kernel PCA, Autoencoder), a feltáró adatelemzés (<strong>EDA</strong> és az Anscombe-kvartett), <strong>Dashboard-készítés</strong> (7 lépés), <strong>Storytelling</strong> és a korszerű könyvtárak/szoftverek.
+            </p>
+            <div class="roadmap-grid">
+              <div class="roadmap-item"><strong>1.</strong> Nagy adat megjelenítése &amp; Big Data</div>
+              <div class="roadmap-item"><strong>2.</strong> Dimenziócsökkentés (PCA–Autoencoder)</div>
+              <div class="roadmap-item"><strong>3.</strong> Feltáró adatelemzés (EDA &amp; Anscombe)</div>
+              <div class="roadmap-item"><strong>4.</strong> Dashboard (7 lépés) &amp; Storytelling</div>
+              <div class="roadmap-item"><strong>5.</strong> Korszerű könyvtárak &amp; BI szoftverek</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P4 SEC 1 -->
+    <section id="p4-sec-1" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1–2. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">1. Nagy mennyiségű adat megjelenítési lehetőségei</h2>
+            <p class="verbatim-p">
+              <u><strong>Nagy mennyiségű adat megjelenítésére</strong></u> számos módszer és eszköz áll rendelkezésre, attól függően, hogy milyen típusú adatokról van szó, és milyen célra szeretnénk azokat megjeleníteni.
+            </p>
+            <p class="verbatim-p"><strong>Grafikonok és diagramok</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Vonaldiagramok:</strong> Jól használhatók idősoros adatok megjelenítésére, ahol a változásokat időben kell nyomon követni.</li>
+              <li><strong>Oszlopdiagramok:</strong> Kategóriák közötti összehasonlításra kiváló.</li>
+              <li><strong>Szórásdiagramok:</strong> Két változó közötti kapcsolat vizsgálatára ideális.</li>
+              <li><strong>Hőtérképek:</strong> Nagy adatmennyiségek térbeli megjelenítésére.</li>
+            </ul>
+            <p class="verbatim-p"><strong>Interaktív vizualizációs eszközök</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Tableau:</strong> Nagy mennyiségű adat vizualizálására és elemzésére kiváló, számos interaktív eszközt kínál.</li>
+              <li><strong>Power BI:</strong> Microsoft terméke, amely integrált megoldást nyújt adatvizualizációra és elemzésre.</li>
+              <li><strong>D3.js:</strong> JavaScript alapú eszköz, amely lehetővé teszi komplex, interaktív vizualizációk készítését webes környezetben.</li>
+            </ul>
+            <p class="verbatim-p"><strong>Adatvizualizációs könyvtárak</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Matplotlib és Seaborn (Python):</strong> Erőteljes könyvtárak, amelyek különböző típusú diagramok készítését teszik lehetővé, különösen hasznosak tudományos adatok megjelenítéséhez.</li>
+              <li><strong>Plotly:</strong> Interaktív grafikonok és diagramok készítéséhez használható Python és JavaScript környezetben is.</li>
+              <li><strong>ggplot2 (R):</strong> Nagy mennyiségű adat vizualizálására alkalmas, jól használható különböző típusú grafikonok készítésére.</li>
+            </ul>
+            <p class="verbatim-p"><strong>Táblázatos megjelenítés</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Pivot tábla:</strong> Adatok összefoglalására és részletes elemzésére használható, különösen nagy adatállományok esetén.</li>
+              <li><strong>DataTables:</strong> JavaScript alapú bővítmény, amely lehetővé teszi interaktív táblázatok készítését webes környezetben.</li>
+            </ul>
+            <p class="verbatim-p"><strong>Adatbázis alapú megoldások</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>SQL:</strong> Strukturált lekérdezési nyelv, amely lehetővé teszi adatok hatékony lekérdezését és elemzését nagy adatbázisokból.</li>
+              <li><strong>BigQuery:</strong> Google felhőalapú adatbázis-kezelő rendszere, amely kifejezetten nagy adathalmazok gyors elemzésére és vizualizálására készült.</li>
+            </ul>
+            <p class="verbatim-p"><strong>Big Data és adatfeldolgozási technikák</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Hadoop és Spark:</strong> Nagy adathalmazok feldolgozására alkalmas keretrendszerek, amelyek segítségével párhuzamos adatfeldolgozás valósítható meg.</li>
+              <li><strong>Elasticsearch:</strong> Kereshető adatbázis, amely különösen alkalmas nagymennyiségű adat gyors keresésére és elemzésére.</li>
+            </ul>
+            <p class="verbatim-p"><strong>Felhő alapú megoldások</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>AWS QuickSight:</strong> Amazon felhőszolgáltatása, amely lehetővé teszi nagy adatmennyiségek elemzését és vizualizálását.</li>
+              <li><strong>Google Data Studio:</strong> Lehetővé teszi különböző adatforrások integrálását és adatvizualizációk készítését felhő alapú környezetben.</li>
+            </ul>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Hogyan vizualizálunk millió sornyi adatot?</h3>
+            <p>
+              Egymillió pontot nem lehet egyesével kirajzolni a képernyőre — először <strong>SQL / BigQuery / Spark / Elasticsearch</strong> segítségével tömörítünk és szűrünk, majd <strong>Tableau / Power BI / QuickSight</strong> vagy <strong>Python/R/D3.js</strong> segítségével jelenítjük meg!
+            </p>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Nagy adatok vizualizációs eszköztára</strong>
+                <small>Válts a BI, a kódalapú és a Big Data rétegek között!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p4-s1-cat="bi">BI &amp; Felhő</button>
+                <button class="btn-chip" data-p4-s1-cat="libs">Könyvtár &amp; Tábla</button>
+                <button class="btn-chip" data-p4-s1-cat="bigdata">SQL &amp; Big Data</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p4-s1" width="600" height="295"></canvas></div>
+            <div class="telemetry-bar" id="p4-s1-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P4 SEC 2 -->
+    <section id="p4-sec-2" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (2–3. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">2. Dimenziócsökkentési technikák</h2>
+            <p class="verbatim-p">
+              <u><strong>A dimenziócsökkentési technikák</strong></u> az adatfeldolgozásban és gépi tanulásban rendkívül fontos szerepet játszanak, különösen akkor, ha nagy mennyiségű, magas dimenziószámú adatokkal dolgozunk. Ezek a technikák lehetővé teszik, hogy az adatokat kevesebb dimenzióra redukáljuk, miközben megőrizzük a legfontosabb információkat.
+            </p>
+            <p class="verbatim-p"><strong>1. Főkomponens-analízis (PCA)</strong></p>
+            <ul class="verbatim-ul">
+              <li>Lényege: A PCA egy lineáris módszer, amely az adatok varianciáját maximalizáló új tengelyeket keres. Az adatok új, kevesebb dimenziójú térbe való vetítésével csökkenti a dimenziószámot.</li>
+              <li>Előnyök: Gyors, egyszerű és jól működik olyan adatoknál, ahol a fő variáció lineáris.</li>
+              <li>Hátrányok: Nem képes nemlineáris összefüggéseket kezelni.</li>
+            </ul>
+            <p class="verbatim-p"><strong>2. Szinguláris érték dekompozíció (SVD)</strong></p>
+            <ul class="verbatim-ul">
+              <li>Lényege: Az SVD egy mátrix felbontása három másik mátrixra (U, Σ, V), ahol a Σ mátrix diagonális elemei a szinguláris értékek, amelyek az adatok energiáját (varianciáját) reprezentálják. Ezzel a módszerrel csökkenthető a mátrix rangja és így a dimenziószám.</li>
+              <li>Előnyök: Hatékony és széles körben alkalmazható, például képek, szövegek és ajánlórendszerek adatainak kezelésére.</li>
+              <li>Hátrányok: Lineáris módszer, nem alkalmas nemlineáris adatokra.</li>
+            </ul>
+            <p class="verbatim-p"><strong>4. Lineáris diszkrimináns analízis (LDA)</strong></p>
+            <ul class="verbatim-ul">
+              <li>Lényege: Az LDA egy felügyelt tanulási módszer, amely optimalizálja az osztályok közötti diszkriminációt. Az új dimenziókat úgy választja meg, hogy maximalizálja az osztályok közötti varianciát, miközben minimalizálja az osztályon belüli varianciát.</li>
+              <li>Előnyök: Jól működik olyan problémáknál, ahol osztályozásra van szükség, és az adatok el vannak osztva.</li>
+              <li>Hátrányok: Csak felügyelt tanulásra alkalmas, és feltételezi az adatok normál eloszlását.</li>
+            </ul>
+            <p class="verbatim-p"><strong>5. Factor Analysis (FA)</strong></p>
+            <ul class="verbatim-ul">
+              <li>Lényege: A faktorelemzés olyan technika, amely az adatok varianciáját kevesebb, de összefüggő rejtett változóval (faktorral) magyarázza meg. Ezek a faktorok reprezentálják a közös varianciát.</li>
+              <li>Előnyök: Kiválóan használható, ha az adatok mögött rejtett struktúrák állnak.</li>
+              <li>Hátrányok: Feltételezi, hogy az adatok normál eloszlásúak és lineáris kapcsolatokra épül.</li>
+            </ul>
+            <p class="verbatim-p"><strong>6. Kernel PCA</strong></p>
+            <ul class="verbatim-ul">
+              <li>Lényege: A kernel PCA a PCA kibővítése, amely egy kernel trükkel lehetővé teszi a nemlineáris adatok kezelését. Az adatok egy magasabb dimenziójú térbe történő vetítésével jobban elkülöníthetők a variációk.</li>
+              <li>Előnyök: Képes nemlineáris összefüggések feltárására.</li>
+              <li>Hátrányok: Komputációs szempontból költségesebb, és a kernel paraméterek választása kritikus lehet.</li>
+            </ul>
+            <p class="verbatim-p"><strong>7. Autoencoder</strong></p>
+            <ul class="verbatim-ul">
+              <li>Lényege: Az autoencoder egy neurális hálózat alapú módszer, amely az adatokat először egy szűkített (alacsony dimenziójú) kódtérbe kódolja, majd visszafejti őket. A kódtérben történő reprezentáció csökkenti a dimenziók számát.</li>
+              <li>Előnyök: Képes nemlineáris és összetett mintázatok feltárására, különösen nagy adathalmazok esetén.</li>
+              <li>Hátrányok: A hálózat tanítása időigényes és nagy számítási kapacitást igényel.</li>
+            </ul>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Lineáris vs. Nemlineáris &amp; Felügyelt</h3>
+            <ul>
+              <li><strong>Lineáris, nem felügyelt:</strong> PCA (fő variancia), SVD (mátrixrang), FA (rejtett faktorok).</li>
+              <li><strong>Lineáris, FELÜGYELT:</strong> LDA (osztályok közti szeparáció).</li>
+              <li><strong>NEMLINEÁRIS:</strong> Kernel PCA (kernel trükk) &amp; Autoencoder (neurális szűk keresztmetszet).</li>
+            </ul>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Dimenziócsökkentési technikák összehasonlítója</strong>
+                <small>Kattints a 6 módszerre a működés és előnyök/hátrányok megtekintéséhez!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p4-s2-method="pca">PCA</button>
+                <button class="btn-chip" data-p4-s2-method="svd">SVD</button>
+                <button class="btn-chip" data-p4-s2-method="lda">LDA</button>
+                <button class="btn-chip" data-p4-s2-method="fa">FA</button>
+                <button class="btn-chip" data-p4-s2-method="kpca">Kernel PCA</button>
+                <button class="btn-chip" data-p4-s2-method="ae">Autoencoder</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p4-s2" width="600" height="305"></canvas></div>
+            <div class="telemetry-bar" id="p4-s2-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P4 SEC 3 -->
+    <section id="p4-sec-3" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (3. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">3. A vizualizáció fontossága a feltáró adatelemzésben (EDA)</h2>
+            <p class="verbatim-p">
+              <u><strong>A vizualizáció kiemelkedően fontos szerepet játszik a feltáró adatelemzésben</strong></u> (Exploratory Data Analysis, EDA), mivel lehetővé teszi az adatok megértését, a mintázatok felismerését és a döntéshozatal támogatását.
+            </p>
+            <p class="verbatim-p"><strong>1. Mintázatok és Anomáliák felismerése</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Rejtett összefüggések:</strong> Olyan trendek és korrelációk azonosítása, amelyek a puszta statisztikai mutatókból (átlag, szórás) nem látszanak.</li>
+              <li><strong>Outlierek (Kiemelkedő értékek):</strong> A hibás adatok vagy a különleges, extrém esetek azonnali vizuális azonosítása (pl. egy scatter plot-on messze lévő pont).</li>
+              <li><strong>Statisztikai csalók:</strong> Érdemes megemlíteni az <strong>Anscombe-kvartettet</strong>: négy adathalmaz, amiknek a statisztikai mutatói azonosak, de vizualizálva teljesen máshogy néznek ki.</li>
+            </ul>
+            <p class="verbatim-p"><strong>2. Adatelőkészítés és Modell-előkészítés</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Változók kiválasztása (Feature Selection):</strong> Segít eldönteni, mely adatok relevánsak a probléma szempontjából, és melyek elhanyagolhatóak (zaj).</li>
+              <li><strong>Adathibák kiszűrése:</strong> Hiányzó értékek vagy logikai ellentmondások gyors észlelése a vizuális eloszlásokon keresztül.</li>
+            </ul>
+            <p class="verbatim-p"><strong>3. Összetettség kezelése (Dimenziócsökkentés)</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Többdimenziós adatok:</strong> A vizualizáció (pl. hőtérképek, párhuzamos koordináták) segít átlátni a sok változó közötti komplex kölcsönhatásokat.</li>
+              <li><strong>Információsűrítés:</strong> Hatalmas táblázatokat váltunk ki egyetlen jól értelmezhető ábrával, ami felgyorsítja az értelmezést.</li>
+            </ul>
+            <p class="verbatim-p"><strong>4. Kommunikáció és Döntéstámogatás</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Érthetőség:</strong> Az elemző által talált felismerések (insightok) "lefordítása" a döntéshozók számára.</li>
+              <li><strong>Intuitív döntés:</strong> A vizuális bizonyíték meggyőzőbb és gyorsabb reakciót tesz lehetővé kritikus helyzetekben, mint a nyers számsorok.</li>
+            </ul>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Miért zseniális példa az Anscombe-kvartett?</h3>
+            <p>
+              Nézd meg a lenti 4 valódi grafikont! Mind a négyben <strong>hajszálpontosan ugyanaz</strong> az átlag, a szórás, a korreláció (<code>r = 0,816</code>) és a regressziós egyenes (<code>y = 3 + 0,5x</code>) — ha nem rajzolod ki, sosem látod meg a parabolát vagy az elhúzó outliert!
+            </p>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Az Anscombe-kvartett (valódi adatokkal!)</strong>
+                <small>Azonos statisztikák, 4 teljesen különböző vizuális eloszlás</small>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p4-s3" width="600" height="295"></canvas></div>
+            <div class="telemetry-bar" id="p4-s3-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P4 SEC 4 -->
+    <section id="p4-sec-4" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (4–5. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">4. Dashboard készítése és Storytelling az adatvizualizációban</h2>
+            <p class="verbatim-p">
+              <u><strong>Az adatvizualizáció területén a dashboard készítés, a storytelling, és a korszerű függvénykönyvtárak és szoftverek</strong></u> használata kulcsfontosságú szerepet játszik.
+            </p>
+            <p class="verbatim-p"><u><strong>Dashboard Készítése</strong></u></p>
+            <p class="verbatim-p">
+              A dashboardok célja, hogy egy helyen, vizuálisan összefoglalják az adatokat, lehetővé téve az adatok gyors és hatékony elemzését és a döntéshozatal támogatását.
+            </p>
+            <p class="verbatim-p">Lépések a Hatékony Dashboard Készítéséhez</p>
+            <p class="verbatim-p"><strong>1. Célok Meghatározása:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Felhasználói igények: Ismerd meg a felhasználók igényeit és elvárásait.</li>
+              <li>Célkitűzések: Határozd meg a dashboard fő célját, például teljesítménymutatók (KPI-k) követése, trendek elemzése, stb.</li>
+            </ul>
+            <p class="verbatim-p"><strong>2. Adatgyűjtés és Előkészítés:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Adatforrások: Azonosítsd az adatforrásokat és gyűjtsd össze a szükséges adatokat.</li>
+              <li>Adattisztítás: Tisztítsd meg az adatokat a hibáktól, hiányzó értékektől és redundanciáktól.</li>
+            </ul>
+            <p class="verbatim-p"><strong>3. Vizualizációs Eszközök Kiválasztása:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Szoftverek: Válaszd ki a megfelelő vizualizációs szoftvert, például Tableau, Power BI, Google Data Studio.</li>
+              <li>Könyvtárak: Használj korszerű adatvizualizációs könyvtárakat, például D3.js, Plotly, Chart.js.</li>
+            </ul>
+            <p class="verbatim-p"><strong>4. Dashboard Tervezés:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Elrendezés: Határozd meg a vizualizációk elrendezését, hogy a legfontosabb információk jól láthatóak legyenek.</li>
+              <li>Vizualizációk kiválasztása: Válaszd ki a megfelelő grafikonokat és diagramokat, például oszlopdiagramok, vonaldiagramok, hőtérképek.</li>
+            </ul>
+            <p class="verbatim-p"><strong>5. Dashboard Felépítése:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Komponensek hozzáadása: Helyezd el a vizualizációs komponenseket a dashboardon.</li>
+              <li>Interaktív elemek: Adjon hozzá interaktív elemeket, például szűrőket, drill-down funkciókat, hogy a felhasználók könnyen felfedezhessék az adatokat.</li>
+            </ul>
+            <p class="verbatim-p"><strong>6. Tesztelés és Optimalizálás:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Felhasználói tesztelés: Teszteld a dashboardot a célközönségen, és gyűjts visszajelzéseket.</li>
+              <li>Optimalizálás: Javítsd a felhasználói élményt a visszajelzések alapján.</li>
+            </ul>
+            <p class="verbatim-p"><strong>7. Közzététel és Karbantartás:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Közzététel: Tedd közzé a dashboardot a felhasználók számára elérhető platformokon.</li>
+              <li>Folyamatos karbantartás: Rendszeresen frissítsd az adatokat és a vizualizációkat.</li>
+            </ul>
+
+            <p class="verbatim-p" style="margin-top:16px;"><u><strong>Storytelling az Adatvizualizációban</strong></u></p>
+            <p class="verbatim-p">
+              A storytelling az adatvizualizációban azt jelenti, hogy az adatokat egy olyan történet formájában mutatjuk be, amely könnyen érthető és követhető, segítve a felhasználók megértését és bevonását.
+            </p>
+            <p class="verbatim-p"><strong>Storytelling Fontossága</strong><br /><strong>Közérthetőség, Érzelmi Kapcsolat, Könnyebb Memorizálás, Döntéshozatal Támogatása</strong></p>
+            <p class="verbatim-p"><strong>Hatékony Storytelling Technikák</strong></p>
+            <p class="verbatim-p"><strong>1. Történet Felépítése:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Kezdés: Kezdj egy figyelemfelkeltő bevezetővel, amely felvezeti a fő témát.</li>
+              <li>Központi Konfliktus: Mutasd be az adatokat és a problémát, amelyet meg szeretnél oldani vagy bemutatni.</li>
+              <li>Megoldás: Részletezd a megoldást és a kulcsfontosságú megállapításokat.</li>
+            </ul>
+            <p class="verbatim-p"><strong>2. Vizualizációk Használata:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Illusztrációk: Használj vizuális elemeket, mint például grafikonokat, diagramokat és hőtérképeket, hogy támogassák a történetet.</li>
+              <li>Animációk: Az animációk segíthetnek az adatok dinamikus bemutatásában és a változások követésében.</li>
+            </ul>
+            <p class="verbatim-p"><strong>3. Interaktivitás:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Felfedezés: Adj lehetőséget a felhasználóknak, hogy saját maguk fedezzék fel az adatokat és további részleteket tárjanak fel.</li>
+              <li>Szűrők és Drill-Down: Engedd meg, hogy a felhasználók szűrjék az adatokat, és mélyebben beleássák magukat a részletekbe.</li>
+            </ul>
+            <p class="verbatim-p"><strong>4. Narratíva Kialakítása:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Egyszerű nyelvezet: Használj egyszerű és közérthető nyelvezetet, hogy mindenki megértse az üzenetet.</li>
+              <li>Kontekstuális információk: Adj hozzá kontextust, hogy a felhasználók jobban megértsék az adatok jelentőségét.</li>
+            </ul>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Dashboard = műszerfal, Storytelling = történetív</h3>
+            <p>
+              A <strong>Dashboard</strong> folyamatosan követi a KPI-ket (szűrőkkel és drill-downnal), míg a <strong>Storytelling</strong> klasszikus drámai ívre (<em>Kezdés → Konfliktus → Megoldás</em>) fűzi fel az adatokat, hogy a döntéshozók emlékezzenek rá és cselekedjenek!
+            </p>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Storytelling ív &amp; 7 lépéses Dashboard tervező</strong>
+                <small>Válts a Storytelling és a Dashboard nézet között!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p4-s4-tab="story">Storytelling ív</button>
+                <button class="btn-chip" data-p4-s4-tab="dash">Dashboard 7 lépés</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p4-s4" width="600" height="295"></canvas></div>
+            <div class="telemetry-bar" id="p4-s4-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P4 SEC 5 -->
+    <section id="p4-sec-5" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (6. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">5. Korszerű függvénykönyvtárak és szoftverek az adatvizualizációhoz</h2>
+            <p class="verbatim-p"><u><strong>Korszerű Függvénykönyvtárak és Szoftverek az Adatvizualizációhoz</strong></u></p>
+            <p class="verbatim-p">
+              Az adatvizualizációs könyvtárak és szoftverek segítenek a hatékony és professzionális vizualizációk létrehozásában. Az alábbiakban bemutatom a legmodernebb eszközöket és könyvtárakat.
+            </p>
+            <p class="verbatim-p"><strong>Függvénykönyvtárak:</strong></p>
+            <p class="verbatim-p"><strong>D3.js:</strong></p>
+            <ul class="verbatim-ul"><li>Nagy teljesítményű JavaScript könyvtár, amely lehetővé teszi interaktív és dinamikus vizualizációk készítését HTML, SVG és CSS használatával.</li></ul>
+            <p class="verbatim-p"><strong>Plotly:</strong></p>
+            <ul class="verbatim-ul"><li>Python, R és JavaScript könyvtár, amely interaktív és gyönyörű adatvizualizációkat kínál.</li></ul>
+            <p class="verbatim-p"><strong>Matplotlib:</strong></p>
+            <ul class="verbatim-ul"><li>Python alapú könyvtár, amely a legkülönfélébb típusú grafikonok készítésére alkalmas.</li></ul>
+            <p class="verbatim-p"><strong>ggplot2:</strong></p>
+            <ul class="verbatim-ul"><li>R alapú könyvtár, amely a "Grammar of Graphics" elveire épül, és lehetővé teszi különböző típusú grafikonok készítését</li></ul>
+            <p class="verbatim-p"><strong>Seaborn:</strong></p>
+            <ul class="verbatim-ul"><li>Python könyvtár, amely a Matplotlib-re épül és kiterjeszti annak funkcionalitását.</li></ul>
+
+            <p class="verbatim-p" style="margin-top:14px;"><u><strong>Szoftverek</strong></u></p>
+            <p class="verbatim-p"><strong>Tableau:</strong></p>
+            <ul class="verbatim-ul"><li>Vizualizációs szoftver, amely lehetővé teszi nagy mennyiségű adat gyors és interaktív elemzését.</li></ul>
+            <p class="verbatim-p"><strong>Power BI:</strong></p>
+            <ul class="verbatim-ul"><li>Microsoft vizualizációs eszköze, amely lehetővé teszi az adatok összekapcsolását, elemzését és vizualizálását.</li></ul>
+            <p class="verbatim-p"><strong>Google Data Studio:</strong></p>
+            <ul class="verbatim-ul"><li>Ingyenes, felhőalapú vizualizációs eszköz, amely lehetővé teszi adatforrások összekapcsolását és dinamikus dashboardok készítését.</li></ul>
+            <p class="verbatim-p"><strong>QlikView és Qlik Sense:</strong></p>
+            <ul class="verbatim-ul"><li>Vizualizációs eszközök, amelyek lehetővé teszik az adatok elemzését és vizualizálását interaktív módon.</li></ul>
+            <p class="verbatim-p"><strong>Looker:</strong></p>
+            <ul class="verbatim-ul"><li>Felhőalapú adatvizualizációs és üzleti intelligencia szoftver, amely lehetővé teszi adatok elemzését és vizualizálását.</li></ul>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Kódolós könyvtárak vs. Kész BI szoftverek</h3>
+            <p>
+              <strong>Könyvtárak</strong> (D3.js, Plotly, Matplotlib, Seaborn, ggplot2): maximális rugalmasság kódból. <strong>BI szoftverek</strong> (Tableau, Power BI, Google Data Studio, QlikView/Qlik Sense, Looker): gyors, drag-and-drop vállalati dashboardok.
+            </p>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Könyvtárak vs. BI Szoftverek áttekintő</strong>
+                <small>Válts az 5 kiemelt könyvtár és az 5 BI szoftver között!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p4-s5-group="libs">Függvénykönyvtárak</button>
+                <button class="btn-chip" data-p4-s5-group="soft">BI Szoftverek</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p4-s5" width="600" height="295"></canvas></div>
+            <div class="telemetry-bar" id="p4-s5-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <main id="main-p7" class="container" hidden>
+    <!-- P7 INTRO -->
+    <section id="p7-intro" class="hero-card section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1/3. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <p class="eyebrow">Gyakorlati rész • 7. Tétel</p>
+            <h1 class="thesis-title">
+              <u><strong>7. TÉTEL:</strong></u> Mesterséges intelligencia (MI) programozásához kapcsolódó függvénykönyvtárak; Kernel szintű futtató és fordító környezetek; Elterjedtebb függvénykönyvtárak, eszközök (scikitlearn, NumPy, SciPy, pandas, Jupyter, Matplotlib, Dataflow, Keras, TensorFlow). <span style="color:#dc2626;">(TANULJ MEG PLUSZ METÓDUSOKAT: PANDA+KERAS+TENSORFLOW azaz melyikbe milyen függvények vannak)</span>
+            </h1>
+            <hr class="thesis-divider" />
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Áttekintés &amp; Plusz metódusok puskája</div>
+          <div class="explain-box">
+            <h3>Miről szól a gyakorlati 7. tétel?</h3>
+            <p>
+              Az <strong>MI-programozás teljes szoftver- és hardverláncát</strong> mutatja be: a tudományos „Szent Háromságtól” (<strong>NumPy, SciPy, Pandas</strong>) a klasszikus ML-en (<strong>Scikit-learn</strong>) és mélytanuláson (<strong>TensorFlow, Keras, PyTorch</strong>) át egészen a <strong>Jupyter Kernel</strong>, <strong>CUDA/cuDNN</strong> és <strong>XLA/TensorRT</strong> szintig.
+            </p>
+            <div class="roadmap-grid">
+              <div class="roadmap-item"><strong>1.</strong> MI függvénykönyvtárak &amp; eszközök + metódusok</div>
+              <div class="roadmap-item"><strong>2.</strong> Jupyter Kernel, CUDA/cuDNN &amp; XLA/TensorRT</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P7 SEC 1 -->
+    <section id="p7-sec-1" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1–2. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">1. Mesterséges intelligencia (MI) programozásához kapcsolódó függvénykönyvtárak és eszközök</h2>
+            <p class="verbatim-p">
+              <u><strong>A mesterséges intelligencia (MI) programozásához</strong></u> többféle függvénykönyvtár áll rendelkezésre, amelyek különböző célokra és igényekre alkalmasak.
+            </p>
+            <p class="verbatim-p"><strong>1. Az Alapvető Tudományos Eszköztár (A "Szent Háromság")</strong></p>
+            <p class="verbatim-p">Ezek azok az alapkönyvtárak, amelyekre szinte az összes többi (beleértve a Scikit-learn-t és a TensorFlow-t is) épül.</p>
+            <ul class="verbatim-ul">
+              <li>
+                <strong>NumPy (Numerical Python):</strong>
+                <ul class="verbatim-ul">
+                  <li><strong>Fő funkciók:</strong> A Python tudományos ökoszisztémájának alapja. N-dimenziós <strong>tömbök (ndarray)</strong> és mátrixok hatékony kezelése.</li>
+                  <li><strong>Előnyök:</strong> Rendkívül gyors matematikai és tömbműveletek (C-alapon). Nélkülözhetetlen a numerikus adatok kezeléséhez.</li>
+                </ul>
+              </li>
+              <li>
+                <strong>SciPy (Scientific Python):</strong>
+                <ul class="verbatim-ul">
+                  <li><strong>Fő funkciók:</strong> A NumPy-ra épül, magasabb szintű tudományos és mérnöki algoritmusokat biztosít. (Pl. statisztika, optimalizálás, lineáris algebra, jelfeldolgozás).</li>
+                  <li><strong>Előnyök:</strong> Komplex matematikai problémák megoldására szolgáló robusztus eszköztár.</li>
+                </ul>
+              </li>
+              <li>
+                <strong>Pandas:</strong>
+                <ul class="verbatim-ul">
+                  <li><strong>Fő funkciók:</strong> Adatkezelés és -elemzés. Fő adatstruktúrája a <strong>DataFrame</strong> (táblázatos adatok kezelésére).</li>
+                  <li><strong>Előnyök:</strong> Kiváló adatok beolvasására (pl. CSV, Excel), tisztítására, manipulálására, aggregálására. Nélkülözhetetlen az adatelemzési (EDA) fázisban.</li>
+                </ul>
+              </li>
+            </ul>
+
+            <p class="verbatim-p"><strong>2. Klasszikus Gépi Tanulás</strong></p>
+            <ul class="verbatim-ul">
+              <li>
+                <strong>Scikit-learn (sklearn):</strong>
+                <ul class="verbatim-ul">
+                  <li><strong>Fő funkciók:</strong> Klasszikus gépi tanulási algoritmusok (pl. <strong>klaszterezés, osztályozás, regresszió</strong>), valamint adat-előfeldolgozási és modell-kiértékelési eszközök.</li>
+                  <li><strong>Előnyök:</strong> Robusztus, egységes és könnyen használható API. Ideális a "hagyományos" (nem mélytanulás alapú) gépi tanuláshoz.</li>
+                </ul>
+              </li>
+            </ul>
+
+            <p class="verbatim-p"><strong>3. Mélytanulási Könyvtárak</strong></p>
+            <ul class="verbatim-ul">
+              <li>
+                <strong>TensorFlow:</strong>
+                <ul class="verbatim-ul">
+                  <li><strong>Fejlesztő:</strong> Google Brain</li>
+                  <li><strong>Fő funkciók:</strong> Nagyléptékű gépi tanulás és mélytanulás. Adatfolyam-gráfokon alapuló számításokat végez.</li>
+                  <li><strong>Előnyök:</strong> Nagy teljesítményű, skálázható (több GPU/TPU), production-ready (éles környezetbe telepíthető). Kiterjedt ökoszisztéma (TensorFlow Extended - TFX).</li>
+                </ul>
+              </li>
+              <li>
+                <strong>Keras:</strong>
+                <ul class="verbatim-ul">
+                  <li><strong>Fő funkciók:</strong> Magas szintű, felhasználóbarát API mélytanulási modellek (különösen neurális hálók) építéséhez.</li>
+                  <li><strong>Előnyök:</strong> Könnyű tanulás és gyors prototípus-készítés. A TensorFlow szerves részévé vált (a tf.keras modul).</li>
+                </ul>
+              </li>
+              <li>
+                <strong>PyTorch:</strong>
+                <ul class="verbatim-ul">
+                  <li><strong>Fejlesztő:</strong> Facebook (Meta) AI Research lab (FAIR)</li>
+                  <li><strong>Fő funkciók:</strong> Gépi tanulás és mélytanulás.</li>
+                  <li><strong>Előnyök:</strong> Nagy rugalmasság (dinamikus számítási gráfok), emiatt a <strong>kutatók körében</strong> rendkívül népszerű.</li>
+                </ul>
+              </li>
+            </ul>
+
+            <p class="verbatim-p"><strong>4. Eszközök és Vizualizáció</strong></p>
+            <ul class="verbatim-ul">
+              <li>
+                <strong>Jupyter (Jupyter Notebook / Lab):</strong>
+                <ul class="verbatim-ul">
+                  <li><strong>Fő funkciók:</strong> Interaktív, böngésző alapú <strong>futtató környezet</strong> ("notebook"). Lehetővé teszi kód, szöveg, képletek és vizualizációk egyetlen dokumentumban való egyesítését.</li>
+                  <li><strong>Előnyök:</strong> Az adatelemzés és prototipizálás de facto standard eszköze. A kód cellánként ("kernel" segítségével) futtatható.</li>
+                </ul>
+              </li>
+              <li>
+                <strong>Matplotlib:</strong>
+                <ul class="verbatim-ul">
+                  <li><strong>Fő funkciók:</strong> Alapvető adatvizualizációs könyvtár 2D-s (és néhány 3D-s) grafikonok készítésére.</li>
+                  <li><strong>Előnyök:</strong> Rendkívül testreszabható. A Python vizualizációs könyvtárainak (pl. Seaborn) alapja.</li>
+                </ul>
+              </li>
+            </ul>
+
+            <p class="verbatim-p"><strong>5. Elosztott Futtató Környezetek</strong></p>
+            <ul class="verbatim-ul">
+              <li>
+                <strong>Dataflow:</strong>
+                <ul class="verbatim-ul">
+                  <li><strong>Fejlesztő:</strong> Google Cloud</li>
+                  <li><strong>Fő funkciók:</strong> Elosztott, nagyléptékű adatfeldolgozási <strong>futtató környezet</strong> (stream és batch).</li>
+                  <li><strong>Előnyök:</strong> Az Apache Beam modellt valósítja meg. Teljesen menedzselt (szervermentes), automatikusan skálázódó futtatást biztosít komplex adatfolyamok (pipeline-ok) számára.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat, Plusz Metódusok &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Plusz metódusok vizsgára (Pandas + Keras + TensorFlow)</h3>
+            <ul>
+              <li><strong>Pandas:</strong> <code>read_csv()</code>, <code>head()</code>, <code>info()</code>, <code>describe()</code>, <code>dropna()</code>, <code>fillna()</code>, <code>groupby()</code>, <code>merge()</code>, <code>loc[]/iloc[]</code>.</li>
+              <li><strong>Keras (<code>tf.keras</code>):</strong> <code>Sequential()</code>, <code>Dense()</code>, <code>Conv2D()</code>, <code>Dropout()</code>, <code>compile()</code>, <code>fit()</code>, <code>evaluate()</code>, <code>predict()</code>, <code>save()</code>.</li>
+              <li><strong>TensorFlow:</strong> <code>tf.constant()</code>, <code>tf.Variable()</code>, <code>tf.matmul()</code>, <code>tf.GradientTape()</code>, <code>tf.data.Dataset</code>, <code>@tf.function</code>.</li>
+            </ul>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>MI Könyvtárak &amp; Kulcs-metódus böngésző</strong>
+                <small>Kattints a könyvtárakra a vizsgán kérdezhető függvényekhez!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p7-s1-lib="pandas">Pandas</button>
+                <button class="btn-chip" data-p7-s1-lib="keras">Keras</button>
+                <button class="btn-chip" data-p7-s1-lib="tf">TensorFlow</button>
+                <button class="btn-chip" data-p7-s1-lib="ecosystem">Ökoszisztéma</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p7-s1" width="600" height="300"></canvas></div>
+            <div class="telemetry-bar" id="p7-s1-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P7 SEC 2 -->
+    <section id="p7-sec-2" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (2–3. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">2. Kernel szintű futtató és fordító környezetek</h2>
+            <p class="verbatim-p">
+              <u><strong>Kernel szintű futtató és fordító környezetek</strong></u> létfontosságúak a rendszerszintű fejlesztéshez, különösen az operációs rendszerek, alacsony szintű szoftverek és eszközmeghajtók fejlesztése során. Ezek a környezetek biztosítják a szükséges eszközöket és infrastruktúrát a kernelmodulok, driver-ek és egyéb kritikus rendszerszintű komponensek fejlesztéséhez, fordításához és teszteléséhez.
+            </p>
+            <p class="verbatim-p"><strong>1. Interaktív Futtató Környezetek (Jupyter Kernel)</strong></p>
+            <p class="verbatim-p">A "kernel" kifejezés az adattudományban leggyakrabban a <strong>Jupyter Notebook</strong> (vagy Jupyter Lab) futtató motorjára utal.</p>
+            <ul class="verbatim-ul">
+              <li><strong>Jupyter Kernel (pl. ipykernel):</strong> Ez egy <strong>futtató környezet</strong> (egy háttérben futó processz), amely fogadja a notebook celláiban írt kódot (pl. Python), lefuttatja azt, majd visszaküldi az eredményt (szöveget, táblázatot, ábrát) a böngészőben futó felületnek.</li>
+              <li><strong>Funkciója:</strong> Lehetővé teszi az interaktív, cellánkénti kódvégrehajtást és adatelemzést. A Jupyter nem csak Pythont, hanem más "kerneleket" is képes kezelni (pl. R, Julia).</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>2. Hardveres Gyorsító Környezetek (A valódi "kernel-szint")</strong></p>
+            <p class="verbatim-p">
+              Ahhoz, hogy a mélytanulási modellek (TensorFlow, Keras) nagy teljesítménnyel fussanak, közvetlenül a hardvert (főleg a GPU-t) kell elérniük. Ezt speciális, "kernel-szintű" (az operációs rendszer illesztőprogram-szintjén működő) könyvtárak teszik lehetővé.
+            </p>
+            <ul class="verbatim-ul">
+              <li>
+                <strong>CUDA (Compute Unified Device Architecture):</strong>
+                <ul class="verbatim-ul">
+                  <li><strong>Fejlesztő:</strong> NVIDIA.</li>
+                  <li><strong>Funkciója:</strong> Az NVIDIA GPU-k párhuzamos számítási platformja és programozási modellje. Ez az a <strong>kulcsfontosságú futtató környezet</strong>, amely lehetővé teszi az általános célú számítások (GPGPU) elvégzését a grafikus kártyán. Az MI-könyvtárak ezen keresztül végzik el a rendkívül gyors mátrixszorzásokat.</li>
+                </ul>
+              </li>
+              <li>
+                <strong>cuDNN (CUDA Deep Neural Network library):</strong>
+                <ul class="verbatim-ul">
+                  <li><strong>Fejlesztő:</strong> NVIDIA.</li>
+                  <li><strong>Funkciója:</strong> A CUDA-ra épülő, mélytanulásra optimalizált primitív függvénykönyvtár (pl. konvolúció, pooling). A TensorFlow és a PyTorch közvetlenül ezt a könyvtárat hívja meg a neurális hálók leggyakoribb műveleteihez, így érve el maximális teljesítményt.</li>
+                </ul>
+              </li>
+            </ul>
+
+            <p class="verbatim-p"><strong>3. MI-specifikus Fordító Környezetek (Optimalizálás)</strong></p>
+            <p class="verbatim-p">
+              A "fordító környezet" ebben a kontextusban nem egy C++ fordítót (mint a GCC vagy Clang) jelent, hanem azokat az eszközöket, amelyek a magas szintű MI-modellt (pl. egy TensorFlow gráfot) <strong>optimalizált gépi kóddá fordítják</strong> az adott célhardverre (GPU, TPU).
+            </p>
+            <ul class="verbatim-ul">
+              <li>
+                <strong>XLA (Accelerated Linear Algebra):</strong>
+                <ul class="verbatim-ul">
+                  <li><strong>Fejlesztő:</strong> Google (TensorFlow része).</li>
+                  <li><strong>Funkciója:</strong> Egy <strong>just-in-time (JIT) fordító</strong> az MI-modellekhez. Az XLA képes a TensorFlow (vagy JAX) számítási gráfját elemezni és optimalizált, fuzionált műveletekké lefordítani, ami jelentősen csökkenti a memóriaterhelést és gyorsítja a futtatást.</li>
+                </ul>
+              </li>
+              <li>
+                <strong>TensorRT:</strong>
+                <ul class="verbatim-ul">
+                  <li><strong>Fejlesztő:</strong> NVIDIA.</li>
+                  <li><strong>Funkciója:</strong> Magas teljesítményű <strong>mélytanulási inferencia-optimalizáló és futtató környezet</strong>. Kifejezetten arra szolgál, hogy a már betanított neurális hálókat "lefagyassza" és lefordítsa egy rendkívül gyorsan futtatható modellé, amelyet éles (production) környezetben használnak.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Hogyan jut el a Python kód a GPU-ig?</h3>
+            <p>
+              A böngészőben írt cellát a <strong>Jupyter Kernel</strong> futtatja, az <strong>XLA</strong> (tanításnál) vagy a <strong>TensorRT</strong> (éles inferenciánál) fuzionált gépi kóddá fordítja, amely a <strong>cuDNN</strong> mélytanulási primitíveken és a <strong>CUDA</strong> platformon át hajtódik végre az NVIDIA GPU-n!
+            </p>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Kódtól a GPU-ig: Futtató &amp; Fordító rétegek</strong>
+                <small>Válts a Tanítási (XLA) és az Éles Inferencia (TensorRT) lánc között!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p7-s2-mode="train">Tanítás (XLA + CUDA)</button>
+                <button class="btn-chip" data-p7-s2-mode="infer">Inferencia (TensorRT)</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p7-s2" width="600" height="300"></canvas></div>
+            <div class="telemetry-bar" id="p7-s2-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
   <!-- Sync / Token / JSON Modal -->
   <div id="sync-modal" class="modal-backdrop" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
@@ -7142,6 +7851,6 @@
     <span id="footer-text">5. Tétel – Többváltozós optimalizálás • Szó szerinti szöveg + magyarázó labor</span>
   </footer>
 
-  <script type="module" src="js/app.js?v=11"></script>
+  <script type="module" src="js/app.js?v=12"></script>
 </body>
 </html>
