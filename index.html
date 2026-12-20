@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1–6. + 5. Tétel – Biztonság, Adatvédelem, Gépi tanulás &amp; Optimalizálás</title>
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <title>1–6. + 5–6. Tétel – Biztonság, Adatvédelem, Etika, Gépi tanulás &amp; Optimalizálás</title>
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <header class="topbar">
@@ -26,6 +26,7 @@
           <button class="tetel-btn active" data-tetel="t5">5. Tétel</button>
           <button class="tetel-btn" data-tetel="t6">6. Tétel</button>
           <button class="tetel-btn tetel-btn-red" data-tetel="p5" title="Adatvédelem és GDPR">5. Tétel</button>
+          <button class="tetel-btn tetel-btn-red" data-tetel="p6" title="Etikai kódexek, Információszabadság, EUB, Big Data &amp; IoT">6. Tétel</button>
         </div>
         <div class="segmented" role="group" aria-label="Nézetmód">
           <button class="seg-btn active" data-view="split" title="Szó szerinti tétel és magyarázat egymás mellett">Osztott nézet</button>
@@ -114,6 +115,15 @@
       <a href="#p5-sec-4" class="toc-pill" data-sec="p5-sec-4">4. Adatalany jogai</a>
       <a href="#p5-sec-5" class="toc-pill" data-sec="p5-sec-5">5. Incidens &amp; NAIH</a>
       <a href="#p5-sec-6" class="toc-pill" data-sec="p5-sec-6">6. Szankciók &amp; ePrivacy</a>
+    </nav>
+    <nav id="toc-p6" class="toc-bar" aria-label="6. Tétel (Gyakorlati) fejezetei" hidden>
+      <a href="#p6-intro" class="toc-pill active" data-sec="p6-intro">Bevezető</a>
+      <a href="#p6-sec-1" class="toc-pill" data-sec="p6-sec-1">1. Etikai kódexek</a>
+      <a href="#p6-sec-2" class="toc-pill" data-sec="p6-sec-2">2. Információszabadság</a>
+      <a href="#p6-sec-3" class="toc-pill" data-sec="p6-sec-3">3. EUB esetjog</a>
+      <a href="#p6-sec-4" class="toc-pill" data-sec="p6-sec-4">4. Adatvédelem &amp; Etika</a>
+      <a href="#p6-sec-5" class="toc-pill" data-sec="p6-sec-5">5. Big Data</a>
+      <a href="#p6-sec-6" class="toc-pill" data-sec="p6-sec-6">6. IoT</a>
     </nav>
     <div id="editor-toolbar" class="editor-toolbar" role="toolbar" aria-label="Tételszerkesztő eszköztár">
       <div class="editor-toolbar-inner">
@@ -4773,6 +4783,459 @@
     </section>
   </main>
 
+  <main id="main-p6" class="container" hidden>
+    <!-- P6 INTRO -->
+    <section id="p6-intro" class="hero-card section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1/6. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <p class="eyebrow">Gyakorlati rész • 6. Tétel</p>
+            <h1 class="thesis-title">
+              6.TÉTEL: Az etikai kódexek szerepe az adatvédelemben; Az információszabadság és a közérdekű adatok nyilvánossága; Az EUB adatvédelemhez kapcsolódó esetjoga; Az adatvédelem és az etika összefüggései; Big Data: etikai és jogi kérdések; IoT: etikai és jogi kérdések.
+            </h1>
+            <hr class="thesis-divider" />
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Áttekintés &amp; felépítés</div>
+          <div class="explain-box">
+            <h3>Miről szól ez a 6. tétel?</h3>
+            <p>
+              Az adatvédelem <strong>speciális jogi és modern technológiai határterületeit</strong> járja körül: hogyan segítik a magatartási kódexek a megfelelést, hogyan ütközik és oldható fel az információszabadság és a GDPR, mit mondtak ki a nagy EUB ítéletek (Schrems, Google Spain, Tele2, Weltimmo), és milyen etikai-jogi konfliktusokat okoz a <strong>Big Data</strong> és az <strong>IoT</strong>.
+            </p>
+            <div class="roadmap-grid">
+              <div class="roadmap-item"><strong>1.</strong> Etikai / Magatartási Kódexek</div>
+              <div class="roadmap-item"><strong>2.</strong> Információszabadság &amp; mérlegelés</div>
+              <div class="roadmap-item"><strong>3.</strong> EUB esetjog (4 kulcsítélet)</div>
+              <div class="roadmap-item"><strong>4.</strong> Adatvédelem vs. Etika („Szürke zóna”)</div>
+              <div class="roadmap-item"><strong>5.</strong> Big Data etikai &amp; jogi kérdések</div>
+              <div class="roadmap-item"><strong>6.</strong> IoT etikai &amp; GDPR kérdések</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P6 SEC 1: ETIKAI KÓDEXEK SZEREPE -->
+    <section id="p6-sec-1" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">1. Az etikai kódexek szerepe az adatvédelemben</h2>
+            <p class="verbatim-p">
+              Az <strong>etikai kódexek</strong> ("Magatartási Kódexek") szerepe az európai adatvédelemben kulcsfontosságú, mivel ezek nem csupán általános elveket biztosítanak, hanem <strong>specifikus, jogi relevanciával bíró eszközök</strong> a GDPR-nak való megfelelés elősegítésére. Szerepük kettős:
+            </p>
+
+            <p class="verbatim-p"><strong>1. Az "Elszámoltathatóság" Igazolása (Jogi Szerep)</strong></p>
+            <p class="verbatim-p">
+              A GDPR alapelve az elszámoltathatóság (accountability), ami azt jelenti, hogy az adatkezelőnek nemcsak be kell tartania a szabályokat, de <strong>igazolnia is kell</strong> a megfelelést. A Magatartási Kódexek ennek egyik leghatékonyabb eszközei.
+            </p>
+            <ul class="verbatim-ul">
+              <li><strong>Sektorspecifikus Irányelvek:</strong> A kódexek lefordítják az általános GDPR-szabályokat egy adott ágazat (pl. online marketing, egészségügy, e-kereskedelem) speciális gyakorlatára.</li>
+              <li><strong>A Megfelelés Igazolása:</strong> Egy jóváhagyott magatartási kódexhez való csatlakozás proaktív lépés, amellyel egy szervezet bizonyíthatja, hogy elkötelezett a GDPR betartása mellett.</li>
+              <li><strong>Formális Jóváhagyás:</strong> Ahhoz, hogy egy kódex formális "igazoló" eszközként működjön, azt jóvá kell hagyatni a nemzeti adatvédelmi hatósággal (Magyarországon a NAIH-hal).</li>
+              <li><strong>Felügyeleti Szerv:</strong> A jóváhagyott kódexek gyakran megkövetelik egy független <strong>felügyeleti testület</strong> létrehozását, amely ellenőrzi a kódexet alkalmazó tagok megfelelőségét.</li>
+              <li><strong>Szankciók Enyhítése:</strong> Ha egy cég csatlakozott egy jóváhagyott kódexhez, azt a hatóság <strong>enyhítő körülményként</strong> veheti figyelembe egy esetleges adatvédelmi bírság kiszabásakor.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>2. Etikai és Bizalomerősítő Szerep (Társadalmi Szerep)</strong></p>
+            <p class="verbatim-p">A jogi szerep mellett a kódexek betöltik az etikai funkciókat is:</p>
+            <ul class="verbatim-ul">
+              <li><strong>Irányelvek és Értékek Biztosítása:</strong> Kijelölik az etikus adatkezelés alapelveit, segítve a munkavállalókat a napi döntésekben.</li>
+              <li><strong>Felhasználói Bizalom Erősítése:</strong> Egy szervezet, amely nyilvánosan elkötelezi magát egy szigorú etikai kódex mellett, növeli az ügyfelek bizalmát.</li>
+              <li><strong>Átláthatóság Fokozása:</strong> A kódexek gyakran tartalmaznak a GDPR-nál konkrétabb tájékoztatási és kommunikációs elvárásokat.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Miért jó egy cégnek csatlakozni egy Magatartási Kódexhez?</h3>
+            <p>
+              A GDPR szövege ugyanaz egy kórháznak és egy webshopnak is, ezért sokszor túl általános. A <strong>NAIH által jóváhagyott kódex</strong> konkrét ágazati „kottát” ad a kézbe, bizonyítja az <em>elszámoltathatóságot</em>, növeli az ügyfelek bizalmát, és baj esetén <strong>enyhíti a bírságot</strong>!
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Magatartási Kódex kettős hatás szimulátor</strong>
+                <small>Hasonlítsd össze a kódex nélküli és a jóváhagyott kódexes működést!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip" data-p6-s1-mode="none">Kódex nélkül</button>
+                <button class="btn-chip active" data-p6-s1-mode="approved">Jóváhagyott Kódex (NAIH)</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-p6-s1" width="600" height="310"></canvas>
+            </div>
+            <div class="telemetry-bar" id="p6-s1-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P6 SEC 2: INFORMÁCIÓSZABADSÁG ÉS KÖZÉRDEKŰ ADATOK -->
+    <section id="p6-sec-2" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (2. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">2. Az információszabadság és a közérdekű adatok nyilvánossága</h2>
+            <p class="verbatim-p"><u><strong>Az információszabadság és a közérdekű adatok nyilvánossága</strong></u></p>
+            <p class="verbatim-p">
+              <strong>Információszabadság:</strong> Olyan jogi és elvi keret, amely a nyilvánosság számára biztosítja a jogot az információhoz való szabad hozzáférésre, különösen az állami szervek működésére vonatkozóan. Célja a demokratikus átláthatóság és az állampolgári ellenőrzés.
+            </p>
+            <p class="verbatim-p">
+              <strong>Közérdekű adatok nyilvánossága:</strong> Az információszabadság egyik ága. Meghatározza, hogy mely adatokat (pl. állami költségvetések, intézményi döntések, szerződések) <strong>kötelező nyilvánosságra hozni</strong>, mert a megismerésükhöz kiemelt közérdek fűződik.
+            </p>
+
+            <p class="verbatim-p" style="margin-top:14px;"><strong>A Központi Konfliktus: Információszabadság vs. Adatvédelem</strong></p>
+            <p class="verbatim-p">A tétel szempontjából a legfontosabb, hogy ez a két terület gyakran <strong>ütközik egymással.</strong></p>
+            <ul class="verbatim-ul">
+              <li>Az <strong>információszabadság</strong> célja a nyilvánosság (MINÉL TÖBB ADAT LEGYEN NYILVÁNOS).</li>
+              <li>Az <strong>adatvédelem (GDPR)</strong> célja a magánszféra védelme (A SZEMÉLYES ADAT MARADJON VÉDETT).</li>
+            </ul>
+            <p class="verbatim-p">A konfliktus akkor merül fel, amikor a <strong>közérdekű adat egyben személyes adat is.</strong></p>
+            <ul class="verbatim-ul">
+              <li>
+                <em>Példa:</em> Egy polgármester <strong>vagyoni nyilatkozata</strong> vagy <strong>végzettsége</strong> egyszerre:
+                <ol class="verbatim-ol">
+                  <li><strong>Közérdekű adat</strong> (az átláthatóság miatt tudnunk kell róla), és</li>
+                  <li><strong>Személyes adat</strong> (az ő magánügye, vagyoni helyzete, iskolái).</li>
+                </ol>
+              </li>
+            </ul>
+
+            <p class="verbatim-p" style="margin-top:14px;"><strong>A Mérlegelés Elve (A Konfliktus Feloldása)</strong></p>
+            <p class="verbatim-p">
+              Az európai (és a magyar, pl. az Infotörvény által képviselt) jogi gyakorlat <strong>mérlegelésre</strong> kényszerít.
+            </p>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Két jó alapjog feszül egymásnak</h3>
+            <p>
+              Az <strong>információszabadság</strong> azt mondja: „Mutassuk meg a közpénzeket és a vezetők adatait!”. A <strong>GDPR</strong> azt mondja: „Védjük minden ember magánéletét!”. Ha a kettő összeér (pl. egy polgármester vagyonnyilatkozata vagy egy közintézményi szerződés), az <strong>Infotörvény szerinti mérlegelés</strong> dönti el, mi a közérdekű/közérdekből nyilvános rész és mit kell kitakarni.
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Információszabadság vs. Adatvédelem mérleg-szimulátor</strong>
+                <small>Teszteld, merre billen a mérleg különböző adatoknál!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip" data-p6-s2-case="budget">Állami költségvetés</button>
+                <button class="btn-chip active" data-p6-s2-case="mayor">Polgármester nyilatkozata</button>
+                <button class="btn-chip" data-p6-s2-case="contract">Intézményi szerződés</button>
+                <button class="btn-chip" data-p6-s2-case="medical">Orvosi karton</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-p6-s2" width="600" height="312"></canvas>
+            </div>
+            <div class="telemetry-bar" id="p6-s2-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P6 SEC 3: EUB ESETJOGA -->
+    <section id="p6-sec-3" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (3. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">3. Az EUB adatvédelemhez kapcsolódó esetjoga</h2>
+            <p class="verbatim-p"><u><strong>A Európai Unió Bíróságának (EUB) adatvédelemhez kapcsolódó esetjoga</strong></u></p>
+            <p class="verbatim-p">
+              Az Európai Unió Bíróságának (EUB) adatvédelemhez kapcsolódó esetjoga kiemelkedő jelentőségű az európai adatvédelmi jogrendszer alakításában és értelmezésében. Az EUB ítéletei értelmezik az Európai Unió Alapjogi Chartájából és az Általános Adatvédelmi Rendeletéből (GDPR) eredő jogokat és követelményeket.
+            </p>
+            <p class="verbatim-p">Néhány meghatározó EUB eset:</p>
+
+            <p class="verbatim-p"><em>1. Schrems I (2015) és Schrems II (2020) ügy</em></p>
+            <ul class="verbatim-ul">
+              <li><strong>Tárgy:</strong> Az EU és az Egyesült Államok közötti adatátvitel (transzatlanti adattovábbítás).</li>
+              <li><strong>Döntés:</strong> Az osztrák Max Schrems által indított eljárások nyomán az EUB érvénytelenítette az USA-val kötött adatvédelmi egyezményeket (a <strong>Safe Harbor</strong>-t a Schrems I, majd az azt felváltó <strong>Privacy Shield</strong>-et a Schrems II ügyben).</li>
+              <li><strong>Hatása:</strong> Az EUB kimondta, hogy az USA tömeges megfigyelési gyakorlata nem biztosít "lényegében egyenértékű" védelmet az EU-s polgároknak. Ezek az ítéletek drasztikusan megszigorították az adatok harmadik országokba (különösen az USA-ba) történő továbbításának feltételeit.</li>
+            </ul>
+
+            <p class="verbatim-p"><em>2. Google Spain ügy (Costeja, 2014) – A „Felejtéshez való jog”</em></p>
+            <ul class="verbatim-ul">
+              <li><strong>Tárgy:</strong> Az internetes keresőmotorok felelőssége.</li>
+              <li><strong>Döntés:</strong> Az EUB ebben a mérföldkőnek számító ügyben mondta ki, hogy az egyéneknek joguk van kérni az internetes keresőmotoroktól (mint adatkezelőktől) a róluk szóló, <strong>elavult, irreleváns vagy aránytalanul sértő</strong> találati linkek eltávolítását (delisting).</li>
+              <li><strong>Hatása:</strong> Ez az ítélet fektette le a <strong>„felejtéshez való jog”</strong> (Right to be Forgotten) alapjait, amelyet később a GDPR is kodifikált.</li>
+            </ul>
+
+            <p class="verbatim-p"><em>3. Tele2 Sverige AB és Watson ügy (2016)</em></p>
+            <ul class="verbatim-ul">
+              <li><strong>Tárgy:</strong> Elektronikus hírközlési adatok megőrzése (Data Retention).</li>
+              <li><strong>Döntés:</strong> Az EUB (a korábbi Digital Rights Ireland ítéletet megerősítve) kimondta, hogy az EU-s joggal ellentétes az a nemzeti szabályozás, amely <strong>általános és válogatás nélküli (blanket) adatmegőrzési</strong> kötelezettséget ír elő a telekommunikációs szolgáltatók számára (pl. mindenki híváslistájának és helyadatának tárolása).</li>
+              <li><strong>Hatása:</strong> Az ilyen adatmegőrzés csak célzottan, súlyos bűncselekmények felderítésére és szigorú feltételek mellett engedélyezhető.</li>
+            </ul>
+
+            <p class="verbatim-p"><em>4. Weltimmo ügy (2015)</em></p>
+            <ul class="verbatim-ul">
+              <li><strong>Tárgy:</strong> Az adatvédelmi hatóságok joghatósága ("letelepedés").</li>
+              <li><strong>Döntés:</strong> Az EUB egy magyar ügy (NAIH vs. szlovák cég) kapcsán tisztázta a <strong>„letelepedés”</strong> fogalmát. Kimondta, hogy egy tagállam (pl. Magyarország) adatvédelmi hatósága akkor is eljárhat egy másik tagállamban (pl. Szlovákia) bejegyzett cég ellen, ha az a magyar piacra irányuló szolgáltatást nyújt (pl. magyar nyelvű weboldal).</li>
+              <li><strong>Hatása:</strong> Megerősítette a nemzeti hatóságok jogkörét, hogy fellépjenek a területükön tevékenykedő, de jogilag máshol bejegyzett cégekkel szemben.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>A 4 EUB ítélet 1-1 mondatban vizsgára</h3>
+            <ul>
+              <li><strong>Schrems I–II:</strong> USA felé nincs szabad adatátvitel, mert tömeges megfigyelés folyik ott.</li>
+              <li><strong>Google Spain:</strong> A keresőből is töröltethető az elavult/sértő találat („elfelejtés”).</li>
+              <li><strong>Tele2 &amp; Watson:</strong> Tilos mindenki hívás- és helyadatát válogatás nélkül tárolni.</li>
+              <li><strong>Weltimmo:</strong> Külföldi cég is büntethető itthon, ha magyar nyelvű oldallal ide céloz.</li>
+            </ul>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>EUB mérföldkő-ítéletek vizualizálója</strong>
+                <small>Kattints a 4 jogesetre az ítélet és hatásának megtekintéséhez!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p6-s3-case="schrems">1. Schrems I &amp; II</button>
+                <button class="btn-chip" data-p6-s3-case="google">2. Google Spain</button>
+                <button class="btn-chip" data-p6-s3-case="tele2">3. Tele2 &amp; Watson</button>
+                <button class="btn-chip" data-p6-s3-case="weltimmo">4. Weltimmo</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-p6-s3" width="600" height="310"></canvas>
+            </div>
+            <div class="telemetry-bar" id="p6-s3-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P6 SEC 4: ADATVÉDELEM ÉS ETIKA -->
+    <section id="p6-sec-4" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (4. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">4. Az adatvédelem és az etika összefüggései</h2>
+            <p class="verbatim-p"><u><strong>Az adatvédelem és az etika összefüggései</strong></u></p>
+            <p class="verbatim-p">
+              Az adatvédelem és az etika között erős, de nem teljesen egybevágó kapcsolat van. Mindkettő az információs társadalom felelős működését célozza, de más fókusszal.
+            </p>
+            <ul class="verbatim-ul">
+              <li><strong>Az Adatvédelem (Jogi keret):</strong> A GDPR és a kapcsolódó törvények alkotják. Elsősorban azt szabályozza, hogy <strong>hogyan</strong> (milyen jogalappal, milyen technikai és szervezési intézkedésekkel) lehet személyes adatokat kezelni. A jog betartatandó minimumokat határoz meg.</li>
+              <li><strong>Az Adatetika (Erkölcsi keret):</strong> Az etika azt a kérdést teszi fel, hogy egy adott adatkezelés – még ha jogszerű is – <strong>helyes-e</strong> (tisztességes, méltányos, nem ártalmas-e). Az etika a "szürke zónákban" ad iránymutatást.</li>
+            </ul>
+
+            <p class="verbatim-p">A kapcsolatukat a következő pontok írják le:</p>
+            <p class="verbatim-p"><strong>1. Ahol a Jog és Etika Egybeesik (Azonos Elvek)</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Magánélet védelme:</strong> Az etika elismeri a magánszféra és az emberi méltóság értékét, a GDPR pedig jogi védelmet ad neki.</li>
+              <li><strong>Beleegyezés és önrendelkezés:</strong> Az információs önrendelkezés etikai elvéből lett a GDPR hozzájárulásról szóló jogi keretrendszere.</li>
+              <li><strong>Átláthatóság és tisztesség:</strong> Ezek etikai alapelvek, amelyeket a GDPR jogilag kötelezővé tett.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>2. Ahol az Etika Túlmutat a Jogon (A "Szürke Zóna")</strong></p>
+            <p class="verbatim-p">A tétel későbbi pontjai (Big Data, IoT) rávilágítanak, hogy az etika ott válik a legfontosabbá, ahol a jogi keretek (mint a GDPR) már <strong>elégtelenek:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>A "Beleegyezés" kudarca:</strong> Az IoT és a Big Data korában az etika felismeri, hogy a "kattints ide a hozzájáruláshoz" jogi modellje gyakran értelmetlen. Etikai kérdés, hogy szabad-e olyan rendszert építeni (pl. okosváros), ahol az egyénnek <em>gyakorlatilag nincs választása</em> az adatgyűjtésről, még ha jogilag "hozzá is járult".</li>
+              <li><strong>Algoritmikus torzítás (Bias) és méltányosság:</strong> Egy Big Data algoritmus lehet <strong>teljesen GDPR-kompatibilis, de etikátlan</strong>, ha az eredményei (pl. kit vesznek fel egy állásra, ki kap hitelt) rendszerszinten diszkriminálnak egy csoportot (pl. nem, kor vagy lakóhely alapján). Az etika a méltányos (fair) kimenetelt vizsgálja, nem csak a jogszerű adatkezelést.</li>
+              <li><strong>Manipuláció és befolyásolás:</strong> Az etika foglalkozik azzal, hogy a Big Data elemzésekkel (pl. profilalkotás) meddig szabad elmenni a felhasználók viselkedésének befolyásolásában (pl. politikai vagy vásárlási döntések), még akkor is, ha a jogi kereteket (pl. tájékoztatás) betartották.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Jog = minimum, Etika = „szabad-e, még ha legális is?”</h3>
+            <p>
+              A jog megmondja a <strong>kötelező minimumot</strong> (van-e jogalap, pipált-e a felhasználó). Az <strong>etika</strong> viszont ott kezdődik, ahol a jog már nem véd eléggé: hiába jogszerű egy algoritmus vagy egy okosvárosi szenzor, attól még lehet diszkriminatív vagy manipulatív!
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Jog (GDPR) vs. Etika („Szürke Zóna”) térkép</strong>
+                <small>Nézd meg, melyik eset esik az egybeeső zónába és melyik a szürke zónába!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p6-s4-zone="overlap">Egybeesés</button>
+                <button class="btn-chip" data-p6-s4-zone="choice">Okosváros / beleegyezés</button>
+                <button class="btn-chip" data-p6-s4-zone="bias">Algoritmikus torzítás</button>
+                <button class="btn-chip" data-p6-s4-zone="manip">Manipuláció</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-p6-s4" width="600" height="310"></canvas>
+            </div>
+            <div class="telemetry-bar" id="p6-s4-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P6 SEC 5: BIG DATA ETIKAI ÉS JOGI KÉRDÉSEK -->
+    <section id="p6-sec-5" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (5. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">5. Big Data: etikai és jogi kérdések</h2>
+            <p class="verbatim-p"><u><strong>Big Data: etikai és jogi kérdések</strong></u></p>
+            <p class="verbatim-p">
+              A Big Data használata – az adatok tömeges gyűjtése, elemzése és új célokra (pl. mesterséges intelligencia tanítása) való felhasználása – alapvető feszültségben áll az európai adatvédelmi jog (GDPR) alapelveivel.
+            </p>
+
+            <p class="verbatim-p"><strong>1. Etikai Kérdések (A "Szürke Zóna")</strong></p>
+            <p class="verbatim-p">
+              Az etikai problémák ott kezdődnek, ahol egy adatkezelés (pl. MI-döntés) <strong>már káros vagy méltánytalan</strong>, még akkor is, ha a jogi (GDPR) kereteket látszólag betartja.
+            </p>
+            <ul class="verbatim-ul">
+              <li><strong>Algoritmusos Torzítás (Bias):</strong> A Big Data (múltbeli adatok) tele van társadalmi előítéletekkel. Az MI, amit ezen tanítanak, megtanulja és felerősíti a diszkriminációt (pl. nem, etnikum alapján) – ez etikátlan, még ha az adatkezelés maga jogszerű is volt.</li>
+              <li><strong>"Fekete Doboz" Probléma:</strong> Sok komplex MI döntése (pl. hitelbírálat elutasítása) <strong>megmagyarázhatatlan</strong> (átláthatatlan). Etikátlan emberi sorsokról dönteni olyan algoritmusokkal, amelyek működését maguk az alkotók sem értik.</li>
+              <li><strong>A Hozzájárulás Illúziója:</strong> A felhasználók anélkül kattintanak az "Elfogadom" gombra, hogy értenék a mögötte lévő komplex profilalkotást. Etikai kérdés, hogy ez a "hozzájárulás" érvényes-e, vagy csupán <strong>digitális manipuláció.</strong></li>
+            </ul>
+
+            <p class="verbatim-p"><strong>2. Jogi Kérdések (Konfliktus a GDPR alapelveivel)</strong></p>
+            <p class="verbatim-p">A Big Data gyakorlata közvetlenül szembemegy a GDPR alapelveivel.</p>
+            <ul class="verbatim-ul">
+              <li><strong>Célhoz kötöttség vs. Adatbányászat:</strong> A GDPR előre meghatározott célt követel meg az adatgyűjtés <em>előtt</em>. A Big Data lényege ezzel szemben az adatbányászat: adatok gyűjtése <em>előre nem látott</em>, jövőbeli mintázatok reményében. Ez sérti az elvet.</li>
+              <li><strong>Adatminimalizálás vs. "Mindent gyűjtünk":</strong> A GDPR <strong>csak a szükséges</strong> adatok gyűjtését engedi. A Big Data logikája ennek ellenkezője ("minden adat hasznos lehet később"), ami sérti az adatmaximalizálás tilalmát.</li>
+              <li><strong>Jogalap és Profilalkotás:</strong> Mivel a jövőbeli célokra lehetetlen <em>hozzájárulást</em> kérni, a cégek a "Jogos Érdek" jogalapját próbálják kiterjeszteni. Kérdéses, hogy a cég profitérdeke felülírhatja-e az érintett alapjogait. A GDPR ezen felül <strong>eleve tiltja</strong> a legtöbb, joghatással járó (pl. hitelbírálat) kizárólag automatizált döntést.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Miért feszül egymásnak a Big Data és a GDPR?</h3>
+            <p>
+              A Big Data alapötlete: <em>„gyűjtsünk be minél több adatot előre, hátha később találunk benne mintázatot”</em>. Ezzel szemben a GDPR pontosan ennek az ellentétét írja elő: <strong>előre rögzített cél</strong> és <strong>adatminimalizálás</strong>. Etikai fronton pedig ott a torzított múltbeli adat, a megmagyarázhatatlan „Fekete Doboz” MI és az átláthatatlan „Elfogadom” gomb.
+            </p>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Big Data vs. GDPR feszültség-szimulátor</strong>
+                <small>Válassz egy konfliktust a jogi és etikai hatások megjelenítéséhez!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p6-s5-issue="purpose">Célhoz kötöttség</button>
+                <button class="btn-chip" data-p6-s5-issue="minimize">Minimalizálás</button>
+                <button class="btn-chip" data-p6-s5-issue="profiling">Profilalkotás</button>
+                <button class="btn-chip" data-p6-s5-issue="bias">Bias &amp; Fekete doboz</button>
+                <button class="btn-chip" data-p6-s5-issue="illusion">Hozzájárulás illúziója</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-p6-s5" width="600" height="310"></canvas>
+            </div>
+            <div class="telemetry-bar" id="p6-s5-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P6 SEC 6: IOT ETIKAI ÉS JOGI KÉRDÉSEK -->
+    <section id="p6-sec-6" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (6. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">6. IoT: etikai és jogi kérdések</h2>
+            <p class="verbatim-p"><u><strong>IoT: etikai és jogi kérdések</strong></u></p>
+
+            <p class="verbatim-p"><strong>1. Etikai Kérdések</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Állandó megfigyelés:</strong> Az IoT-eszközök (okosórák, kamerák, hangszórók) az otthonunk legintimebb tereit is folyamatosan megfigyelik. Etikai kérdés, hogy a kényelem (pl. hangvezérlés) megéri-e a magánszféra teljes felszámolását, ahol minden szavunkat és cselekedetünket rögzíthetik.</li>
+              <li><strong>Manipuláció és Profilalkotás:</strong> Az eszközök által gyűjtött viselkedési és egészségügyi adatok (pl. alvási ciklus, pulzus, étkezési szokások) alapján a cégek (pl. biztosítók, hirdetők) etikátlanul befolyásolhatják a döntéseinket vagy diszkriminálhatnak minket (pl. magasabb biztosítási díjjal).</li>
+              <li><strong>Autonómia elvesztése:</strong> Etikai kérdés, hogy a megvásárolt eszközeink (pl. okosautó, termosztát) felett valójában már nem mi rendelkezünk. A gyártó távolról frissítheti, módosíthatja a funkcióit, vagy akár le is tilthatja azt ("kill switch"), ha nem fogadjuk el az új adatkezelési szabályzatát.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>2. Jogi Kérdések (GDPR)</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Tájékoztatás és Hozzájárulás (Jogi Alap):</strong> A GDPR megköveteli az előzetes, tájékozott hozzájárulást. Ez jogilag szinte <strong>kivitelezhetetlen</strong> egy kijelző nélküli eszköznél (pl. okos villanykörte vagy cipő). A felhasználó nem kap érvényes tájékoztatást arról, hová és miért küldik az adatait.</li>
+              <li><strong>Adatminimalizálás (Alapelv megsértése):</strong> A GDPR tiltja a felesleges adatgyűjtést. Az IoT-eszközök gyakran megsértik ezt az elvet, mert a fő funkciójukhoz (pl. világítás) nem szükséges adatokat (pl. tartózkodási hely, használati szokások) is gyűjtenek elemzési vagy marketing célokra.</li>
+              <li><strong>Adatbiztonság (Beépített védelem):</strong> A GDPR megköveteli a beépített adatbiztonságot. Az IoT-eszközök hírhedten <strong>sebezhetőek</strong> (gyári jelszavak, frissítések hiánya). Egy feltört okoseszköz (pl. bébifigyelő) súlyos adatvédelmi incidensnek minősül, amiért az adatkezelő (gyártó) jogilag felelős.</li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Hogyan jegyezd meg az IoT 3 etikai + 3 jogi problémáját?</h3>
+            <ul>
+              <li><strong>Etikai 3-as:</strong> Állandó otthoni megfigyelés • Biztosítói/hirdetői diszkrimináció • Gyártói „kill switch” (nincs tulajdonosi autonómia).</li>
+              <li><strong>Jogi (GDPR) 3-as:</strong> Nincs kijelző → nincs tájékoztatás • Felesleges hely-/használati adat → sérti a minimalizálást • Gyári jelszavak, feltört bébifigyelő → beépített adatbiztonság hiánya.</li>
+            </ul>
+          </div>
+
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Okosotthon / IoT etikai és GDPR kockázat-szimulátor</strong>
+                <small>Válassz egy okoseszközt a jogi és etikai kockázatok megtekintéséhez!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p6-s6-dev="bulb">Okosizzó</button>
+                <button class="btn-chip" data-p6-s6-dev="watch">Okosóra</button>
+                <button class="btn-chip" data-p6-s6-dev="speaker">Hangszóró</button>
+                <button class="btn-chip" data-p6-s6-dev="killswitch">Kill Switch</button>
+                <button class="btn-chip" data-p6-s6-dev="babycam">Feltört bébifigyelő</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-p6-s6" width="600" height="310"></canvas>
+            </div>
+            <div class="telemetry-bar" id="p6-s6-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
   <!-- Sync / Token / JSON Modal -->
   <div id="sync-modal" class="modal-backdrop" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
@@ -4810,6 +5273,6 @@
     <span id="footer-text">5. Tétel – Többváltozós optimalizálás • Szó szerinti szöveg + magyarázó labor</span>
   </footer>
 
-  <script type="module" src="js/app.js?v=9"></script>
+  <script type="module" src="js/app.js?v=10"></script>
 </body>
 </html>

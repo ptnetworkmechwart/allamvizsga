@@ -1,4 +1,4 @@
-import { initTheoremEditor } from './editor.js?v=9';
+import { initTheoremEditor } from './editor.js?v=10';
 import { initSection1 } from './sections/sec1-unconstrained.js';
 import { initSection2 } from './sections/sec2-lagrange.js';
 import { initSection3 } from './sections/sec3-gradient.js';
@@ -59,6 +59,13 @@ import { initP5Section4 } from './p5-sections/p5-sec4-rights.js?v=8';
 import { initP5Section5 } from './p5-sections/p5-sec5-incident.js?v=8';
 import { initP5Section6 } from './p5-sections/p5-sec6-eprivacy.js?v=8';
 
+import { initP6Section1 } from './p6-sections/p6-sec1-codes.js?v=10';
+import { initP6Section2 } from './p6-sections/p6-sec2-foia.js?v=10';
+import { initP6Section3 } from './p6-sections/p6-sec3-cjeu.js?v=10';
+import { initP6Section4 } from './p6-sections/p6-sec4-ethics.js?v=10';
+import { initP6Section5 } from './p6-sections/p6-sec5-bigdata.js?v=10';
+import { initP6Section6 } from './p6-sections/p6-sec6-iot.js?v=10';
+
 const sections = [
   { id: 't1-sec-1', tetel: 't1', ctrl: initT1Section1() },
   { id: 't1-sec-2', tetel: 't1', ctrl: initT1Section2() },
@@ -112,12 +119,18 @@ const sections = [
   { id: 'p5-sec-3', tetel: 'p5', ctrl: initP5Section3() },
   { id: 'p5-sec-4', tetel: 'p5', ctrl: initP5Section4() },
   { id: 'p5-sec-5', tetel: 'p5', ctrl: initP5Section5() },
-  { id: 'p5-sec-6', tetel: 'p5', ctrl: initP5Section6() }
+  { id: 'p5-sec-6', tetel: 'p5', ctrl: initP5Section6() },
+  { id: 'p6-sec-1', tetel: 'p6', ctrl: initP6Section1() },
+  { id: 'p6-sec-2', tetel: 'p6', ctrl: initP6Section2() },
+  { id: 'p6-sec-3', tetel: 'p6', ctrl: initP6Section3() },
+  { id: 'p6-sec-4', tetel: 'p6', ctrl: initP6Section4() },
+  { id: 'p6-sec-5', tetel: 'p6', ctrl: initP6Section5() },
+  { id: 'p6-sec-6', tetel: 'p6', ctrl: initP6Section6() }
 ];
 
 sections.forEach((s) => s.ctrl.draw(0));
 
-const ALL_TETELS = ['t1', 't2', 't3', 't4', 't5', 't6', 'p5'];
+const ALL_TETELS = ['t1', 't2', 't3', 't4', 't5', 't6', 'p5', 'p6'];
 const savedTetel = localStorage.getItem('active_tetel_v1');
 let activeTetel = ALL_TETELS.includes(savedTetel) ? savedTetel : 't1';
 
@@ -193,6 +206,11 @@ const meta = {
     badge: '5. TÉTEL',
     title: 'Adatvédelem, GDPR alapelvek, érintetti jogok, incidenskezelés & ePrivacy',
     footer: '5. Tétel – Adatvédelem és GDPR • Szó szerinti szöveg + magyarázó labor'
+  },
+  p6: {
+    badge: '6. TÉTEL',
+    title: 'Etikai kódexek, információszabadság, EUB esetjog, etika, Big Data & IoT',
+    footer: '6. Tétel – Adatetika, információszabadság, Big Data & IoT • Szó szerinti szöveg + magyarázó labor'
   }
 };
 
@@ -207,8 +225,9 @@ function switchTetel(nextTetel, scrollReset = true) {
   }
 
   brandBadge.textContent = meta[activeTetel].badge;
-  brandBadge.classList.toggle('badge-red', activeTetel === 'p5');
-  document.body.classList.toggle('is-red-tetel', activeTetel === 'p5');
+  const isRed = activeTetel === 'p5' || activeTetel === 'p6';
+  brandBadge.classList.toggle('badge-red', isRed);
+  document.body.classList.toggle('is-red-tetel', isRed);
   brandTitle.textContent = meta[activeTetel].title;
   footerText.textContent = meta[activeTetel].footer;
 

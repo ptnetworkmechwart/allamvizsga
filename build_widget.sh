@@ -8,7 +8,7 @@ RES_DIR="$APP_DIR/Contents/Resources"
 WEB_DIR="$RES_DIR/web"
 
 rm -rf "$APP_DIR"
-mkdir -p "$MACOS_DIR" "$WEB_DIR/js/t1-sections" "$WEB_DIR/js/t2-sections" "$WEB_DIR/js/t3-sections" "$WEB_DIR/js/t4-sections" "$WEB_DIR/js/sections" "$WEB_DIR/js/t6-sections" "$WEB_DIR/js/p5-sections"
+mkdir -p "$MACOS_DIR" "$WEB_DIR/js/t1-sections" "$WEB_DIR/js/t2-sections" "$WEB_DIR/js/t3-sections" "$WEB_DIR/js/t4-sections" "$WEB_DIR/js/sections" "$WEB_DIR/js/t6-sections" "$WEB_DIR/js/p5-sections" "$WEB_DIR/js/p6-sections"
 
 cp "$ROOT_DIR/desktop-widget/Info.plist" "$APP_DIR/Contents/Info.plist"
 cp "$ROOT_DIR/index.html" "$WEB_DIR/index.html"
@@ -22,6 +22,7 @@ cp "$ROOT_DIR/js/t4-sections/"*.js "$WEB_DIR/js/t4-sections/"
 cp "$ROOT_DIR/js/sections/"*.js "$WEB_DIR/js/sections/"
 cp "$ROOT_DIR/js/t6-sections/"*.js "$WEB_DIR/js/t6-sections/"
 cp "$ROOT_DIR/js/p5-sections/"*.js "$WEB_DIR/js/p5-sections/"
+cp "$ROOT_DIR/js/p6-sections/"*.js "$WEB_DIR/js/p6-sections/"
 
 SDK_PATH="/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"
 if [ ! -d "$SDK_PATH" ]; then

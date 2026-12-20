@@ -7,7 +7,8 @@ const STORAGE_KEYS = {
   t4: 'tetel4_verbatim_edits_v1',
   t5: 'tetel5_verbatim_edits_v1',
   t6: 'tetel6_verbatim_edits_v1',
-  p5: 'tetel5_gyakorlati_verbatim_edits_v1'
+  p5: 'tetel5_gyakorlati_verbatim_edits_v1',
+  p6: 'tetel6_gyakorlati_verbatim_edits_v1'
 };
 
 const SYNC_META_KEY = 'tetel_sync_meta_v1';
@@ -159,7 +160,7 @@ export function initTheoremEditor() {
   }
 
   // Initialize sections across all theorems
-  for (const tetel of ['t1', 't2', 't3', 't4', 't5', 't6', 'p5']) {
+  for (const tetel of ['t1', 't2', 't3', 't4', 't5', 't6', 'p5', 'p6']) {
     const mainEl = document.getElementById(`main-${tetel}`);
     if (!mainEl) continue;
     const saved = loadSavedMap(tetel);
@@ -204,9 +205,9 @@ export function initTheoremEditor() {
 
   updateStatusText();
 
-  // Apply an imported/remote bundle { updatedAt, t1..t6, p5 }
+  // Apply an imported/remote bundle { updatedAt, t1..t6, p5, p6 }
   function applyBundle(bundle, syncTimestamp = null) {
-    for (const tetel of ['t1', 't2', 't3', 't4', 't5', 't6', 'p5']) {
+    for (const tetel of ['t1', 't2', 't3', 't4', 't5', 't6', 'p5', 'p6']) {
       const map = (bundle && bundle[tetel]) || {};
       for (const [id, info] of contentEls.entries()) {
         if (info.tetel !== tetel) continue;
@@ -232,7 +233,8 @@ export function initTheoremEditor() {
       t4: collectDiffsForTetel('t4'),
       t5: collectDiffsForTetel('t5'),
       t6: collectDiffsForTetel('t6'),
-      p5: collectDiffsForTetel('p5')
+      p5: collectDiffsForTetel('p5'),
+      p6: collectDiffsForTetel('p6')
     };
   }
 
@@ -546,6 +548,7 @@ export function initTheoremEditor() {
 
   function tetelLabel(t) {
     if (t === 'p5') return '5. Tétel';
+    if (t === 'p6') return '6. Tétel';
     return `${t.slice(1)}. Tétel`;
   }
 
@@ -606,7 +609,7 @@ ${parts.join('\n<hr style="border:0;border-top:1px solid #e5e7eb;margin:24px 0;"
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    const num = activeTetel === 'p5' ? '5-gyak' : activeTetel.slice(1);
+    const num = (activeTetel === 'p5' || activeTetel === 'p6') ? `${activeTetel.slice(1)}-gyak` : activeTetel.slice(1);
     a.download = `${num}-tetel-szerkesztett.html`;
     a.click();
     URL.revokeObjectURL(url);

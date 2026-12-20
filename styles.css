@@ -195,29 +195,36 @@ body.is-red-tetel #progress-fill {
   background: #dc2626;
 }
 
-body.is-red-tetel #toc-p5 .toc-pill.active {
+body.is-red-tetel #toc-p5 .toc-pill.active,
+body.is-red-tetel #toc-p6 .toc-pill.active {
   background: rgba(220, 38, 38, 0.1);
   color: #dc2626;
   border-color: #dc2626;
 }
 
-[data-theme="dark"] body.is-red-tetel #toc-p5 .toc-pill.active {
+[data-theme="dark"] body.is-red-tetel #toc-p5 .toc-pill.active,
+[data-theme="dark"] body.is-red-tetel #toc-p6 .toc-pill.active {
   background: rgba(239, 68, 68, 0.18);
   color: #f87171;
   border-color: #ef4444;
 }
 
 #main-p5 .sec-heading,
-#main-p5 .eyebrow {
+#main-p5 .eyebrow,
+#main-p6 .sec-heading,
+#main-p6 .eyebrow {
   color: #dc2626;
 }
 
 [data-theme="dark"] #main-p5 .sec-heading,
-[data-theme="dark"] #main-p5 .eyebrow {
+[data-theme="dark"] #main-p5 .eyebrow,
+[data-theme="dark"] #main-p6 .sec-heading,
+[data-theme="dark"] #main-p6 .eyebrow {
   color: #f87171;
 }
 
-#main-p5 .thesis-divider {
+#main-p5 .thesis-divider,
+#main-p6 .thesis-divider {
   background: #dc2626;
 }
 
