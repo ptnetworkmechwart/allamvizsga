@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1–6. + 5–6. Tétel – Biztonság, Adatvédelem, Etika, Gépi tanulás &amp; Optimalizálás</title>
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <title>1–6. + 1–3, 5–6. Tétel – Biztonság, Felhő, Adatvizualizáció, Adatvédelem &amp; Optimalizálás</title>
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
   <header class="topbar">
@@ -25,6 +25,11 @@
           <button class="tetel-btn" data-tetel="t4">4. Tétel</button>
           <button class="tetel-btn active" data-tetel="t5">5. Tétel</button>
           <button class="tetel-btn" data-tetel="t6">6. Tétel</button>
+        </div>
+        <div class="segmented" role="group" aria-label="Gyakorlati tételek választása">
+          <button class="tetel-btn tetel-btn-red" data-tetel="p1" title="Felhőinfrastruktúra, IaaS/PaaS/SaaS, költségek &amp; mérőszámok">1. Tétel</button>
+          <button class="tetel-btn tetel-btn-red" data-tetel="p2" title="Felhőmegvalósítás, virtualizáció, FinOps, DR/Backup, felügyelet &amp; biztonság">2. Tétel</button>
+          <button class="tetel-btn tetel-btn-red" data-tetel="p3" title="Adatvizualizáció alapjai, érzékelés, diagramtípusok, gráfok &amp; színek">3. Tétel</button>
           <button class="tetel-btn tetel-btn-red" data-tetel="p5" title="Adatvédelem és GDPR">5. Tétel</button>
           <button class="tetel-btn tetel-btn-red" data-tetel="p6" title="Etikai kódexek, Információszabadság, EUB, Big Data &amp; IoT">6. Tétel</button>
         </div>
@@ -106,6 +111,34 @@
       <a href="#t6-sec-7" class="toc-pill" data-sec="t6-sec-7">7. LDA &amp; QDA</a>
       <a href="#t6-sec-8" class="toc-pill" data-sec="t6-sec-8">8. Legközelebbi társ (k-NN)</a>
       <a href="#t6-sec-9" class="toc-pill" data-sec="t6-sec-9">9. Többdimenziós skálázás</a>
+    </nav>
+    <nav id="toc-p1" class="toc-bar" aria-label="1. Tétel (Gyakorlati) fejezetei" hidden>
+      <a href="#p1-intro" class="toc-pill active" data-sec="p1-intro">Bevezető</a>
+      <a href="#p1-sec-1" class="toc-pill" data-sec="p1-sec-1">1. Felhőinfrastruktúra</a>
+      <a href="#p1-sec-2" class="toc-pill" data-sec="p1-sec-2">2. IaaS / PaaS / SaaS</a>
+      <a href="#p1-sec-3" class="toc-pill" data-sec="p1-sec-3">3. Felhőtípusok</a>
+      <a href="#p1-sec-4" class="toc-pill" data-sec="p1-sec-4">4. RAS (Megbízhatóság/Skála)</a>
+      <a href="#p1-sec-5" class="toc-pill" data-sec="p1-sec-5">5. Felhős költségek</a>
+      <a href="#p1-sec-6" class="toc-pill" data-sec="p1-sec-6">6. Mérőszámok (MTBF/SLA)</a>
+    </nav>
+    <nav id="toc-p2" class="toc-bar" aria-label="2. Tétel (Gyakorlati) fejezetei" hidden>
+      <a href="#p2-intro" class="toc-pill active" data-sec="p2-intro">Bevezető</a>
+      <a href="#p2-sec-1" class="toc-pill" data-sec="p2-sec-1">1. Felhőmegvalósítások</a>
+      <a href="#p2-sec-2" class="toc-pill" data-sec="p2-sec-2">2. Virtuális környezet</a>
+      <a href="#p2-sec-3" class="toc-pill" data-sec="p2-sec-3">3. Költségkezelés (FinOps)</a>
+      <a href="#p2-sec-4" class="toc-pill" data-sec="p2-sec-4">4. Kockázatok &amp; DR</a>
+      <a href="#p2-sec-5" class="toc-pill" data-sec="p2-sec-5">5. Backup &amp; 3-2-1 szabály</a>
+      <a href="#p2-sec-6" class="toc-pill" data-sec="p2-sec-6">6. Felügyelet &amp; Biztonság</a>
+    </nav>
+    <nav id="toc-p3" class="toc-bar" aria-label="3. Tétel (Gyakorlati) fejezetei" hidden>
+      <a href="#p3-intro" class="toc-pill active" data-sec="p3-intro">Bevezető</a>
+      <a href="#p3-sec-1" class="toc-pill" data-sec="p3-sec-1">1. Fogalmak, Történet, Érzékelés</a>
+      <a href="#p3-sec-2" class="toc-pill" data-sec="p3-sec-2">2. Absztrakció &amp; Előkészítés</a>
+      <a href="#p3-sec-3" class="toc-pill" data-sec="p3-sec-3">3. Feladatok &amp; Tervezés</a>
+      <a href="#p3-sec-4" class="toc-pill" data-sec="p3-sec-4">4. Kategorikus &amp; Numerikus</a>
+      <a href="#p3-sec-5" class="toc-pill" data-sec="p3-sec-5">5. Ordinális, Idő &amp; Geográfiai</a>
+      <a href="#p3-sec-6" class="toc-pill" data-sec="p3-sec-6">6. Fák, Gráfok, Hálózatok</a>
+      <a href="#p3-sec-7" class="toc-pill" data-sec="p3-sec-7">7. Interakció, Animáció &amp; Színek</a>
     </nav>
     <nav id="toc-p5" class="toc-bar" aria-label="5. Tétel (Gyakorlati) fejezetei" hidden>
       <a href="#p5-intro" class="toc-pill active" data-sec="p5-intro">Bevezető</a>
@@ -5236,6 +5269,1842 @@
     </section>
   </main>
 
+  <main id="main-p1" class="container" hidden>
+    <!-- P1 INTRO -->
+    <section id="p1-intro" class="hero-card section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1/7. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <p class="eyebrow">Az adattudomány gyakorlati hátteréhez kapcsolódó alapismeretek:</p>
+            <h1 class="thesis-title">
+              1. TÉTEL: A felhőinfrastruktúra leírása; Az IaaS, PaaS és SaaS megkülönböztetése; Felhőalapú számítástechnika típusai közötti különbségek bemutatása (nyilvános, privát, helyhez kötött, hibrid); A felhőkörnyezet megbízhatóságának, rendelkezésre állásának, skálázhatóságának ismertetése; A felhős alkalmazások és rendszerek költségeinek bemutatása, elemzése; A felhős környezetben a rendelkezésre állási mérőszámok ismertetése;
+            </h1>
+            <hr class="thesis-divider" />
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Áttekintés &amp; felépítés</div>
+          <div class="explain-box">
+            <h3>Miről szól a gyakorlati 1. tétel?</h3>
+            <p>
+              A <strong>felhőalapú számítástechnika teljes alapismeretét</strong> fedi le: miből áll a felhőinfrastruktúra (NIST 5 jellemző, Compute/Storage/Networking), mi a különbség az <strong>IaaS / PaaS / SaaS</strong> és a felhőtípusok között, hogyan működik a megbízhatóság/skálázhatóság, hogyan alakulnak a költségek (CAPEX → OPEX, TCO/ROI, FinOps), és hogyan számoljuk a rendelkezésre állást (MTBF, MTTR, SLA, RTO/RPO).
+            </p>
+            <div class="roadmap-grid">
+              <div class="roadmap-item"><strong>1.</strong> Felhőinfrastruktúra &amp; NIST</div>
+              <div class="roadmap-item"><strong>2.</strong> IaaS, PaaS és SaaS</div>
+              <div class="roadmap-item"><strong>3.</strong> Nyilvános, Privát, On-Prem, Hibrid</div>
+              <div class="roadmap-item"><strong>4.</strong> Megbízhatóság, Elérhetőség, Skálázás</div>
+              <div class="roadmap-item"><strong>5.</strong> Felhős költségek &amp; FinOps</div>
+              <div class="roadmap-item"><strong>6.</strong> Mérőszámok (MTBF/MTTR/SLA/DR)</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P1 SEC 1 -->
+    <section id="p1-sec-1" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">1. A felhőinfrastruktúra leírása</h2>
+            <p class="verbatim-p">
+              <u><strong>A felhőinfrastruktúra</strong></u> egy olyan informatikai környezetet jelent, amelyben a számítási erőforrásokat és szolgáltatásokat a felhasználók interneten keresztül érhetik el, igény szerint és skálázható módon.
+            </p>
+            <p class="verbatim-p">
+              Kiemelt jellemzői (NIST alapján): * Igény szerinti önkiszolgálás (On-demand self-service); * Széles hálózati elérés (Broad network access); * Erőforrás-készletezés (Resource pooling); * Gyors rugalmasság (Rapid elasticity); * Mért szolgáltatás (Measured service)
+            </p>
+            <p class="verbatim-p">Alapvető elemek</p>
+            <p class="verbatim-p"><strong>1. Számítási erőforrások (Compute Resources):</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Virtuális gépek (VMs):</strong> Ezek olyan szoftverek, amelyek a fizikai gépek (szerverek) erőforrásait virtualizálják, lehetővé téve több operációs rendszer és alkalmazás futtatását egyetlen fizikai gépen.</li>
+              <li><strong>Konténerizáció (Containers):</strong> Könnyű, elszigetelt környezetek az alkalmazások futtatásához (pl. Docker, Kubernetes). Kisebb erőforrásokat igényelnek, mivel a gazdagép operációs rendszerének magját használják.</li>
+              <li><strong>Szerver nélküli számítástechnika (Serverless/Functions):</strong> A legmagasabb absztrakciós szint, ahol a fejlesztő csak a kódot biztosítja, a felhőszolgáltató pedig kezeli az összes mögöttes infrastruktúrát és skálázást.</li>
+            </ul>
+            <p class="verbatim-p"><strong>2. Tárolási megoldások (Storage Solutions):</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Blokktárolás (Block Storage):</strong> Alkalmas adatbázisok és egyéb magas teljesítményigényű alkalmazások számára; egy virtuális merevlemezhez hasonlóan viselkedik.</li>
+              <li><strong>Fájltárolás (File Storage):</strong> Közös fájlrendszer, amelyet több felhasználó és alkalmazás is elérhet (hálózati meghajtóhoz hasonló).</li>
+              <li><strong>Objektumtárolás (Object Storage):</strong> Nagy mennyiségű, struktúrálatlan adat (képek, videók, biztonsági mentések) tárolására szolgál, HTTP(S) protokollon keresztül érhető el.</li>
+            </ul>
+            <p class="verbatim-p"><strong>3. Hálózat (Networking):</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Virtuális Magánhálózat (VPC/Virtual Private Cloud):</strong> Egy logikailag elszigetelt szekció a nyilvános felhőn belül, ahol a felhasználó a saját hálózati topológiáját és IP-címzési sémáját definiálhatja.</li>
+              <li><strong>Terheléselosztók (Load Balancers):</strong> A bejövő forgalom egyenletes elosztása több szerver között a teljesítmény és a megbízhatóság növelése érdekében.</li>
+              <li><strong>Tűzfalak és biztonsági csoportok (Firewalls &amp; Security Groups):</strong> A hálózati forgalom szabályozása az erőforrások be- és kimeneténél a biztonság érdekében.</li>
+            </ul>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>3 építőkocka + NIST 5-ös</h3>
+            <p>
+              Minden felhő három alappillérből áll: <strong>Számítás</strong> (VM → Konténer → Serverless), <strong>Tárolás</strong> (Block, File, Object) és <strong>Hálózat</strong> (VPC, Load Balancer, Security Group). A <strong>NIST 5 jellemző</strong> pedig megkülönbözteti a valódi felhőt a sima bérelt szervertől!
+            </p>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Felhőinfrastruktúra réteg-böngésző</strong>
+                <small>Válts a Compute, Storage és Networking pillérek között!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p1-s1-layer="compute">Compute</button>
+                <button class="btn-chip" data-p1-s1-layer="storage">Storage</button>
+                <button class="btn-chip" data-p1-s1-layer="network">Networking</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p1-s1" width="600" height="300"></canvas></div>
+            <div class="telemetry-bar" id="p1-s1-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P1 SEC 2 -->
+    <section id="p1-sec-2" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (2–3. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">2. Az IaaS, PaaS és SaaS megkülönböztetése</h2>
+            <p class="verbatim-p"><u><strong>IaaS (Infrastructure as a Service)</strong></u></p>
+            <p class="verbatim-p">
+              Az IaaS egy olyan szolgáltatási modell, amely alapvető számítási erőforrásokat, például virtuális gépeket, tárolókapacitást és hálózati infrastruktúrát biztosít a felhasználók számára. Az ügyfelek bérelhetik ezeket az erőforrásokat a felhőszolgáltatóktól, és saját alkalmazásaikat, operációs rendszereiket és adatbázisaikat telepíthetik rájuk.
+            </p>
+            <p class="verbatim-p"><strong>Jellemzők:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Erőforrások:</strong> Virtuális gépek, tárhely, hálózat.</li>
+              <li><strong>Felhasználói irányítás:</strong> Teljes körű hozzáférés és irányítás az operációs rendszerek és az alkalmazások felett.</li>
+              <li><strong>Skálázhatóság:</strong> Dinamikusan növelhető vagy csökkenthető az erőforrások mennyisége.</li>
+            </ul>
+            <p class="verbatim-p"><strong>Felhasználási esetek:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Alkalmazásfejlesztés és tesztelés.</li>
+              <li>Weboldalak és webalkalmazások hosztolása.</li>
+              <li>Nagy adattárolási és adatfeldolgozási feladatok.</li>
+            </ul>
+            <p class="verbatim-p"><strong>IaaS: Bérelhető számítógép..</strong> (Pl. AWS EC2, Azure VMs).</p>
+
+            <p class="verbatim-p" style="margin-top:14px;"><u><strong>PaaS (Platform as a Service)</strong></u></p>
+            <p class="verbatim-p">
+              A PaaS egy olyan szolgáltatási modell, amely egy komplett fejlesztési és telepítési környezetet biztosít a felhasználók számára, beleértve az infrastruktúrát, a fejlesztői eszközöket, a köztes szoftvereket és az adatbázis-kezelő rendszereket. A felhasználók a platformot használva fejleszthetnek, tesztelhetnek és telepíthetnek alkalmazásokat anélkül, hogy a mögöttes infrastruktúrával kellene foglalkozniuk.
+            </p>
+            <p class="verbatim-p"><strong>Jellemzők:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Erőforrások:</strong> Fejlesztési platformok, köztes szoftverek, adatbázisok.</li>
+              <li><strong>Felhasználói irányítás:</strong> Az alkalmazások fejlesztésére és telepítésére koncentrálhatnak, miközben a szolgáltató kezeli az infrastruktúrát.</li>
+              <li><strong>Skálázhatóság:</strong> Automatikus skálázás az alkalmazások igényeinek megfelelően.</li>
+            </ul>
+            <p class="verbatim-p"><strong>Felhasználási esetek:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Web- és mobilalkalmazások fejlesztése.</li>
+              <li>API-k fejlesztése és telepítése.</li>
+              <li>Integrált fejlesztési környezetek (IDEs) használata.</li>
+            </ul>
+            <p class="verbatim-p"><strong>PaaS: Bérelhető fejlesztőkörnyezet.</strong> (Pl. AWS Elastic Beanstalk, Heroku).</p>
+
+            <p class="verbatim-p" style="margin-top:14px;"><u><strong>SaaS (Software as a Service)</strong></u></p>
+            <p class="verbatim-p">
+              A SaaS egy olyan szolgáltatási modell, amely kész alkalmazásokat biztosít a felhasználók számára, amelyek az interneten keresztül érhetők el. A felhasználók böngészőn keresztül használhatják az alkalmazásokat, anélkül, hogy telepíteniük kellene azokat a saját eszközeikre, vagy az alkalmazás mögöttes infrastruktúrájával kellene foglalkozniuk.
+            </p>
+            <p class="verbatim-p"><strong>Jellemzők:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Erőforrások:</strong> Kész alkalmazások.</li>
+              <li><strong>Felhasználói irányítás:</strong> Az alkalmazások használata és konfigurálása, az infrastruktúrát és a szoftver karbantartását a szolgáltató kezeli.</li>
+              <li><strong>Skálázhatóság:</strong> A szolgáltató által biztosított, a felhasználók igényeinek megfelelően.</li>
+            </ul>
+            <p class="verbatim-p"><strong>Felhasználási esetek:</strong></p>
+            <ul class="verbatim-ul">
+              <li>Vállalati e-mail és együttműködési eszközök.</li>
+              <li>Ügyfélkapcsolat-kezelő rendszerek (CRM).</li>
+              <li>Számlázási és pénzügyi szoftverek.</li>
+            </ul>
+            <p class="verbatim-p"><strong>SaaS: Kész szoftver szolgáltatásként.</strong> (Pl. Gmail, Office 365, Salesforce).</p>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>A 3 rövid jelszó, amivel sosem kevered össze</h3>
+            <ul>
+              <li><strong>IaaS:</strong> Bérelhető <em>számítógép</em> (AWS EC2, Azure VMs) – te telepíted az OS-t is.</li>
+              <li><strong>PaaS:</strong> Bérelhető <em>fejlesztőkörnyezet</em> (Heroku, Beanstalk) – csak a kódot adod.</li>
+              <li><strong>SaaS:</strong> Kész <em>szoftver</em> (Gmail, Office 365) – csak használod böngészőből.</li>
+            </ul>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>IaaS vs. PaaS vs. SaaS felelősségi rétegek</strong>
+                <small>Nézd meg, melyik modellnél mit kezel az ügyfél és mit a szolgáltató!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p1-s2-model="iaas">IaaS</button>
+                <button class="btn-chip" data-p1-s2-model="paas">PaaS</button>
+                <button class="btn-chip" data-p1-s2-model="saas">SaaS</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p1-s2" width="600" height="310"></canvas></div>
+            <div class="telemetry-bar" id="p1-s2-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P1 SEC 3 -->
+    <section id="p1-sec-3" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (3–4. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">3. Felhőalapú számítástechnika típusai közötti különbségek</h2>
+            <p class="verbatim-p">
+              <u><strong>A felhőalapú számítástechnika különböző típusai</strong></u> különböző igényeknek és használati eseteknek felelnek meg.
+            </p>
+            <p class="verbatim-p"><u><strong>Nyilvános felhő (Public Cloud)</strong></u></p>
+            <p class="verbatim-p">
+              A nyilvános felhő olyan felhőszolgáltatások összessége, amelyeket harmadik fél szolgáltatók biztosítanak, és az interneten keresztül bárki számára elérhetők. A szolgáltatók nagy méretű adatközpontokat üzemeltetnek, ahol több bérlő is megoszthatja ugyanazokat az erőforrásokat.
+            </p>
+            <p class="verbatim-p"><strong>Jellemzők:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Elérhetőség:</strong> Bárki számára elérhető, előfizetés vagy használatalapú fizetési modell alapján.</li>
+              <li><strong>Skálázhatóság:</strong> Magas szintű, gyakorlatilag korlátlan skálázhatóság.</li>
+              <li><strong>Költségek:</strong> Alacsony belépési költség, fizetés a használt erőforrások alapján.</li>
+              <li><strong>Biztonság:</strong> Megfelelő biztonsági intézkedések, bár a több bérlős környezet miatt kisebb kontroll a fizikai biztonság felett.</li>
+            </ul>
+
+            <p class="verbatim-p"><u><strong>Privát felhő (Private Cloud)</strong></u></p>
+            <p class="verbatim-p">
+              A privát felhő egy olyan felhőinfrastruktúra, amely kizárólag egyetlen szervezet számára van fenntartva, akár a saját adatközpontjukban, akár egy harmadik fél által üzemeltetett adatközpontban.
+            </p>
+            <p class="verbatim-p"><strong>Jellemzők:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Elérhetőség:</strong> Csak az adott szervezet számára elérhető.</li>
+              <li><strong>Skálázhatóság:</strong> Korlátozottabb a nyilvános felhőhöz képest, de rugalmas az adott szervezet igényeinek megfelelően.</li>
+              <li><strong>Költségek:</strong> Magasabb kezdeti beruházási költségek</li>
+              <li><strong>Biztonság:</strong> Magasabb szintű kontroll és biztonság, mivel az infrastruktúra csak egyetlen szervezet számára van fenntartva.</li>
+            </ul>
+
+            <p class="verbatim-p"><u><strong>Helyhez kötött felhő (On-Premise Cloud)</strong></u></p>
+            <p class="verbatim-p">
+              A helyhez kötött felhő (vagy on-premise felhő) egy olyan felhőinfrastruktúra, amelyet a szervezet saját helyszíni adatközpontjában telepítenek és üzemeltetnek. Ez hasonló a privát felhőhöz, de teljes egészében a szervezet saját tulajdonában van és az ő irányításuk alatt áll.
+            </p>
+            <p class="verbatim-p"><strong>Jellemzők:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Elérhetőség:</strong> Csak az adott szervezet számára elérhető.</li>
+              <li><strong>Skálázhatóság:</strong> A hardveres korlátok miatt korlátozottabb skálázhatóság.</li>
+              <li><strong>Költségek:</strong> Magas kezdeti beruházási és üzemeltetési költségek.</li>
+              <li><strong>Biztonság:</strong> Teljes kontroll és magas biztonság, mivel az infrastruktúra a szervezet saját helyszínén található.</li>
+            </ul>
+
+            <p class="verbatim-p"><u><strong>Hibrid felhő (Hybrid Cloud)</strong></u></p>
+            <p class="verbatim-p">
+              A hibrid felhő egy olyan környezet, amely kombinálja a nyilvános és privát felhők előnyeit, lehetővé téve az adatok és alkalmazások hordozhatóságát és együttműködését a különböző felhőalapú rendszerek között.
+            </p>
+            <p class="verbatim-p"><strong>Jellemzők:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Elérhetőség:</strong> Az adott szervezet által definiált módon kombinálja a nyilvános és privát erőforrásokat.</li>
+              <li><strong>Skálázhatóság:</strong> Rugalmas, lehetővé teszi az erőforrások dinamikus növelését vagy csökkentését a nyilvános felhő segítségével.</li>
+              <li><strong>Költségek:</strong> Költséghatékony, mivel az alapvető igényeket a privát felhő szolgálja ki, míg a csúcsidőszakokban a nyilvános felhőbe történő skálázással csökkenthetők a költségek.</li>
+              <li><strong>Biztonság:</strong> Kombinált biztonsági megoldások, ahol az érzékeny adatok a privát felhőben maradnak, míg a kevésbé érzékeny alkalmazások a nyilvános felhőbe kerülhetnek.</li>
+            </ul>
+            <p class="verbatim-p">
+              <strong>Cloud Bursting:</strong> Ez az a mechanizmus, amikor egy vállalat a <strong>privát felhőjében</strong> futtatja a normál terhelést, majd a megnövekedett igény (pl. kampányok, szezonális csúcsidőszak) esetén <strong>automatikusan</strong> áthelyezi vagy skálázza az alkalmazás egy részét a <strong>nyilvános felhőbe</strong>.
+            </p>
+            <p class="verbatim-p"><strong>+Közösségi Felhő (Community Cloud)</strong></p>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Hogyan működik a Cloud Bursting?</h3>
+            <p>
+              Húzd feljebb a terhelés-csúszkát! Privát/On-Premise felhőben 60% felett túlterhelés lép fel a hardverkorlát miatt, viszont <strong>Hibrid felhőben</strong> a 60% feletti csúcs automatikusan átömlik (<em>Cloud Bursting</em>) a nyilvános felhőbe!
+            </p>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Felhőtípusok &amp; Cloud Bursting szimulátor</strong>
+                <small>Válassz felhőtípust és állítsd a terhelést!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip" data-p1-s3-type="public">Nyilvános</button>
+                <button class="btn-chip" data-p1-s3-type="private">Privát</button>
+                <button class="btn-chip" data-p1-s3-type="onprem">On-Premise</button>
+                <button class="btn-chip active" data-p1-s3-type="hybrid">Hibrid (Bursting)</button>
+              </div>
+            </div>
+            <div class="ctrl-row">
+              <label for="p1-s3-load">Terhelés: <strong id="p1-s3-load-val">82%</strong></label>
+              <input type="range" id="p1-s3-load" min="10" max="100" value="82" />
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p1-s3" width="600" height="310"></canvas></div>
+            <div class="telemetry-bar" id="p1-s3-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P1 SEC 4 -->
+    <section id="p1-sec-4" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (5. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">4. A felhőkörnyezet megbízhatósága, rendelkezésre állása és skálázhatósága</h2>
+            <p class="verbatim-p">
+              <u><strong>A felhőkörnyezetek megbízhatósága, rendelkezésre állása és skálázhatósága</strong></u> alapvető szempontok, amelyek meghatározzák a felhőalapú szolgáltatások minőségét és használhatóságát.
+            </p>
+            <p class="verbatim-p"><u><strong>Megbízhatóság (Reliability)</strong></u></p>
+            <p class="verbatim-p">
+              A megbízhatóság a rendszer azon képességét jelenti, hogy következetesen teljesítse a várható funkciókat meghibásodás nélkül. A felhőkörnyezetekben a megbízhatóságot különféle redundancia és hibatűrő megoldások alkalmazásával érik el.
+            </p>
+            <p class="verbatim-p"><strong>Fontos elemek:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Redundancia:</strong> Az erőforrások duplikálása, hogy ha egy komponens meghibásodik, egy másik átvehesse a helyét. Például többszörös adatmásolatok tárolása különböző adatközpontokban.</li>
+              <li><strong>Hibatűrés (Fault Tolerance):</strong> A rendszer képessége arra, hogy folytassa a működést részleges hibák esetén is. Például automatikus átváltás más szerverekre vagy adatokra egy hiba esetén. <strong>Öngyógyítás (Self Healing):</strong> A felhő rendszerek kulcsfontosságú tulajdonsága, hogy a hibatűrés nem passzív, hanem aktív.</li>
+              <li><strong>Biztonsági mentések (Backups):</strong> Rendszeres adatmentések, amelyek lehetővé teszik az adatok visszaállítását katasztrófa esetén.</li>
+              <li><strong>MTTF (Mean Time To Failure):</strong> Egy rendszer, vagy komponens várható élettartamának statisztikai mértéke, mielőtt meghibásodik.</li>
+            </ul>
+
+            <p class="verbatim-p"><u><strong>Rendelkezésre állás (Availability)</strong></u></p>
+            <p class="verbatim-p">
+              A rendelkezésre állás azt jelenti, hogy a rendszer milyen mértékben érhető el és használható az adott időszakban. A magas rendelkezésre állás biztosítja, hogy a szolgáltatások a lehető legkevesebb megszakítással működjenek.
+            </p>
+            <p class="verbatim-p"><strong>Fontos elemek:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>SLA (Service Level Agreement):</strong> Szolgáltatási szint megállapodások, amelyek meghatározzák a szolgáltatás rendelkezésre állásának százalékát. Például egy 99,9%-os SLA évi 8,76 órás maximális leállást engedélyez. <strong>A "Kilencesek" (Nines)</strong> (Pl. 99,99% = "négy kilences").</li>
+              <li><strong>Folyamatos üzemidő (Uptime):</strong> A rendszer működésének időtartama megszakítás nélkül.</li>
+              <li><strong>Katasztrófa utáni helyreállítás (Disaster Recovery):</strong> Azok az intézkedések és technológiák, amelyek lehetővé teszik a szolgáltatások gyors visszaállítását katasztrófa esetén.</li>
+            </ul>
+
+            <p class="verbatim-p"><u><strong>Skálázhatóság (Scalability)</strong></u></p>
+            <p class="verbatim-p">
+              A skálázhatóság azt a képességet jelenti, hogy a rendszer rugalmasan képes növelni vagy csökkenteni az erőforrásokat a felhasználói igények változásának megfelelően. Ez biztosítja, hogy a rendszer mindig képes kezelni az aktuális terhelést.
+            </p>
+            <p class="verbatim-p"><strong>Fontos elemek:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Automatikus skálázás (Auto Scaling):</strong> Az erőforrások automatikus hozzáadása vagy eltávolítása a valós idejű terhelés alapján. Például az új virtuális gépek indítása, amikor a terhelés növekszik. Lehet Vertikális (Up / Down) vagy Horizontális (Out / In).</li>
+              <li><strong>Rugalmasság (Elasticity):</strong> A rendszer képessége a skálázásra mind vertikálisan (például erősebb szerverek használata +CPU + RAM) mind horizontálisan (például több szerver hozzáadása +VM hozzáadás).</li>
+              <li><strong>Erőforrás menedzsment:</strong> Hatékony erőforrás-allokáció és optimalizáció a költségek csökkentése és a teljesítmény növelése érdekében.</li>
+            </ul>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Vertikális vs. Horizontális &amp; Öngyógyítás</h3>
+            <ul>
+              <li><strong>Vertikális (Scale Up/Down):</strong> Nagyobb erőmű – ugyanabba a gépbe több CPU/RAM.</li>
+              <li><strong>Horizontális (Scale Out/In):</strong> Több kisebb gép egymás mellé (+VM-ek).</li>
+              <li><strong>Self-Healing:</strong> Ha egy VM meghal, a felhő nemcsak átirányítja a forgalmat, hanem magától indít helyette egy újat!</li>
+            </ul>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Skálázás &amp; Öngyógyítás szimulátor</strong>
+                <small>Válts a horizontális, vertikális és self-healing módok között!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p1-s4-mode="horizontal">Horizontális (Out)</button>
+                <button class="btn-chip" data-p1-s4-mode="vertical">Vertikális (Up)</button>
+                <button class="btn-chip" data-p1-s4-mode="heal">Self-Healing</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p1-s4" width="600" height="260"></canvas></div>
+            <div class="telemetry-bar" id="p1-s4-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P1 SEC 5 -->
+    <section id="p1-sec-5" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (6. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">5. A felhős alkalmazások és rendszerek költségeinek bemutatása, elemzése</h2>
+            <p class="verbatim-p">
+              <u><strong>A felhős alkalmazások és rendszerek költségeinek bemutatása és elemzése</strong></u> több szempontból is megközelíthető. A felhőalapú rendszerek pénzügyi elemzése a hagyományos IT költségszerkezetéről való elmozdulást, a <strong>CAPEX (Tőkeberuházás)</strong> helyett az <strong>OPEX (Működési Költség)</strong> modellre való áttérést jelenti.
+            </p>
+            <p class="verbatim-p"><em>1. Költségtényezők</em></p>
+            <p class="verbatim-p">
+              A költségeket a <strong>használat alapú (Pay-as-you-go)</strong> modell határozza meg, így a számla az erőforrások tényleges felhasználásán alapul.
+            </p>
+            <ul class="verbatim-ul">
+              <li>
+                Alapvető költségek:
+                <ul class="verbatim-ul">
+                  <li><strong>Szolgáltatási díjak:</strong> Az IaaS, PaaS vagy SaaS modellhez kapcsolódó havi díjak.</li>
+                  <li><strong>Tárhely költségek:</strong> A tárolás típusa (blokk, fájl, objektum) és a tárolt adatmennyiség alapján kalkulált díjak.</li>
+                </ul>
+              </li>
+              <li>
+                Rendszerhasználati költségek:
+                <ul class="verbatim-ul">
+                  <li><strong>Számítási erőforrások költségei:</strong> VM-ek, konténerek, szerver nélküli funkciók futtatásának időtartama (órában, másodpercben mérve).</li>
+                  <li><strong>Adatforgalmi költségek (Egress/Ingress):</strong> Bár a felhőbe történő bemenő forgalom (Ingress) általában ingyenes, a <strong>kimenő forgalom (Egress)</strong> (az adatok felhőből történő kiolvasása) általában díjköteles.</li>
+                </ul>
+              </li>
+              <li>
+                További költségek:
+                <ul class="verbatim-ul">
+                  <li><strong>Biztonsági költségek:</strong> Tűzfalak, titkosítási szolgáltatások, menedzselt biztonsági megoldások díjai.</li>
+                  <li><strong>Karbantartási és támogatási költségek:</strong> A PaaS és SaaS modellekben ezek a költségek a szolgáltatási díjban rejlenek. IaaS esetében a támogatás, vagy a saját IT-személyzet költségei.</li>
+                </ul>
+              </li>
+            </ul>
+
+            <p class="verbatim-p"><em>2. Elemzési szempontok</em></p>
+            <ul class="verbatim-ul">
+              <li><strong>TCO (Total Cost of Ownership - Teljes Birtoklási Költség):</strong> Felméri a felhős megoldások teljes költségét a teljes életciklus alatt, szemben a hagyományos CAPEX alapú vásárlással.</li>
+              <li><strong>ROI (Return on Investment - Befektetés Megtérülése):</strong> Megmutatja, hogy a felhőre való áttérés milyen megtakarításokat és üzleti előnyöket (gyorsabb piacra lépés, jobb skálázhatóság) eredményez.</li>
+              <li><strong>Elasticitás és skálázhatóság:</strong> A felhő egyik legfőbb előnye, hogy csak a használt erőforrásokért kell fizetni, ami optimalizálja a költségeket.</li>
+              <li><strong>Költséghatékonyság (Cost Efficiency):</strong> Összehasonlítás a helyszíni (on-premise) megoldásokkal, kiemelve az <strong>OPEX</strong> alapú fizetés előnyét a nagyméretű, egyszeri <strong>CAPEX</strong> beruházásokkal szemben.</li>
+            </ul>
+
+            <p class="verbatim-p"><em>3. Költségoptimalizálási stratégiák</em></p>
+            <ul class="verbatim-ul">
+              <li>
+                <strong>Erőforrások monitorozása és optimalizálása:</strong>
+                <ul class="verbatim-ul">
+                  <li><strong>Automata Skálázás és Leállítás:</strong> Nem használt VM-ek leállítása, valamint az erőforrások dinamikus hozzáigazítása a terheléshez.</li>
+                  <li><strong>Rezervált példányok (Reserved Instances - RIs):</strong> Hosszú távú (1 vagy 3 éves) elkötelezettség, ami jelentős kedvezményt biztosít az állandó terhelésre.</li>
+                  <li><strong>Spot példányok (Spot Instances):</strong> Kihasználatlan felhőkapacitás megvásárlása nagy kedvezménnyel megszakítható feladatokhoz.</li>
+                </ul>
+              </li>
+              <li><strong>Szerződéses és licenszelési struktúrák átvizsgálása.</strong></li>
+              <li><strong>Költségvetési tervezés és előrejelzés (FinOps):</strong> A költségek menedzselésére és transzparenciájára fókuszáló megközelítés.</li>
+            </ul>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>CAPEX → OPEX és a 3 árazási trükk</h3>
+            <p>
+              Hagyományosan előre megvetted a drága szervert (<strong>CAPEX</strong>). A felhőben havonta használat után fizetsz (<strong>OPEX</strong>) — és ha tudod a stabil igényt, <strong>Reserved Instance</strong>-szel vagy megszakítható feladatokra <strong>Spot</strong> példánnyal drasztikusan csökkentheted a számlát. Csak az <strong>Egress</strong> (kimenő adatforgalom) díjára figyelj!
+            </p>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>CAPEX vs. OPEX &amp; Költségoptimalizáló görbe</strong>
+                <small>Hasonlítsd össze a különböző felhős árazási modelleket!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p1-s5-plan="ondemand">On-Demand</button>
+                <button class="btn-chip" data-p1-s5-plan="reserved">Reserved (RI)</button>
+                <button class="btn-chip" data-p1-s5-plan="spot">Spot</button>
+                <button class="btn-chip" data-p1-s5-plan="egress">Egress csapda</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p1-s5" width="600" height="310"></canvas></div>
+            <div class="telemetry-bar" id="p1-s5-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P1 SEC 6 -->
+    <section id="p1-sec-6" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (7. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">6. A felhős környezetben a rendelkezésre állási mérőszámok ismertetése</h2>
+            <p class="verbatim-p">
+              <u><strong>A felhős környezetekben a rendelkezésre állás (availability) egy kritikus mutató,</strong></u> amely azt jelzi, hogy a rendszer vagy szolgáltatás milyen gyakran áll rendelkezésre a felhasználók számára. A rendelkezésre állás mérésére többféle mérőszámot és módszert alkalmaznak.
+            </p>
+            <p class="verbatim-p"><em>1. Fő Méréstechnikai Metrikák</em></p>
+            <p class="verbatim-p">A rendelkezésre állás a <strong>megbízhatósági</strong> és a <strong>karbantartási</strong> metrikák összefüggésén alapul:</p>
+            <ul class="verbatim-ul">
+              <li><strong>MTBF (Mean Time Between Failures):</strong> Az átlagos idő a hibák között. Ez a <strong>megbízhatóság</strong> mutatója, azt méri, hogy átlagosan mennyi idő telik el két meghibásodás között. Cél: minél nagyobb érték.</li>
+              <li><strong>MTTR (Mean Time to Repair):</strong> Az átlagos javítási idő. Ez a <strong>karbantarthatóság</strong> mutatója, azt méri, hogy egy meghibásodás után mennyi időbe telik a rendszer helyreállítása. Cél: minél kisebb érték.</li>
+              <li>
+                <strong>Rendelkezésre állási idő (%):</strong> A rendszer működési idejének százalékos kifejezése. A fenti metrikák segítségével a következőképpen számítható:
+                <div class="formula-box" style="text-align:center;">
+                  <span class="math"><i>A</i> = <span class="frac"><span class="num"><i>MTBF</i></span><span class="den"><i>MTBF</i> + <i>MTTR</i></span></span></span>
+                </div>
+              </li>
+              <li><strong>Downtime (Nem működési idő):</strong> Az az időtartam, amikor a rendszer nem elérhető, jellemzően percben vagy órában mérik egy adott időszak alatt (pl. évre vetítve).</li>
+            </ul>
+
+            <p class="verbatim-p"><em>2. Szolgáltatási Szint Megállapodások és Támogató Elemek</em></p>
+            <ul class="verbatim-ul">
+              <li><strong>SLA (Service Level Agreement):</strong> Szolgáltatási szint megállapodás, amely jogi és pénzügyi garanciát vállal a szolgáltatás rendelkezésre állásának százalékára (ún. "kilencesek"). Minél több kilences, annál kisebb az engedélyezett Downtime. (Pl. 99,999% az évi max. 5,26 perc leállás.)</li>
+              <li><strong>Availability Zones (AZs):</strong> Fizikailag elkülönült adatközpontok egy régióban, amelyek hálózati kapcsolattal rendelkeznek. A magas rendelkezésre állást az biztosítja, hogy ha az egyik zóna meghibásodik, a másik zóna át tudja venni a terhelést.</li>
+              <li><strong>Redundancia:</strong> A komponensek többszörözése (hardver, szoftver, adatok) a hibatűrés és a rendelkezésre állás növelése érdekében.</li>
+            </ul>
+
+            <p class="verbatim-p"><em>3. Katasztrófa-helyreállítási (DR) Metrikák</em></p>
+            <p class="verbatim-p">A rendelkezésre állás helyreállítását két kulcsfontosságú metrika szabályozza:</p>
+            <ul class="verbatim-ul">
+              <li><strong>RTO (Recovery Time Objective):</strong> A maximálisan elfogadható kiesési idő, azaz mennyi időn belül kell újra működőképesnek lennie a szolgáltatásnak.</li>
+              <li><strong>RPO (Recovery Point Objective):</strong> A maximálisan elfogadható adatveszteség, azaz mekkora adatmennyiséget veszíthetünk el a legutolsó mentés óta a hiba bekövetkeztéig.</li>
+            </ul>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>MTBF, MTTR, Kilencesek &amp; RPO/RTO egy helyen</h3>
+            <p>
+              Az <strong>A = MTBF / (MTBF + MTTR)</strong> képletből rögtön látszik: akkor lesz 99,99% feletti a rendelkezésre állás, ha ritkán romlik el a rendszer (<em>nagy MTBF</em>) és villámgyorsan javítják (<em>kicsi MTTR</em>). Az <strong>RPO</strong> hátrafelé néz az időben (mennyi adat veszhet el), az <strong>RTO</strong> előrefelé (mennyi idő alatt áll talpra).
+            </p>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Élő Availability (A) kalkulátor &amp; RPO/RTO idővonal</strong>
+                <small>Állítsd az MTBF és MTTR csúszkákat az éves leállás kiszámításához!</small>
+              </div>
+            </div>
+            <div class="ctrl-row">
+              <label for="p1-s6-mtbf">MTBF: <strong id="p1-s6-mtbf-val">2000 óra</strong></label>
+              <input type="range" id="p1-s6-mtbf" min="100" max="10000" step="100" value="2000" />
+            </div>
+            <div class="ctrl-row">
+              <label for="p1-s6-mttr">MTTR: <strong id="p1-s6-mttr-val">2 óra</strong></label>
+              <input type="range" id="p1-s6-mttr" min="0.5" max="24" step="0.5" value="2" />
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p1-s6" width="600" height="310"></canvas></div>
+            <div class="telemetry-bar" id="p1-s6-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <main id="main-p2" class="container" hidden>
+    <!-- P2 INTRO -->
+    <section id="p2-intro" class="hero-card section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1/9. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <p class="eyebrow">Gyakorlati rész • 2. Tétel</p>
+            <h1 class="thesis-title">
+              2. TÉTEL: A nyilvános, a privát és a hibrid felhőalapú alkalmazások megvalósítása közötti különbségek áttekintése; Virtuális környezet létrehozása (virtuális gépek, virtuális hálózat, adattárolás); A működési költségek kezelése; A lehetséges kockázatok és katasztrófaforgatókönyvek azonosítása; Helyszíni és külső biztonsági mentési stratégia kialakítása; A felhőalapú rendszerek felügyelete; A felhőbiztonság kezelése
+            </h1>
+            <hr class="thesis-divider" />
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Áttekintés &amp; felépítés</div>
+          <div class="explain-box">
+            <h3>Miről szól a gyakorlati 2. tétel?</h3>
+            <p>
+              A felhőalapú rendszerek <strong>tervezésétől az üzemeltetésig és biztonságig</strong> terjedő teljes életciklust mutatja be: felhőmegvalósítások, virtuális környezet kiépítése (VM, VPC/vSwitch, Storage), <strong>FinOps</strong> költségkezelés, kockázatok és katasztrófa-helyreállítás (DR), <strong>3-2-1 biztonsági mentés</strong>, Observability / Governance felügyelet és <strong>Cloud Security</strong> (Shared Responsibility, IAM, titkosítás).
+            </p>
+            <div class="roadmap-grid">
+              <div class="roadmap-item"><strong>1.</strong> Felhőmegvalósítások &amp; Cloud Bursting</div>
+              <div class="roadmap-item"><strong>2.</strong> Virtuális környezet (VM, hálózat, tárolás)</div>
+              <div class="roadmap-item"><strong>3.</strong> Működési költségek kezelése (FinOps)</div>
+              <div class="roadmap-item"><strong>4.</strong> Kockázatok &amp; Katasztrófa-helyreállítás</div>
+              <div class="roadmap-item"><strong>5.</strong> Helyszíni &amp; külső mentés (3-2-1)</div>
+              <div class="roadmap-item"><strong>6.</strong> Felügyelet (Observability) &amp; Felhőbiztonság</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P2 SEC 1 -->
+    <section id="p2-sec-1" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1–2. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">1. A nyilvános, a privát és a hibrid felhőalapú alkalmazások megvalósítása közötti különbségek</h2>
+            <p class="verbatim-p"><u><strong>A nyilvános, a privát és a hibrid felhőalapú alkalmazások megvalósítása közötti különbségek áttekintése:</strong></u></p>
+            <p class="verbatim-p"><u><strong>Nyilvános felhő (Public Cloud)</strong></u></p>
+            <p class="verbatim-p">
+              A nyilvános felhő olyan felhőszolgáltatások összessége, amelyeket harmadik fél szolgáltatók biztosítanak, és az interneten keresztül bárki számára elérhetők. A szolgáltatók nagy méretű adatközpontokat üzemeltetnek, ahol több bérlő (<strong>multi-tenant</strong>) is megoszthatja ugyanazokat az erőforrásokat.
+            </p>
+            <p class="verbatim-p"><strong>Jellemzők:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Elérhetőség:</strong> Bárki számára elérhető, előfizetés vagy használatalapú fizetési modell alapján.</li>
+              <li><strong>Skálázhatóság:</strong> Magas szintű, gyakorlatilag korlátlan skálázhatóság.</li>
+              <li><strong>Költségek:</strong> Alacsony belépési költség, fizetés a használt erőforrások alapján.</li>
+              <li><strong>Biztonság:</strong> Megfelelő biztonsági intézkedések, bár a több bérlős környezet miatt kisebb kontroll a fizikai biztonság felett.</li>
+            </ul>
+
+            <p class="verbatim-p"><u><strong>Privát felhő (Private Cloud)</strong></u></p>
+            <p class="verbatim-p">
+              A privát felhő egy olyan felhőinfrastruktúra, amely kizárólag egyetlen szervezet számára van fenntartva, akár a saját adatközpontjukban, akár egy harmadik fél által üzemeltetett adatközpontban.
+            </p>
+            <p class="verbatim-p"><strong>Jellemzők:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Elérhetőség:</strong> Csak az adott szervezet számára elérhető.</li>
+              <li><strong>Skálázhatóság:</strong> Korlátozottabb a nyilvános felhőhöz képest, de rugalmas az adott szervezet igényeinek megfelelően.</li>
+              <li><strong>Költségek:</strong> Magasabb kezdeti beruházási költségek</li>
+              <li><strong>Biztonság:</strong> Magasabb szintű kontroll és biztonság, mivel az infrastruktúra csak egyetlen szervezet számára van fenntartva.</li>
+            </ul>
+
+            <p class="verbatim-p"><u><strong>Helyhez kötött felhő (On-Premise Cloud)</strong></u></p>
+            <p class="verbatim-p">
+              A helyhez kötött felhő (vagy on-premise felhő) egy olyan felhőinfrastruktúra, amelyet a szervezet saját helyszíni adatközpontjában telepítenek és üzemeltetnek. Ez hasonló a privát felhőhöz, de teljes egészében a szervezet saját tulajdonában van és az ő irányításuk alatt áll.
+            </p>
+            <p class="verbatim-p"><strong>Jellemzők:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Elérhetőség:</strong> Csak az adott szervezet számára elérhető.</li>
+              <li><strong>Skálázhatóság:</strong> A hardveres korlátok miatt korlátozottabb skálázhatóság.</li>
+              <li><strong>Költségek:</strong> Magas kezdeti beruházási és üzemeltetési költségek.</li>
+              <li><strong>Biztonság:</strong> Teljes kontroll és magas biztonság, mivel az infrastruktúra a szervezet saját helyszínén található.</li>
+            </ul>
+
+            <p class="verbatim-p"><u><strong>Hibrid felhő (Hybrid Cloud)</strong></u></p>
+            <p class="verbatim-p">
+              A hibrid felhő egy olyan környezet, amely kombinálja a nyilvános és privát felhők előnyeit, lehetővé téve az adatok és alkalmazások hordozhatóságát és együttműködését a különböző felhőalapú rendszerek között.
+            </p>
+            <p class="verbatim-p"><strong>Jellemzők:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Elérhetőség:</strong> Az adott szervezet által definiált módon kombinálja a nyilvános és privát erőforrásokat.</li>
+              <li><strong>Skálázhatóság:</strong> Rugalmas, lehetővé teszi az erőforrások dinamikus növelését vagy csökkentését a nyilvános felhő segítségével.</li>
+              <li><strong>Költségek:</strong> Költséghatékony, mivel az alapvető igényeket a privát felhő szolgálja ki, míg a csúcsidőszakokban a nyilvános felhőbe történő skálázással csökkenthetők a költségek.</li>
+              <li><strong>Biztonság:</strong> Kombinált biztonsági megoldások, ahol az érzékeny adatok a privát felhőben maradnak, míg a kevésbé érzékeny alkalmazások a nyilvános felhőbe kerülhetnek.</li>
+            </ul>
+            <p class="verbatim-p">
+              <strong>Cloud Bursting:</strong> Ez az a mechanizmus, amikor egy vállalat a <strong>privát felhőjében</strong> futtatja a normál terhelést, majd a megnövekedett igény (pl. kampányok, szezonális csúcsidőszak) esetén <strong>automatikusan</strong> áthelyezi vagy skálázza az alkalmazás egy részét a <strong>nyilvános felhőbe</strong>.
+            </p>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Melyik felhőmodell mikor nyer?</h3>
+            <p>
+              <strong>Public</strong> = gyors és korlátlan, de multi-tenant. <strong>Private / On-Premise</strong> = maximális kontroll, de drága beruházás. <strong>Hybrid + Cloud Bursting</strong> = arany középút, ahol a kritikus adat privátban marad, a hirtelen csúcsokat pedig a nyilvános felhő veszi fel.
+            </p>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Felhőmegvalósítások összehasonlító mátrixa</strong>
+                <small>Válts a 4 felhőtípus között az erősségek megtekintéséhez!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip" data-p2-s1-cloud="public">Public</button>
+                <button class="btn-chip" data-p2-s1-cloud="private">Private</button>
+                <button class="btn-chip" data-p2-s1-cloud="onprem">On-Premise</button>
+                <button class="btn-chip active" data-p2-s1-cloud="hybrid">Hybrid</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p2-s1" width="600" height="310"></canvas></div>
+            <div class="telemetry-bar" id="p2-s1-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P2 SEC 2 -->
+    <section id="p2-sec-2" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (2–3. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">2. Virtuális környezet létrehozása (VM, virtuális hálózat, adattárolás)</h2>
+            <p class="verbatim-p"><u><strong><em>Virtuális környezet létrehozása</em></strong></u></p>
+            <p class="verbatim-p">
+              A virtuális környezet kiépítése magában foglalja a <strong>virtuális gépek (VM)</strong>, a <strong>virtuális hálózat</strong> és az <strong>adattárolás</strong> konfigurálását. Felhő környezetben (legyen az privát vagy publikus) ezek a lépések általában automatizált, szoftveresen definiált folyamatok (Infrastructure as Code) a menedzsment portálon vagy API-n keresztül.
+            </p>
+            <p class="verbatim-p"><strong>1. lépés:</strong> A logikai hálózati keret meghatározása (Logical Network Perimeter)</p>
+            <ul class="verbatim-ul"><li>Létrehozunk egy izolált virtuális hálózatot (VPC/VNet).</li></ul>
+            <p class="verbatim-p"><strong>2. lépés:</strong> Virtuális szerver (VM) példányosítása (Instancing)</p>
+            <ul class="verbatim-ul"><li>Kiválasztunk egy előre konfigurált sablont (Image) és elindítjuk a gépet.</li></ul>
+            <p class="verbatim-p"><strong>3. lépés:</strong> Adattároló eszköz csatolása (Cloud Storage Device)</p>
+            <ul class="verbatim-ul"><li>Egy tartós lemezterületet (Block Storage) rendelünk a virtuális géphez.</li></ul>
+            <p class="verbatim-p"><strong>4. lépés:</strong> Felügyelet és automatizálás beállítása</p>
+            <ul class="verbatim-ul"><li>Beállítjuk a monitorozást és az automatikus mentést.</li></ul>
+
+            <p class="verbatim-p" style="margin-top:14px;"><strong>1. Virtuális szerverek (Virtuális Gépek - VM)</strong></p>
+            <p class="verbatim-p">A virtuális szerver a fizikai szerver szoftveres emulációja.</p>
+            <ul class="verbatim-ul">
+              <li><strong>A Hypervisor szerepe:</strong> Ez a kulcsfontosságú szoftverréteg (pl. VMware, Hyper-V, KVM), amely a fizikai hardver felett helyezkedik el. Feladata a fizikai erőforrások (CPU, RAM) kiosztása a vendég operációs rendszerek között, biztosítva azok izolációját.</li>
+              <li><strong>Létrehozási folyamat:</strong> Egy VM létrehozása során konfiguráljuk a virtuális processzort (vCPU), a memóriát és a vázolt képfájlt (Image), amely az operációs rendszert tartalmazza.</li>
+              <li>
+                <strong>Jellemzők:</strong> * <strong>Hardverfüggetlenség:</strong> A VM-ek könnyen mozathatók különböző fizikai gépek között (Live Migration).
+                <ul class="verbatim-ul"><li><strong>Gyors skálázhatóság:</strong> Pillanatok alatt új példányok indíthatók (Instancing).</li></ul>
+              </li>
+            </ul>
+
+            <p class="verbatim-p"><strong>2. Virtuális hálózat (Virtual Network)</strong></p>
+            <p class="verbatim-p">A felhőben a hálózatnak biztosítania kell a virtuális gépek közötti kommunikációt és a külvilágtól való izolációt.</p>
+            <ul class="verbatim-ul">
+              <li><strong>Logikai hálózati perem (Logical Network Perimeter):</strong> Ez egy virtuális határvonal, amely elszigeteli a felhőfelhasználó erőforrásait másokétól és a nyilvános internettől. Megvalósítása virtuális tűzfalakkal és VPN-ekkel történik.</li>
+              <li>
+                <strong>Hálózati absztrakció:</strong>
+                <ul class="verbatim-ul">
+                  <li><strong>Virtuális kapcsolók (vSwitch):</strong> A fizikai gép hálózati kártyáját (NIC) szoftveresen osztja meg a VM-ek között.</li>
+                  <li><strong>VLAN és VXLAN:</strong> Technológiai megoldások, amelyek lehetővé teszik elkülönített logikai hálózatok létrehozását ugyanazon a fizikai infrastruktúrán (Multitenancy támogatása).</li>
+                  <li><strong>IP-címzés:</strong> Statikus és dinamikus virtuális IP-k kiosztása, valamint a NAT (Network Address Translation) kezelése.</li>
+                </ul>
+              </li>
+            </ul>
+
+            <p class="verbatim-p"><strong>3. Adattárolás (Cloud Storage)</strong></p>
+            <p class="verbatim-p">A virtuális környezetben a tárolás elválik a fizikai lemezektől, és hálózaton keresztül érhető el.</p>
+            <ul class="verbatim-ul">
+              <li><strong>Cloud Storage Device mechanizmus:</strong> Ez egy olyan logikai egység, amely adattárolási szolgáltatást nyújt. Lehet ideiglenes (Ephemeral) – ami a VM törlésével elveszik, vagy tartós (Persistent).</li>
+              <li>
+                <strong>Tárolási típusok:</strong>
+                <ul class="verbatim-ul">
+                  <li><strong>Blokkszintű tárolás (Block Storage):</strong> Olyan, mint egy fizikai merevlemez a VM számára (pl. Amazon EBS). Nagy teljesítményű adatbázisokhoz ideális.</li>
+                  <li><strong>Fájlszintű tárolás (File Storage):</strong> Megosztott fájlrendszer (pl. NFS, SMB), ahol több VM ugyanahhoz a tárhelyhez fér hozzá.</li>
+                  <li><strong>Objektumtárhely (Object Storage):</strong> Strukturálatlan adatok (képek, videók) tárolására szolgál, API-kon keresztül érhető el (pl. S3), és szinte végtelenül skálázható.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>A 4 lépéses IaC kiépítés sorrendje</h3>
+            <p>
+              Először felhúzod a <strong>kerítést</strong> (VPC / Logical Network Perimeter), utána beteszed a <strong>gépeket</strong> (Hypervisor + VM Image), rákötöd a <strong>tartós tárhelyet</strong> (Block/File/Object), végül bekapcsolod a <strong>kamerát és mentést</strong> (Monitoring &amp; Backup)!
+            </p>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>4 lépéses virtuális környezet építő (IaC)</strong>
+                <small>Lépdelj végig a kiépítés 4 fázisán!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p2-s2-step="0">1. Hálózat (VPC)</button>
+                <button class="btn-chip" data-p2-s2-step="1">2. VM &amp; Hypervisor</button>
+                <button class="btn-chip" data-p2-s2-step="2">3. Storage</button>
+                <button class="btn-chip" data-p2-s2-step="3">4. Felügyelet</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p2-s2" width="600" height="310"></canvas></div>
+            <div class="telemetry-bar" id="p2-s2-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P2 SEC 3 -->
+    <section id="p2-sec-3" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (4. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">3. A működési költségek kezelése (FinOps)</h2>
+            <p class="verbatim-p"><u><strong>A működési költségek kezelése (FinOps)</strong></u></p>
+            <p class="verbatim-p">
+              A felhőalapú működési költségek (OPEX) kezelése kritikus fontosságú a pénzügyi hatékonyság fenntartásához, és magában foglalja a technológiai, pénzügyi és üzleti csapatok együttműködését (<strong>FinOps – Financial Operations</strong>).
+            </p>
+            <p class="verbatim-p"><strong>1. A CapEx-OpEx eltolódás</strong></p>
+            <p class="verbatim-p">A felhő alapvetően megváltoztatja a vállalatok pénzügyi modelljét:</p>
+            <ul class="verbatim-ul">
+              <li><strong>Alacsony belépési küszöb:</strong> Nincs szükség drága adatközpontok építésére vagy szerverparkok előre történő megvásárlására.</li>
+              <li><strong>Kiszámíthatóság vs. Rugalmasság:</strong> Míg a CapEx fix és előre látható, az OpEx a használattól függően ingadozhat. A költségkezelés célja itt a pazarlás minimalizálása.</li>
+              <li><strong>Pay-as-you-go modell:</strong> Csak azért az erőforrásért fizetünk, amit ténylegesen lefoglalunk vagy elhasználunk.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>2. Költségkezelési mechanizmusok</strong></p>
+            <p class="verbatim-p">Technológiai megközelítés szerint a pontos költségelszámoláshoz és kezeléshez specifikus felhő-mechanizmusokra van szükség:</p>
+            <ul class="verbatim-ul">
+              <li><strong>Pay-per-use Monitor:</strong> Ez a mechanizmus figyeli a felhőerőforrások használatát, és adatokat gyűjt a számlázáshoz. Méri a futási időt, az adatforgalmat vagy a tárolt adatmennyiséget.</li>
+              <li><strong>SLA Monitor:</strong> A költségek szempontjából kritikus, hogy a szolgáltató betartja-e a vállalt szintet. Ha nem, a felhasználó kártérítésre (credit) lehet jogosult, ami csökkenti az OpEx-et.</li>
+              <li><strong>Billing Management System:</strong> Egy központi komponens, amely a monitorok adatait összegyűjti, és a választott árazási modell alapján elkészíti a számlát.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>3. A költségeket befolyásoló tényezők</strong></p>
+            <p class="verbatim-p">A működési költségek mértékét három fő tényező határozza meg:</p>
+            <ul class="verbatim-ul">
+              <li><strong>Szolgáltatási modell (SaaS, PaaS, IaaS):</strong> Minél magasabb szintű a szolgáltatás (pl. SaaS), annál több kezelési költséget vállal át a szolgáltató, de ez beépül az egységárba.</li>
+              <li><strong>Erőforrás-pazarlás (Over-provisioning):</strong> Ha több erőforrást (pl. több VM-et vagy RAM-ot) foglalunk le, mint amennyire szükség van, a költségek feleslegesen magasak lesznek.</li>
+              <li><strong>Adattranszfer költségek:</strong> Gyakori hiba a tervezésnél, hogy csak a számítási kapacitással számolnak, de a felhőből kifelé irányuló adatforgalom (egress traffic) jelentős tétel lehet.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>4. Optimalizálási stratégiák</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Rugalmasság (Elasticity):</strong> Az egyik leghatékonyabb költségcsökkentő eszköz. Az automatikus skálázás (Auto-scaling) révén alacsony terhelés mellett az erőforrások (és így a költségek) automatikusan csökkennek.</li>
+              <li><strong>Reserved Instances (Lefoglalt példányok):</strong> Hosszú távú elköteleződés esetén a szolgáltatók jelentős (akár 50-70%-os) kedvezményt adnak az óradíjból.</li>
+              <li><strong>Felhőhasználati irányelvek:</strong> Olyan szabályok bevezetése, amelyek automatikusan leállítják a fejlesztői környezeteket munkaidőn kívül.</li>
+            </ul>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Hogyan fogja meg a FinOps a pazarlást?</h3>
+            <p>
+              Az <strong>Over-provisioning</strong> (túlméretezett szerverek) feleslegesen égeti a pénzt éjszaka és hétvégén. Az <strong>Auto-scaling (Elasticity)</strong> és a <strong>Reserved Instance + munkaidőn kívüli leállítás</strong> együtt töredékére csökkenti a számlát!
+            </p>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>FinOps terhelés- és költség-összehasonlító</strong>
+                <small>Nézd meg a különbséget a pazarlás és az optimalizált felhő között!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip" data-p2-s3-mode="over">Over-provisioning</button>
+                <button class="btn-chip active" data-p2-s3-mode="elastic">Auto-scaling</button>
+                <button class="btn-chip" data-p2-s3-mode="ri">RI + Auto-scaling</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p2-s3" width="600" height="300"></canvas></div>
+            <div class="telemetry-bar" id="p2-s3-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P2 SEC 4 -->
+    <section id="p2-sec-4" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (5. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">4. A lehetséges kockázatok és katasztrófaforgatókönyvek azonosítása</h2>
+            <p class="verbatim-p"><u><strong>A lehetséges kockázatok és katasztrófaforgatókönyvek azonosítása</strong></u></p>
+            <p class="verbatim-p">
+              A felhőalapú környezetben a kockázatok és katasztrófaforgatókönyvek azonosítása elengedhetetlen a megfelelő kockázatkezelési stratégiák kialakításához. Lényeges megérteni a <strong>Megosztott Felelősség Modelljét (Shared Responsibility Model)</strong>: a szolgáltató (pl. AWS, Azure) felel a "felhő biztonságáért" (az alapinfrastruktúra), míg az ügyfél felel a "felhőben lévő biztonságért" (az adatok, alkalmazások, konfigurációk).
+            </p>
+            <p class="verbatim-p"><strong>1. Biztonsági kockázatok</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Adatszivárgás és illetéktelen hozzáférés:</strong> A több bérlős (<em>multi-tenancy</em>) környezet miatt fennáll a veszély, hogy egy támadó vagy egy másik bérlő hozzáfér az adatokhoz.</li>
+              <li><strong>Virtualizációs támadások:</strong> „VM escape” kockázatát, ahol a támadó a virtuális gépből kitörve közvetlenül a hypervisort vagy más bérlők erőforrásait támadja.</li>
+              <li><strong>DoS és DDoS támadások:</strong> A felhőerőforrások elérhetetlenné tétele a szolgáltatások megbénításával.</li>
+              <li><strong>DoS-on-Pricing (Költség alapú támadás):</strong> Használatarányos modellben a támadó mesterségesen generált forgalommal anyagilag is tönkreteheti a szervezetet.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>2. Üzleti és működési kockázatok</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Szolgáltatófüggőség (Vendor Lock-in):</strong> A specifikus API-k és tárolási formátumok miatt nehéz és költséges a váltás egy másik szolgáltatóra.</li>
+              <li><strong>Megfelelőségi kockázat (Compliance):</strong> Hol tárolják az adatokat? Megfelel-e a szolgáltató a helyi szabályozásoknak (pl. GDPR)?</li>
+              <li><strong>Átláthatóság hiánya:</strong> A felhasználónak nincs rálátása a szolgáltató belső folyamataira és fizikai infrastruktúrájára.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>3. Katasztrófaforgatókönyvek (Disaster Scenarios)</strong></p>
+            <p class="verbatim-p">A katasztrófa minden olyan esemény, amely jelentős adatvesztéssel vagy a szolgáltatás tartós leállásával jár.</p>
+            <ul class="verbatim-ul">
+              <li><strong>Szolgáltatói szintű leállás (Cloud Provider Outage):</strong> Amikor egy teljes régió vagy egy kritikus szolgáltatás (pl. DNS, hitelesítés) leáll a szolgáltatónál.</li>
+              <li><strong>Adatmegsemmisülés:</strong> Fizikai meghibásodás, szoftveres hiba vagy szándékos törlés (pl. kompromittált adminisztrátori fiók) miatti végleges adatvesztés.</li>
+              <li><strong>Hálózati elszigetelődés:</strong> A szervezet és a felhő közötti kapcsolat megszakadása, ami miatt a szolgáltatások elérhetetlenné válnak a felhasználók számára.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>4. Megoldási és helyreállítási mechanizmusok</strong></p>
+            <p class="verbatim-p">A katasztrófa-helyreállítás (DR) tervezése során két kulcsfogalmat használunk:</p>
+            <ol class="verbatim-ol">
+              <li><strong>RTO (Recovery Time Objective):</strong> A maximális idő, ameddig a rendszer állhat a helyreállítás alatt.</li>
+              <li><strong>RPO (Recovery Point Objective):</strong> A maximális adatmennyiség (időben kifejezve), ami elveszhet (pl. 1 órányi adat).</li>
+            </ol>
+            <p class="verbatim-p"><strong>Javasolt mechanizmusok a védelemre:</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Resource Replication (Erőforrás-replikáció):</strong> Az adatok és VM-ek folyamatos másolása egy másik földrajzi régióba.</li>
+              <li><strong>Failover System (Átállási rendszer):</strong> Olyan mechanizmus, amely hiba esetén automatikusan átirányítja a forgalmat a működő (redundáns) erőforrásokra.</li>
+              <li><strong>Cloud Storage Device Redundancy:</strong> Az adatok több fizikai egységen történő tárolása a hardverhibák kivédésére.</li>
+            </ul>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Különleges felhős veszélyek (vizsga-kedvencek!)</h3>
+            <ul>
+              <li><strong>VM Escape:</strong> Kitörés a virtuális gépből a hypervisorra.</li>
+              <li><strong>DoS-on-Pricing:</strong> A támadó nem lebénít, hanem <em>csődbe visz</em> az auto-scaling számlájával!</li>
+              <li><strong>Vendor Lock-in:</strong> Egyedi API-k miatt nehéz szolgáltatót váltani.</li>
+            </ul>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Felhő-kockázat &amp; Katasztrófa (DR) szimulátor</strong>
+                <small>Teszteld a támadásokat és a régiós Failover működését!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p2-s4-sc="outage">Régiós leállás</button>
+                <button class="btn-chip" data-p2-s4-sc="vmescape">VM Escape</button>
+                <button class="btn-chip" data-p2-s4-sc="dospricing">DoS-on-Pricing</button>
+                <button class="btn-chip" data-p2-s4-sc="lockin">Vendor Lock-in</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p2-s4" width="600" height="310"></canvas></div>
+            <div class="telemetry-bar" id="p2-s4-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P2 SEC 5 -->
+    <section id="p2-sec-5" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (6–7. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">5. Helyszíni és külső biztonsági mentési stratégia kialakítása</h2>
+            <p class="verbatim-p"><u><strong>Helyszíni és külső biztonsági mentési stratégia kialakítása</strong></u></p>
+            <p class="verbatim-p">
+              A hatékony biztonsági mentési stratégia (Backup Strategy) létfontosságú az adatok védelme és a <strong>Katasztrófa-helyreállítás (Disaster Recovery - DR)</strong> szempontjából. A helyszíni (On-premises) és külső (Offsite/Cloud) biztonsági mentések kombinációja biztosítja az adatok magas szintű <strong>redundanciáját</strong> és elérhetőségét.
+            </p>
+            <p class="verbatim-p"><strong>1. Mentési Stratégia Alapjai</strong></p>
+            <ul class="verbatim-ul">
+              <li>
+                <strong>Célok és Követelmények Meghatározása (RTO és RPO):</strong>
+                <ul class="verbatim-ul">
+                  <li>Határozzuk meg az üzleti folytonossághoz szükséges <strong>Helyreállítási Időcél (RTO – Recovery Time Objective)</strong> – mennyi idő alatt kell helyreállítani a szolgáltatást – és a <strong>Helyreállítási Ponthatár (RPO – Recovery Point Objective)</strong> – mennyi adatvesztést engedhetünk meg (az utolsó mentés óta eltelt idő) – értékeit.</li>
+                  <li>Ezek az értékek határozzák meg a mentési gyakoriságot és a helyreállítási sebességet.</li>
+                </ul>
+              </li>
+              <li>
+                <strong>Mentési Eszközök és Infrastruktúra Kiválasztása:</strong>
+                <ul class="verbatim-ul"><li>Válasszuk ki a megfelelő tárolóeszközöket (dedikált mentési szerver, <strong>NAS, SAN</strong>) és szoftvereket a helyszíni és felhőalapú mentések kezelésére.</li></ul>
+              </li>
+            </ul>
+
+            <p class="verbatim-p"><strong>2. Helyszíni Biztonsági Mentési Stratégia</strong></p>
+            <p class="verbatim-p">A helyszíni mentés gyors helyreállítást tesz lehetővé a kisebb hibák (pl. fájl törlése, szerverhiba) esetén.</p>
+            <ul class="verbatim-ul">
+              <li>
+                <strong>Mentési Típusok és Eljárások:</strong>
+                <ul class="verbatim-ul"><li>Alkalmazzunk megfelelő mentési típusokat: <strong>teljes mentés (Full Backup), differenciális mentés</strong> (az utolsó teljes mentés óta változott adatok) és <strong>inkrementális mentés</strong> (az utolsó mentés óta változott adatok).</li></ul>
+              </li>
+              <li>
+                <strong>Automatizálás és Védelem:</strong>
+                <ul class="verbatim-ul">
+                  <li>Állítsunk be <strong>automatikus, ütemezett mentéseket</strong> a manuális hibaforrások kiküszöbölésére.</li>
+                  <li>Biztosítsuk az adatok <strong>titkosítását</strong> a mentési folyamat során és a tárolás közben (<strong>Encryption at Rest</strong>).</li>
+                </ul>
+              </li>
+              <li>
+                <strong>Mentések Tesztelése (Verifikáció):</strong>
+                <ul class="verbatim-ul"><li>Rendszeresen teszteljük a mentési folyamatokat és végezzünk <strong>helyreállítási gyakorlatokat (Restore Drills)</strong>, hogy megbizonyosodjunk a mentések integritásáról és a helyreállítási idő (RTO) eléréséről.</li></ul>
+              </li>
+            </ul>
+
+            <p class="verbatim-p"><strong>3. Külső (Felhőalapú) Biztonsági Mentési Stratégia</strong></p>
+            <p class="verbatim-p">A külső mentés védi az adatokat a teljes helyszíni katasztrófák (tűz, áradás) ellen.</p>
+            <ul class="verbatim-ul">
+              <li>
+                <strong>Szolgáltató és Tároló Kiválasztása:</strong>
+                <ul class="verbatim-ul"><li>Válasszunk egy megbízható felhőszolgáltatót (<strong>Cloud Storage</strong>, pl. Amazon S3, Google Cloud Storage, Microsoft Azure Blob Storage), amely megfelel a szabályozási követelményeknek (Compliance).</li></ul>
+              </li>
+              <li>
+                <strong>Adattovábbítás és Redundancia:</strong>
+                <ul class="verbatim-ul">
+                  <li>Biztosítsuk az adatok <strong>titkosított továbbítását</strong> a felhőbe (<strong>Encryption in Transit</strong>, pl. SSL/TLS) a szállítás közbeni támadásoktól való védelem érdekében.</li>
+                  <li>Használjunk <strong>földrajzilag elkülönített külső helyszíneket (Cross-Region Replication)</strong> az adatok magasabb redundanciájának és rendelkezésre állásának növelésére.</li>
+                </ul>
+              </li>
+              <li>
+                <strong>Adat-hozzáférési Szabályok és Megőrzési Idő:</strong>
+                <ul class="verbatim-ul"><li>Állítsunk be szigorú hozzáférési szabályokat (<strong>IAM/RBAC</strong>) a felhőben tárolt mentési adatokhoz. + megfelelő <strong>adatmegőrzési időt (Retention Policy)</strong>.</li></ul>
+              </li>
+            </ul>
+
+            <p class="verbatim-p"><strong>4. Kombinált Mentési Stratégia – A 3-2-1 Szabály</strong></p>
+            <p class="verbatim-p">A legmagasabb szintű adatvédelem a helyszíni és a külső mentések integrált alkalmazásával érhető el.</p>
+            <ul class="verbatim-ul">
+              <li>
+                <strong>3-2-1 Mentési Szabály Alkalmazása:</strong>
+                <ul class="verbatim-ul">
+                  <li><strong>3</strong> – Tartsunk <strong>3 példányt</strong> minden fontos adatból (az eredeti és két másolat).</li>
+                  <li><strong>2</strong> – Ebből legalább <strong>2 példány</strong> legyen <strong>különböző fizikai adathordozón</strong> (pl. merevlemez és szalag vagy SSD és Cloud Storage).</li>
+                  <li><strong>1</strong> – Legalább <strong>1 példány</strong> tárolódjon <strong>külső helyszínen (Offsite)</strong> vagy a felhőben, fizikailag elkülönítve az elsődleges adatközponttól.</li>
+                </ul>
+              </li>
+              <li>
+                <strong>Mentési Adatok Szinkronizálása és Immutabilitás:</strong>
+                <ul class="verbatim-ul">
+                  <li>Biztosítsuk az adatok szinkronizálását a helyszíni és külső mentések között.</li>
+                  <li>Fontos a felhőalapú <strong>Immutabilitás (Adat megváltoztathatatlansága)</strong> beállítása a zsarolóvírus (Ransomware) elleni védelem érdekében – a mentett adatok törlése vagy módosítása egy ideig lehetetlenné válik.</li>
+                </ul>
+              </li>
+              <li>
+                <strong>Rendszeres Felülvizsgálat és Frissítés:</strong>
+                <ul class="verbatim-ul"><li>Rendszeresen vizsgáljuk felül a stratégiát a változó üzleti igények, a technológiai fejlődés és a felhőszolgáltatói ajánlatok figyelembevételével.</li></ul>
+              </li>
+            </ul>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>3-2-1 szabály + Immutabilitás</h3>
+            <p>
+              <strong>3 példány</strong>, <strong>2 különböző adathordozón</strong>, ebből <strong>1 külső helyszínen</strong> (felhőben). A zsarolóvírusok ellen ma a legjobb fegyver a felhős <strong>Immutabilitás</strong>: hiába szerzi meg a támadó a jelszót, a zárolt mentést nem tudja törölni!
+            </p>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>3-2-1 Backup, Mentéstípusok &amp; Ransomware teszt</strong>
+                <small>Válts a 3-2-1 szabály, a mentéstípusok és a zsarolóvírus-teszt között!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p2-s5-mode="rule321">3-2-1 Szabály</button>
+                <button class="btn-chip" data-p2-s5-mode="types">Full / Diff / Inc</button>
+                <button class="btn-chip" data-p2-s5-mode="ransom">Ransomware teszt</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p2-s5" width="600" height="305"></canvas></div>
+            <div class="telemetry-bar" id="p2-s5-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P2 SEC 6 -->
+    <section id="p2-sec-6" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (7–9. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">6. A felhőalapú rendszerek felügyelete és a felhőbiztonság kezelése</h2>
+            <p class="verbatim-p"><u><strong>A felhőalapú rendszerek felügyelete (Cloud Monitoring és Observability)</strong></u></p>
+            <p class="verbatim-p">
+              A felhőalapú rendszerek felügyelete kritikus fontosságú a <strong>megbízhatóság</strong>, a <strong>teljesítmény</strong>, az <strong>operatív hatékonyság</strong> és a <strong>biztonság</strong> szempontjából. A modern felügyelet már az <strong>észlelhetőségre (Observability)</strong> fókuszál, amely a metrikák, a naplók és a trace-ek (elosztott nyomkövetés) kombinációját használja a rendszer belső állapotának megértésére.
+            </p>
+            <p class="verbatim-p"><strong>1. Monitoring mechanizmusok</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>SLA Monitor (Service Level Agreement Monitor):</strong> Folyamatosan méri a szolgáltatás minőségi mutatóit (pl. rendelkezésre állás, válaszidő). Ha a szolgáltató nem teljesíti a vállalt szinteket, ez a mechanizmus szolgáltat bizonyítékot a kártérítéshez.</li>
+              <li><strong>Pay-per-use Monitor:</strong> A használatarányos elszámolás alapja. Méri az erőforrás-fogyasztást (pl. hálózati forgalom, tárolási idő), és továbbítja az adatokat a számlázási rendszernek.</li>
+              <li><strong>Cloud Usage Monitor:</strong> Általános célú megfigyelő, amely az erőforrások állapotát követi (CPU terhelés, memória-kihasználtság). Kritikus az automatikus skálázáshoz (Auto-scaling).</li>
+              <li><strong>Audit Monitor:</strong> A biztonsági és szabályozási megfelelőséget (compliance) figyeli. Naplózza a hozzáféréseket és a rendszer módosításait, ami elengedhetetlen a későbbi vizsgálatokhoz.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>2. Operatív felügyelet és műszerfalak Management Console (Kezelőkonzol).</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Láthatóság (Visibility):</strong> Mivel nincs fizikai hozzáférés a szerverekhez, a logikai láthatóság (dashboardok, grafikonok) válik döntővé.</li>
+              <li><strong>Riasztási rendszerek (Alerting):</strong> A felügyelet nem passzív tevékenység. Küszöbértékeket (thresholds) kell definiálni, amelyek elérésekor a rendszer automatikus értesítést küld (pl. ha a processzorterhelés 80% fölé emelkedik).</li>
+              <li><strong>Teljesítménymutatók (KPI-k):</strong> A felügyeletnek olyan üzleti mutatókat is követnie kell, mint az alkalmazás válaszideje a végfelhasználó felé, nem csak a szerver nyers adatait.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>3. Erőforrás-kezelés és adminisztráció (Resource Management)</strong></p>
+            <p class="verbatim-p">A felügyelet eredményeit a <strong>Resource Management System</strong> (Erőforrás-kezelő rendszer) dolgozza fel:</p>
+            <ul class="verbatim-ul">
+              <li><strong>Self-Service Portals:</strong> Lehetővé teszik a felhasználók számára, hogy a felügyeleti adatok alapján maguk módosítsák az erőforrásaikat (pl. több memóriát rendeljenek egy VM-hez).</li>
+              <li><strong>Központosított adminisztráció:</strong> Segítségével egységesen kezelhetők a különböző felhőmodellek (pl. hibrid környezetben mind a privát, mind a nyilvános rész felügyelete egy helyen látszik).</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>4. Kormányzás (Governance) és szabályozás</strong></p>
+            <p class="verbatim-p">A felügyelet legmagasabb szintje a <strong>Governance</strong>, ami a szabályok betartatását jelenti:</p>
+            <ul class="verbatim-ul">
+              <li><strong>Policy Enforcement:</strong> Automatikus szabályok, amelyek megakadályozzák a nem engedélyezett műveleteket (pl. nem indítható szerver egy bizonyos régióban, vagy nem hozható létre titkosítatlan adattároló).</li>
+              <li><strong>Költségkontroll:</strong> A felügyeleti adatok alapján a "szellem-erőforrások" (használaton kívüli, de fizetős VM-ek) azonosítása és leállítása.</li>
+            </ul>
+
+            <p class="verbatim-p" style="margin-top:16px;"><u><strong>A felhőbiztonság kezelése (Cloud Security)</strong></u></p>
+            <p class="verbatim-p">
+              A felhőbiztonság (Cloud Security) célja a felhőalapú rendszerek, adatok és alkalmazások védelme a különböző fenyegetésekkel szemben. A felhőben a biztonsági stratégia alapja a <strong>Megosztott Felelősségi Modell (Shared Responsibility Model)</strong>, ahol a felhőszolgáltató és az ügyfél felelőssége elválik.
+            </p>
+            <p class="verbatim-p"><strong>1. Megosztott felelősségi modell (Shared Responsibility Model)</strong></p>
+            <p class="verbatim-p">A biztonság nem kizárólag a szolgáltató feladata. A felelősség megoszlik a szolgáltatási modell függvényében:</p>
+            <ul class="verbatim-ul">
+              <li><strong>IaaS:</strong> A szolgáltató felel a fizikai biztonságért és a hypervisorért. A felhasználó felel az operációs rendszerért, az alkalmazásokért és az adatokért.</li>
+              <li><strong>PaaS:</strong> A szolgáltató kezeli a platformot és a futtatókörnyezetet is.</li>
+              <li><strong>SaaS:</strong> A szolgáltató felel szinte mindenért, a felhasználó csupán a jogosultságokért és az adatok beviteléért.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>2. Identitás- és hozzáférés-kezelés (Identity and Access Management - IAM)</strong></p>
+            <p class="verbatim-p">Az IAM a felhőbiztonság "új védvonala".</p>
+            <ul class="verbatim-ul">
+              <li>Az <strong>Authentication</strong> (hitelesítés) és <strong>Authorization</strong> (felhatalmazás) folyamata. Ide tartozik a többfaktoros hitelesítés (<strong>MFA</strong>) és a szerepkör alapú hozzáférés-szabályozás (<strong>RBAC</strong>).</li>
+              <li><strong>Single Sign-On (SSO):</strong> SSO jelentőségét, amely lehetővé teszi, hogy a felhasználó egyetlen hitelesítéssel több felhőszolgáltatást is elérjen, csökkentve a jelszavakkal kapcsolatos kockázatokat.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>3. Adatvédelem és titkosítás</strong></p>
+            <p class="verbatim-p">Az adatok védelme két állapotban kritikus:</p>
+            <ul class="verbatim-ul">
+              <li><strong>Data-at-Rest (tárolt adatok):</strong> Az adattárolók (Cloud Storage Device) titkosítása. <strong>Public Key Infrastructure (PKI)</strong> használatát a kulcskezeléshez.</li>
+              <li><strong>Data-in-Transit (továbbított adatok):</strong> A hálózati forgalom titkosítása (pl. TLS/SSL protokollokkal), hogy megelőzzük a lehallgatást.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>4. Felhő-specifikus biztonsági mechanizmusok</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Hardened Virtual Server Images:</strong> Olyan előre konfigurált VM-sablonok, amelyekből minden felesleges szolgáltatást eltávolítottak a támadási felület csökkentése érdekében.</li>
+              <li><strong>Cloud Security Groups:</strong> Virtuális tűzfalak, amelyek szabályozzák a forgalmat a virtuális gépek és a külvilág között (mikroszegmentáció).</li>
+              <li><strong>Digital Signature &amp; Hashing:</strong> Az adatok sértetlenségének (integritásának) és a küldő hitelességének igazolására szolgáló kriptográfiai eszközök.</li>
+            </ul>
+
+            <p class="verbatim-p"><strong>5. Hálózati biztonság és elszigetelés</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Logical Network Perimeter:</strong> A hálózat logikai szegmentálása (VPC/VNet), amely biztosítja, hogy az egyik bérlő ne láthasson rá a másik forgalmára.</li>
+              <li><strong>Intrusion Detection/Prevention (IDS/IPS):</strong> A felhőben is alapvető a gyanús forgalmi minták figyelése és blokkolása.</li>
+            </ul>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Observability + IAM („az új védvonal”)</h3>
+            <p>
+              A felhőben nincs fizikai szerverszobád, ezért <strong>Observability</strong> (metrikák + naplók + trace-ek) és <strong>Governance</strong> (automatikus tiltó szabályok, szellem-VM leállítás) adja a kontrollt, biztonsági oldalon pedig az <strong>IAM (MFA/RBAC/SSO)</strong>, a kettős titkosítás és a Security Groupok!
+            </p>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Cloud Monitoring &amp; Cloud Security áttekintő</strong>
+                <small>Válts a Felügyelet (4 Monitor) és a Felhőbiztonság rétegei között!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p2-s6-tab="monitor">Felügyelet &amp; Governance</button>
+                <button class="btn-chip" data-p2-s6-tab="iam">Felhőbiztonság &amp; IAM</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p2-s6" width="600" height="305"></canvas></div>
+            <div class="telemetry-bar" id="p2-s6-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <main id="main-p3" class="container" hidden>
+    <!-- P3 INTRO -->
+    <section id="p3-intro" class="hero-card section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1/16. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <p class="eyebrow">Gyakorlati rész • 3. Tétel</p>
+            <h1 class="thesis-title">
+              3. TÉTEL: Az adatvizualizáció alapvető fogalmai, kialakulásának története, a vizuális érzékelés szerepe; Adatabsztrakció, adattípusok, az adatok előkészítése a vizualizációhoz; Feladatok és célok, feladatabsztrakció; A vizualizáció tervezési folyamata; Kategorikus, numerikus, ordinális, időben változó és geográfiai adatok megjelenítési lehetőségei; Fák, gráfok és hálózatok vizualizációja; Interakció, skálázhatóság, animáció, színek.
+            </h1>
+            <hr class="thesis-divider" />
+            <p class="verbatim-p">
+              Az adatvizualizáció az adatok vizuális reprezentációja, amely segít az információk értelmezésében és kommunikálásában. Az alapvető célja, hogy bonyolult adatokat egyszerű, könnyen értelmezhető formában jelenítsen meg, ezzel segítve a döntéshozatalt és a problémamegoldást.
+            </p>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Áttekintés &amp; felépítés</div>
+          <div class="explain-box">
+            <h3>Miről szól a gyakorlati 3. tétel?</h3>
+            <p>
+              Az <strong>adatvizualizáció teljes módszertanát</strong> foglalja össze: történet és emberi érzékelés (Gestalt, pre-attentív feldolgozás), adat- és feladatabsztrakció, tervezési folyamat, <strong>minden adattípus diagramtípusai</strong> (kategorikus, numerikus, ordinális, idősor, térkép, fa, gráf, hálózat), végül az interakció, skálázhatóság, animáció és színvakság-barát színhasználat.
+            </p>
+            <div class="roadmap-grid">
+              <div class="roadmap-item"><strong>1.</strong> Alapfogalmak, Történet &amp; Érzékelés</div>
+              <div class="roadmap-item"><strong>2.</strong> Absztrakció, Típusok &amp; Előkészítés</div>
+              <div class="roadmap-item"><strong>3.</strong> Feladatabsztrakció &amp; Tervezési ciklus</div>
+              <div class="roadmap-item"><strong>4–5.</strong> Diagramtípusok minden adattípushoz</div>
+              <div class="roadmap-item"><strong>6.</strong> Fák, Gráfok &amp; Hálózatok (Sankey)</div>
+              <div class="roadmap-item"><strong>7.</strong> Interakció, Animáció &amp; Színek</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P3 SEC 1 -->
+    <section id="p3-sec-1" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (1–2. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">1. Alapvető fogalmak, kialakulásának története, a vizuális érzékelés szerepe</h2>
+            <p class="verbatim-p"><u><strong>Alapvető Fogalmak</strong></u></p>
+            <ul class="verbatim-ul">
+              <li><strong>Adat:</strong> Mindenféle nyers információ, amelyből következtetéseket vonhatunk le. Lehet számok, szöveg, képek, stb.</li>
+              <li><strong>Vizualizáció:</strong> Az adatok grafikus vagy vizuális megjelenítése, amely lehetővé teszi az információ gyors és hatékony feldolgozását.</li>
+              <li><strong>Grafikonok:</strong> Olyan diagramok, amelyek különböző adatokat mutatnak be. Például vonaldiagramok, oszlopdiagramok, kördiagramok, stb.</li>
+              <li><strong>Interaktivitás:</strong> Az interaktív adatvizualizációk lehetőséget biztosítanak a felhasználóknak, hogy különböző nézőpontokból vizsgálják meg az adatokat, például a diagramok zoomolásával vagy az adatok szűrésével.</li>
+              <li><strong>Esztétika:</strong> A vizualizáció vizuális elemei, mint a színek, formák és elrendezés, amelyek befolyásolják az adatok értelmezésének könnyedségét és hatékonyságát.</li>
+            </ul>
+
+            <p class="verbatim-p"><u><strong>Kialakulásának Története</strong></u></p>
+            <p class="verbatim-p">Az adatvizualizáció története több évszázadra nyúlik vissza, és az adatok megértésének és kommunikációjának szükséglete hívta életre.</p>
+            <ul class="verbatim-ul">
+              <li><strong>Korai Pionírok:</strong> Az 1600-as években John Graunt és William Petty a statisztikák és a demográfiai adatok vizualizálásával járultak hozzá a modern adatvizualizáció alapjainak lefektetéséhez.</li>
+              <li><strong>William Playfair:</strong> Az 1700-as évek végén William Playfair számos modern diagram típus, mint például a vonaldiagram és a kördiagram feltalálójaként ismert. Munkái az adatvizualizáció úttörőinek számítanak.</li>
+              <li><strong>Florence Nightingale:</strong> Az 1850-es években Florence Nightingale a kördiagramot használta a kórházi halálozási arányok bemutatására, ezzel demonstrálva a vizuális adatmegjelenítés erejét a közegészségügyben.</li>
+              <li><strong>20. Század:</strong> Az 1900-as évek közepére az adatvizualizáció fejlődése felgyorsult, és a számítástechnika térnyerésével egyre komplexebb vizualizációk váltak lehetővé.</li>
+              <li><strong>Digitális Forradalom:</strong> Az internet és a modern szoftverek megjelenésével az adatvizualizáció rendkívül gyorsan fejlődött, és ma már a mindennapi élet szerves részét képezi.</li>
+            </ul>
+
+            <p class="verbatim-p"><u><strong>A Vizuális Érzékelés Szerepe</strong></u></p>
+            <p class="verbatim-p">A vizuális érzékelés kulcsszerepet játszik az adatvizualizációban, mivel az emberi agy képes gyorsan feldolgozni és értelmezni a látott információkat.</p>
+            <ul class="verbatim-ul">
+              <li><strong>Gestalt Elvek:</strong> Az emberek hajlamosak bizonyos vizuális minták alapján csoportosítani az információkat, mint például a közelség, hasonlóság vagy folytatás elvei alapján.</li>
+              <li><strong>Pre-attentív Feldolgozás:</strong> A vizuális információk egy része automatikusan, tudatosság nélkül kerül feldolgozásra, például a színek, formák és mozgás azonosítása.</li>
+              <li><strong>Szín Percepció:</strong> A színek nagy hatással vannak arra, hogy hogyan értelmezzük az adatokat. Például a piros gyakran figyelmeztetést jelöl, míg a zöld pozitív jelentést hordozhat.</li>
+              <li><strong>Vizuális Hierarchia:</strong> Az adatvizualizáció során fontos a vizuális hierarchia létrehozása, amely segít a nézőknek az információk fontossági sorrendjének megértésében.</li>
+            </ul>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Miért működnek a jó grafikonok egy szempillantás alatt?</h3>
+            <p>
+              Az emberi látókéreg tudatos gondolkodás nélkül (<strong>pre-attentív módon</strong>) kiszúrja a szín- és méretbeli eltéréseket, és a <strong>Gestalt elvek</strong> (közelség, hasonlóság, folytatás) alapján automatikusan csoportokba rendezi a pontokat!
+            </p>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Vizuális érzékelés &amp; Történeti labor</strong>
+                <small>Próbáld ki a Pre-attentív, Gestalt és Történet nézeteket!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p3-s1-mode="preattentive">Pre-attentív</button>
+                <button class="btn-chip" data-p3-s1-mode="proximity">Közelség</button>
+                <button class="btn-chip" data-p3-s1-mode="similarity">Hasonlóság</button>
+                <button class="btn-chip" data-p3-s1-mode="history">Történet</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p3-s1" width="600" height="270"></canvas></div>
+            <div class="telemetry-bar" id="p3-s1-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P3 SEC 2 -->
+    <section id="p3-sec-2" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (2–3. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">2. Adatabsztrakció, adattípusok és az adatok előkészítése</h2>
+            <p class="verbatim-p">
+              <u><strong>Az adatabsztrakció</strong></u> az a folyamat, amely során a nyers adatokból lényeges információkat nyerünk ki, hogy egyszerűbb és kezelhetőbb formában ábrázoljuk őket. Ez a folyamat segít az adatok közötti mintázatok és összefüggések felismerésében, miközben elvonatkoztat a részletektől, amelyek kevésbé fontosak az adott elemzés szempontjából.
+            </p>
+            <p class="verbatim-p"><strong>Fő lépések:</strong></p>
+            <ol class="verbatim-ol">
+              <li><strong>Adatok Gyűjtése:</strong> Nyers adatokat gyűjtünk különböző forrásokból, például szenzorokból, adatbázisokból vagy internetes forrásokból.</li>
+              <li><strong>Adatok Szűrése:</strong> Kiválogatjuk azokat az adatokat, amelyek relevánsak az adott vizsgálat szempontjából, és eltávolítjuk a felesleges vagy zajos adatokat.</li>
+              <li><strong>Adatok Átalakítása:</strong> Az adatok formátumának módosítása, hogy könnyebben feldolgozhatók legyenek. Például kategóriák létrehozása vagy numerikus értékek skálázása.</li>
+              <li><strong>Adatok Aggregálása:</strong> Az adatok összesítése és csoportosítása, hogy átfogóbb képet kapjunk a vizsgálat tárgyáról.</li>
+              <li><strong>Adatok Vizualizációja:</strong> A feldolgozott adatok vizuális megjelenítése, amely segít az információk gyors és hatékony értelmezésében.</li>
+            </ol>
+
+            <p class="verbatim-p"><u><strong>Adattípusok</strong></u></p>
+            <p class="verbatim-p">Az adatok különböző formátumokban és típusokban jelenhetnek meg, amelyek befolyásolják a feldolgozásukat és vizualizációjukat. Az adattípusok három fő kategóriába sorolhatók:</p>
+            <p class="verbatim-p"><strong>1. Numerikus Adatok</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Folytonos Adatok:</strong> Olyan adatok, amelyek végtelen számú értéket vehetnek fel egy adott tartományon belül (pl. hőmérséklet, magasság).</li>
+              <li><strong>Diszkrét Adatok:</strong> Olyan adatok, amelyek csak korlátozott számú, különálló értéket vehetnek fel (pl. darabszám, pontszám).</li>
+            </ul>
+            <p class="verbatim-p"><strong>2. Kategorikus Adatok</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Névleges Adatok:</strong> Olyan adatok, amelyek kategóriákba sorolhatók, de ezek között nincs természetes sorrend (pl. nem, vércsoport).</li>
+              <li><strong>Rendezett Adatok:</strong> Olyan adatok, amelyek kategóriákba sorolhatók és ezek között természetes sorrend van (pl. oktatási szintek, minősítések).</li>
+            </ul>
+            <p class="verbatim-p"><strong>3. Szöveges Adatok</strong></p>
+            <ul class="verbatim-ul">
+              <li>Szöveges adatok olyan információk, amelyek szavakból vagy mondatokból állnak, és gyakran szükséges szövegbányászati technikákat alkalmazni a feldolgozásukhoz.</li>
+            </ul>
+
+            <p class="verbatim-p" style="margin-top:14px;"><u><strong>Az Adatok Előkészítése a Vizualizációhoz</strong></u></p>
+            <p class="verbatim-p">Az adatok előkészítése a vizualizációhoz kritikus lépés, amely biztosítja, hogy az adatok megfelelően és érthetően jelenjenek meg.</p>
+            <p class="verbatim-p"><strong>1. Adattisztítás</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Hiányzó Adatok Kezelése:</strong> A hiányzó értékek felderítése és kezelése, például a hiányzó értékek kitöltésével vagy eltávolításával.</li>
+              <li><strong>Zajos Adatok Eltávolítása:</strong> Olyan adatok eltávolítása, amelyek nem relevánsak vagy hibásak, és torzíthatják a vizualizációt.</li>
+            </ul>
+            <p class="verbatim-p"><strong>2. Adatok Normalizálása</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Skálázás:</strong> Az adatok átskálázása egy adott tartományba, például a minimum-maximum skálázás vagy a z-score normalizáció alkalmazása.</li>
+              <li><strong>Standardizálás:</strong> Az adatok középértékre és szórásra történő normalizálása, hogy az adatok összehasonlíthatóvá váljanak.</li>
+            </ul>
+            <p class="verbatim-p"><strong>3. Adatok Kódolása</strong></p>
+            <ul class="verbatim-ul"><li><strong>Kategorikus Adatok Kódolása:</strong> Kategorikus adatokat numerikus formába alakítjuk, például one-hot encoding vagy label encoding segítségével.</li></ul>
+            <p class="verbatim-p"><strong>4. Adatok Aggregálása és Csoportosítása</strong></p>
+            <ul class="verbatim-ul"><li>Az adatokat aggregálhatjuk, hogy egyszerűsítsük a vizualizációt, például összegezhetjük vagy átlagolhatjuk az adatokat bizonyos időszakokra vagy kategóriákra vonatkozóan.</li></ul>
+            <p class="verbatim-p"><strong>5. Adatok Kiválasztása és Szűrése</strong></p>
+            <ul class="verbatim-ul"><li>A vizualizációhoz csak a legfontosabb adatokat választjuk ki, hogy elkerüljük a túlterhelést és fókuszáltabb képet kapjunk.</li></ul>
+
+            <p class="verbatim-p"><strong>Ajánlott Eszközök és Technikák</strong></p>
+            <ol class="verbatim-ol">
+              <li>Adattisztító Eszközök: OpenRefine, Trifacta</li>
+              <li>Adatvizualizációs Eszközök: Tableau, Power BI, D3.js</li>
+              <li>Programozási Nyelvek: Python (Pandas, Matplotlib, Seaborn), R (ggplot2)</li>
+            </ol>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>„Garbage in, garbage out”</h3>
+            <p>
+              Ha egy hőmérséklet-táblázatban benne marad egy <code>999 °C</code>-os szenzorhiba vagy egy hiányzó adat, a grafikon összenyomja a valós görbét. Ezért kell először <strong>tisztítani, skálázni, kódolni és aggregálni</strong>!
+            </p>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Adat-előkészítő csővezeték (Pipeline)</strong>
+                <small>Lépdelj végig, hogyan lesz a zajos nyers adatból tiszta vizualizáció!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p3-s2-step="0">1. Nyers</button>
+                <button class="btn-chip" data-p3-s2-step="1">2. Tisztítás</button>
+                <button class="btn-chip" data-p3-s2-step="2">3. Skála &amp; Kód</button>
+                <button class="btn-chip" data-p3-s2-step="3">4. Aggregálás</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p3-s2" width="600" height="290"></canvas></div>
+            <div class="telemetry-bar" id="p3-s2-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P3 SEC 3 -->
+    <section id="p3-sec-3" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (4–6. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">3. Feladatok és célok, feladatabsztrakció, tervezési folyamat</h2>
+            <p class="verbatim-p">
+              <u><strong>A feladatok és célok</strong></u> meghatározása kulcsfontosságú az adatvizualizáció során, mivel ezek irányítják a folyamat minden lépését, beleértve az adatgyűjtést, az elemzést és a vizualizáció készítését. A feladatok és célok tisztázása biztosítja, hogy a végső vizualizáció pontosan és hatékonyan szolgálja a kívánt információátadást.
+            </p>
+            <p class="verbatim-p"><strong>Főbb Feladatokés célok:</strong></p>
+            <p class="verbatim-p"><strong>1. Adatgyűjtés:</strong> Azoknak az adatoknak az összegyűjtése, amelyek relevánsak a vizualizáció céljának eléréséhez.</p>
+            <ul class="verbatim-ul"><li>Cél: Biztosítani, hogy az összes szükséges adat rendelkezésre álljon az elemzéshez.</li></ul>
+            <p class="verbatim-p"><strong>2. Adattisztítás:</strong> Az adatok tisztítása, hogy megszabaduljunk a hibáktól és a zajtól.</p>
+            <ul class="verbatim-ul"><li>Cél: Pontos és megbízható adatbázis kialakítása.</li></ul>
+            <p class="verbatim-p"><strong>3. Adatok Elemzése:</strong> Az adatok elemzése és értelmezése a releváns információk kinyerése érdekében.</p>
+            <ul class="verbatim-ul"><li>Cél: Az adatokban rejlő mintázatok és összefüggések feltárása.</li></ul>
+            <p class="verbatim-p"><strong>4. Vizualizáció Készítése:</strong> Az adatok vizuális megjelenítése, hogy könnyen érthető formában közvetítsük az információkat.</p>
+            <ul class="verbatim-ul"><li>Cél: Az adatok egyszerű, áttekinthető és értelmezhető megjelenítése.</li></ul>
+            <p class="verbatim-p"><strong>5. Kommunikáció:</strong> Az elkészült vizualizáció kommunikálása a célközönség felé.</p>
+            <ul class="verbatim-ul"><li>Cél: Az információk hatékony átadása és megértése biztosítása.</li></ul>
+            <p class="verbatim-p"><strong>Célok:</strong><br /><strong>Tájékoztatás, Elemzés, Döntéshozatal, Kommunikáció</strong></p>
+
+            <p class="verbatim-p" style="margin-top:14px;"><u><strong>Feladatabsztrakció</strong></u></p>
+            <p class="verbatim-p">
+              A feladatabsztrakció az a folyamat, amely során a konkrét feladatokat magasabb szintű, általánosabb szempontok mentén egyszerűsítjük és foglaljuk össze. Az absztrakció segítségével a komplex problémák egyszerűbbé válnak, és könnyebben kezelhetőek a különböző elemzési és vizualizációs technikák alkalmazásával.
+            </p>
+            <p class="verbatim-p"><strong>Feladatabsztrakció Lépései:</strong></p>
+            <p class="verbatim-p"><strong>1. Célok Meghatározása:</strong> Azonosítsuk a feladat vagy projekt célját. Például: „Hogyan csökkenthetjük a termelési költségeket?”.</p>
+            <ul class="verbatim-ul"><li>Absztrakció: Egyszerűbbé válik a cél meghatározása, például: „Azonosítsuk a költségcsökkentés lehetőségeit”.</li></ul>
+            <p class="verbatim-p"><strong>2. Probléma Felosztása:</strong> A problémát kisebb, kezelhetőbb részekre bontjuk. Például: „Melyik termelési folyamat a legköltségesebb?”.</p>
+            <ul class="verbatim-ul"><li>Absztrakció: Azonosítsuk a legfontosabb költségtényezőket.</li></ul>
+            <p class="verbatim-p"><strong>3. Információgyűjtés:</strong> A szükséges információk összegyűjtése és rendszerezése. Például: „Adatokat gyűjtünk a termelési költségekről”.</p>
+            <ul class="verbatim-ul"><li>Absztrakció: Egyszerűsítve: „Gyűjtsük össze a költségekre vonatkozó adatokat”.</li></ul>
+            <p class="verbatim-p"><strong>4. Módszerek Kiválasztása:</strong> Kiválasztjuk a megfelelő elemzési és vizualizációs módszereket. Például: „Használjunk költség- és haszonelemzést”.</p>
+            <ul class="verbatim-ul"><li>Absztrakció: Azonosítsuk az elemzés legfontosabb eszközeit.</li></ul>
+            <p class="verbatim-p"><strong>5. Megoldások Javaslása:</strong> Megoldásokat dolgozunk ki a problémára. Például: „Hogyan csökkenthetjük az energiafelhasználást?”.</p>
+            <ul class="verbatim-ul"><li>Absztrakció: Találjuk meg a költségcsökkentés lehetőségeit az energiafelhasználásban.</li></ul>
+            <p class="verbatim-p"><strong>Eszközök és Technikák a Feladatabsztrakcióhoz</strong><br /><strong>Konzultáció, Szisztematikus Problémaelemzés, Vizualizációs Eszközök</strong></p>
+
+            <p class="verbatim-p" style="margin-top:14px;">
+              <u><strong>A vizualizáció tervezési folyamata</strong></u> egy strukturált megközelítés, amely biztosítja, hogy a vizualizáció céljai egyértelműek legyenek, és az eredmény pontosan, hatékonyan és érthetően jelenítse meg az adatokat.
+            </p>
+            <p class="verbatim-p"><strong>1. Specifikáció (Miért és kinek?)</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Cél és célközönség:</strong> Tisztázni kell, ki fogja nézni (vezető vagy elemző?) és mi a megválaszolandó kérdés (pl. trendkeresés vagy összehasonlítás).</li>
+              <li><strong>Feladatabsztrakció:</strong> Megfogalmazzuk, hogy mit akarunk elérni (felfedezés, magyarázat vagy döntéshozatal).</li>
+            </ul>
+            <p class="verbatim-p"><strong>2. Adatkezelés (Miből?)</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Adatelőkészítés (ETL):</strong> Az adatok gyűjtése, tisztítása és egységesítése.</li>
+              <li><strong>Adatabsztrakció:</strong> Meghatározzuk az adattípusokat (numerikus, kategorikus, időbeli), mert ez dönti el, milyen diagramot használhatunk.</li>
+            </ul>
+            <p class="verbatim-p"><strong>3. Vizuális kódolás és Megvalósítás (Hogyan?)</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Tervezés:</strong> A megfelelő vizuális csatornák (szín, méret, pozíció) és diagramtípusok kiválasztása. Itt készülnek a vázlatok (wireframe).</li>
+              <li><strong>Eszközválasztás:</strong> Technológiai döntés (pl. interaktív dashboardhoz Power BI/Tableau, egyedi fejlesztéshez D3.js).</li>
+              <li><strong>Interakció:</strong> Szűrők, nagyítás (zoom) és részletek megjelenítése (tooltip) hozzáadása.</li>
+            </ul>
+            <p class="verbatim-p"><strong>4. Validálás és Életciklus (Jó lett?)</strong></p>
+            <ul class="verbatim-ul">
+              <li><strong>Tesztelés és finomítás:</strong> Visszajelzés kérése a felhasználóktól, a hibák javítása és a vizuális zaj csökkentése.</li>
+              <li><strong>Közzététel és karbantartás:</strong> Az eredmény dokumentálása és az adatok folyamatos frissítése, hogy a vizualizáció naprakész maradjon.</li>
+            </ul>
+            <p class="verbatim-p"><strong>Vizualizációs Eszközök és Technikák</strong><br /><strong>Tableau, Power BI, D3.js</strong></p>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>A 4 kérdéses tervezési recept</h3>
+            <p>
+              <strong>1. Miért és kinek?</strong> (Specifikáció) → <strong>2. Miből?</strong> (ETL + adattípusok) → <strong>3. Hogyan?</strong> (Vizuális kódolás, wireframe, Power BI/Tableau/D3.js) → <strong>4. Jó lett?</strong> (Felhasználói teszt és karbantartás).
+            </p>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>4 fázisú vizualizáció-tervezési ciklus</strong>
+                <small>Kattints a fázisokra a kulcslépések megtekintéséhez!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p3-s3-phase="0">1. Specifikáció</button>
+                <button class="btn-chip" data-p3-s3-phase="1">2. Adatkezelés</button>
+                <button class="btn-chip" data-p3-s3-phase="2">3. Kódolás</button>
+                <button class="btn-chip" data-p3-s3-phase="3">4. Validálás</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p3-s3" width="600" height="295"></canvas></div>
+            <div class="telemetry-bar" id="p3-s3-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P3 SEC 4 -->
+    <section id="p3-sec-4" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (7–8. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">4. Kategorikus és numerikus adatok megjelenítési lehetőségei</h2>
+            <p class="verbatim-p"><u><strong>Kategorikus Adatok Megjelenítési Lehetőségei</strong></u></p>
+            <p class="verbatim-p">
+              A kategorikus adatok olyan adatokat jelentenek, amelyek különböző kategóriákba vagy csoportokba sorolhatók, de nincs közöttük természetes sorrend. Például: nemek, országok, vércsoportok.
+            </p>
+            <p class="verbatim-p">Megjelenítési Technikák:</p>
+            <p class="verbatim-p"><strong>1. Oszlopdiagram (Bar Chart)</strong></p>
+            <ul class="verbatim-ul">
+              <li>Ideális arra, hogy összehasonlítsuk a különböző kategóriákhoz tartozó értékeket.</li>
+              <li>Könnyen olvasható és értelmezhető.</li>
+            </ul>
+            <p class="verbatim-p"><strong>2. Kördiagram (Pie Chart)</strong></p>
+            <ul class="verbatim-ul">
+              <li>Alkalmas arra, hogy megmutassuk, hogyan oszlanak meg az adatok különböző kategóriák között.</li>
+              <li>Jobban használható, ha kevés kategóriánk van.</li>
+            </ul>
+            <p class="verbatim-p"><strong>3. Sávdiagram (Stacked Bar Chart)</strong></p>
+            <ul class="verbatim-ul">
+              <li>Kategóriák összesített adatait mutatja be, egymásra helyezett sávokban.</li>
+              <li>Jó választás több kategória összehasonlítására.</li>
+            </ul>
+            <p class="verbatim-p"><strong>4. Mozaikdiagram (Mosaic Plot)</strong></p>
+            <ul class="verbatim-ul">
+              <li>Több kategória együttes megjelenítése.</li>
+              <li>Jó arra, hogy a kategóriák közötti kapcsolatokat és arányokat bemutassuk.</li>
+            </ul>
+
+            <p class="verbatim-p" style="margin-top:14px;"><u><strong>Numerikus Adatok Megjelenítési Lehetőségei</strong></u></p>
+            <p class="verbatim-p">
+              A numerikus adatok olyan adatokat jelentenek, amelyek számértékekkel rendelkeznek, és folytonos vagy diszkrét értékeket vehetnek fel. Például: jövedelmek, hőmérsékletek, mérési eredmények.
+            </p>
+            <p class="verbatim-p">Megjelenítési Technikák:</p>
+            <p class="verbatim-p"><strong>1. Vonaldiagram (Line Chart)</strong></p>
+            <ul class="verbatim-ul">
+              <li>Időbeli változásokat vagy trendeket mutat be.</li>
+              <li>Jó választás időalapú numerikus adatok megjelenítésére.</li>
+            </ul>
+            <p class="verbatim-p"><strong>2. Szórásdiagram (Scatter Plot)</strong></p>
+            <ul class="verbatim-ul">
+              <li>Két numerikus változó közötti kapcsolat bemutatására szolgál.</li>
+              <li>Segít a korrelációk és trendek felismerésében.</li>
+            </ul>
+            <p class="verbatim-p"><strong>3. Histogram (Hisztogram)</strong></p>
+            <ul class="verbatim-ul">
+              <li>Adatokat intervallumokba csoportosítja, és bemutatja az egyes intervallumokban található adatok számát.</li>
+              <li>Jó arra, hogy az eloszlásokat és a gyakoriságokat megismerjük.</li>
+            </ul>
+            <p class="verbatim-p"><strong>4. Box Plot (Dobozdiagram)</strong></p>
+            <ul class="verbatim-ul">
+              <li>Az adatok eloszlását, mediánját és szórását mutatja be.</li>
+              <li>Különösen hasznos az adatok szélsőségeinek és outliereinek azonosítására.</li>
+            </ul>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Melyik diagramot válaszd?</h3>
+            <ul>
+              <li><strong>Kategorikus összehasonlítás:</strong> Bar, Pie (kevés kategória), Stacked Bar, Mosaic.</li>
+              <li><strong>Numerikus eloszlás / kapcsolat:</strong> Scatter Plot (2 változó korrelációja), Histogram (eloszlás), Box Plot (medián + outlierek!).</li>
+            </ul>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Kategorikus &amp; Numerikus diagram-galéria</strong>
+                <small>Kattints egy diagramtípusra az élő ábrázoláshoz!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p3-s4-chart="bar">Oszlop</button>
+                <button class="btn-chip" data-p3-s4-chart="pie">Kör</button>
+                <button class="btn-chip" data-p3-s4-chart="stacked">Sáv/Mozaik</button>
+                <button class="btn-chip" data-p3-s4-chart="scatter">Szórás</button>
+                <button class="btn-chip" data-p3-s4-chart="hist">Hisztogram</button>
+                <button class="btn-chip" data-p3-s4-chart="box">Box Plot</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p3-s4" width="600" height="285"></canvas></div>
+            <div class="telemetry-bar" id="p3-s4-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P3 SEC 5 -->
+    <section id="p3-sec-5" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (9–10. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">5. Ordinális, időben változó és geográfiai adatok megjelenítése</h2>
+            <p class="verbatim-p"><u><strong>Ordinális Adatok Megjelenítési Lehetőségei</strong></u></p>
+            <p class="verbatim-p">
+              Az ordinális adatok olyan kategorikus adatok, amelyeknél a kategóriák között van természetes sorrend, de a távolságok nem mérhetőek. Például: minősítések (jó, jobb, legjobb), oktatási szintek.
+            </p>
+            <p class="verbatim-p">Megjelenítési Technikák:</p>
+            <p class="verbatim-p"><strong>1. Oszlopdiagram (Bar Chart)</strong></p>
+            <ul class="verbatim-ul">
+              <li>Az egyes kategóriák gyakoriságát vagy eloszlását mutatja be.</li>
+              <li>Hasznos, ha az adatokat sorrendben kívánjuk ábrázolni.</li>
+            </ul>
+            <p class="verbatim-p"><strong>2. Piramiddiagram (Pyramid Chart)</strong></p>
+            <ul class="verbatim-ul">
+              <li>Az adatokat hierarchikusan rendezi, és vizuálisan ábrázolja a kategóriák közötti különbségeket.</li>
+              <li>Jó választás, ha különböző szintek összehasonlítása a cél.</li>
+            </ul>
+            <p class="verbatim-p"><strong>3. Hőtérkép (Heatmap)</strong></p>
+            <ul class="verbatim-ul">
+              <li>Az adatok közötti kapcsolatokat vagy sűrűséget vizuálisan mutatja be színek használatával.</li>
+              <li>Segít gyorsan felismerni a mintázatokat és trendeket.</li>
+            </ul>
+
+            <p class="verbatim-p" style="margin-top:14px;"><u><strong>Időben Változó Adatok Megjelenítési Lehetőségei</strong></u></p>
+            <p class="verbatim-p">Az időben változó adatok azok, amelyek az idő múlásával változnak. Például: napi hőmérséklet, havi értékesítési adatok.</p>
+            <p class="verbatim-p">Megjelenítési Technikák:</p>
+            <p class="verbatim-p"><strong>1. Vonaldiagram (Line Chart)</strong></p>
+            <ul class="verbatim-ul">
+              <li>Ideális időbeli trendek és változások bemutatására.</li>
+              <li>Lehetővé teszi az adatok folytonos ábrázolását.</li>
+            </ul>
+            <p class="verbatim-p"><strong>2. Idősor diagram (Time Series Chart)</strong></p>
+            <ul class="verbatim-ul">
+              <li>Kifejezetten időbeli adatok ábrázolására szolgál, és gyakran tartalmaz előrejelzési komponenseket is.</li>
+              <li>Jó választás hosszú távú trendek elemzésére.</li>
+            </ul>
+            <p class="verbatim-p"><strong>3. Gantt Chart</strong></p>
+            <ul class="verbatim-ul">
+              <li>Időbeli tevékenységeket vagy projektek ütemezését mutatja be.</li>
+              <li>Segít az időbeli tervezés és a projektmenedzsment ábrázolásában.</li>
+            </ul>
+            <p class="verbatim-p"><strong>4. Hőtérkép (Time Heatmap)</strong></p>
+            <ul class="verbatim-ul">
+              <li>Az idő alapú adatok intenzitását és gyakoriságát színekkel mutatja be.</li>
+              <li>Alkalmas a szezonális mintázatok és időbeli eloszlások felismerésére.</li>
+            </ul>
+
+            <p class="verbatim-p" style="margin-top:14px;"><u><strong>Geográfiai Adatok Megjelenítési Lehetőségei</strong></u></p>
+            <p class="verbatim-p">A geográfiai adatok azok, amelyek helyekhez vagy földrajzi területekhez kapcsolódnak. Például: népsűrűség, időjárási minták.</p>
+            <p class="verbatim-p">Megjelenítési Technikák:</p>
+            <p class="verbatim-p"><strong>1. Térképdiagram (Map Chart)</strong></p>
+            <ul class="verbatim-ul">
+              <li>Földrajzi adatok vizualizálására használatos, különböző régiók, országok vagy városok adatainak bemutatására.</li>
+              <li>Jó választás a regionális különbségek és eloszlások ábrázolására.</li>
+            </ul>
+            <p class="verbatim-p"><strong>2. Choropleth Térkép</strong></p>
+            <ul class="verbatim-ul">
+              <li>Színekkel jelöli az egyes régiók adatértékeit, így vizuálisan mutatja be a földrajzi eloszlásokat.</li>
+              <li>Alkalmas a népsűrűség, GDP vagy más regionális adat megjelenítésére.</li>
+            </ul>
+            <p class="verbatim-p"><strong>3. Buboréktérkép (Bubble Map)</strong></p>
+            <ul class="verbatim-ul">
+              <li>A helyekre buborékokat helyez, amelyek mérete az adott hely értékét jelöli.</li>
+              <li>Segít a földrajzi adatok összehasonlításában és vizuális elemzésében.</li>
+            </ul>
+            <p class="verbatim-p"><strong>4. Punktdiagram (Dot Map)</strong></p>
+            <ul class="verbatim-ul">
+              <li>Pontokkal jelöli a földrajzi adatokat, például a népesség eloszlását.</li>
+              <li>Alkalmas a sűrűségi és eloszlási mintázatok vizuális megjelenítésére.</li>
+            </ul>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Sorrend, idő és térkép</h3>
+            <p>
+              <strong>Ordinálisnál</strong> őrizd meg a sorrendet (Piramis, Hőtérkép). <strong>Időben</strong> a vonal/idősor mellett projektütemezésre a <strong>Gantt Chart</strong> a nyerő. <strong>Térképen</strong> a színezett régió a <em>Choropleth</em>, a méretezett kör pedig a <em>Bubble Map</em>.
+            </p>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Ordinális, Időbeli &amp; Geográfiai galéria</strong>
+                <small>Próbáld ki a Piramis, Hőtérkép, Gantt, Choropleth és Buborék nézeteket!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip" data-p3-s5-chart="pyramid">Piramis</button>
+                <button class="btn-chip" data-p3-s5-chart="heatmap">Hőtérkép</button>
+                <button class="btn-chip active" data-p3-s5-chart="gantt">Gantt</button>
+                <button class="btn-chip" data-p3-s5-chart="choropleth">Choropleth</button>
+                <button class="btn-chip" data-p3-s5-chart="bubble">Buboréktérkép</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p3-s5" width="600" height="285"></canvas></div>
+            <div class="telemetry-bar" id="p3-s5-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P3 SEC 6 -->
+    <section id="p3-sec-6" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (11–13. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">6. Fák, gráfok és hálózatok vizualizációja</h2>
+            <p class="verbatim-p">
+              <u><strong>A fák, gráfok és hálózatok vizualizációja</strong></u> olyan speciális technikákat igényel, amelyek lehetővé teszik a komplex kapcsolatok és struktúrák áttekinthető megjelenítését. Ezek a struktúrák különösen hasznosak az adatok közötti kapcsolatok, hierarchiák és hálózati mintázatok bemutatására.
+            </p>
+            <p class="verbatim-p"><u><strong>Fák Vizualizációja</strong></u></p>
+            <p class="verbatim-p">
+              A fák olyan hierarchikus struktúrák, amelyekben egy gyökércsomópontból ágaznak el az alárendelt csomópontok. Gyakran használják őket adatszervezésre, például kategóriák, szervezeti struktúrák vagy családfák bemutatására.
+            </p>
+            <p class="verbatim-p">Megjelenítési Technikák:</p>
+            <p class="verbatim-p"><strong>1. Hierarchikus Fa (Tree Diagram)</strong></p>
+            <ul class="verbatim-ul"><li>A csomópontok közötti hierarchiát ábrázolja.</li><li>Könnyen követhető és érthető.</li></ul>
+            <p class="verbatim-p"><strong>2. Sugárirányú Fa (Radial Tree)</strong></p>
+            <ul class="verbatim-ul"><li>A hierarchiát körkörös elrendezésben mutatja be, a gyökércsomópont középen helyezkedik el.</li><li>Hasznos nagyobb adathalmazok esetén, ahol a térbeli elrendezés optimalizálása fontos.</li></ul>
+            <p class="verbatim-p"><strong>3. Dendrogram</strong></p>
+            <ul class="verbatim-ul"><li>Főként klaszterelemzésben használatos, bemutatja az adatok csoportosulását és hierarchiáját.</li><li>Alkalmas hierarchikus adatok ábrázolására és elemzésére.</li></ul>
+            <p class="verbatim-p"><strong>4. Treemapping</strong></p>
+            <ul class="verbatim-ul"><li>A hierarchikus adatokat téglalapok formájában jeleníti meg, ahol a méret a mennyiséget jelzi.</li><li>Hatékony eszköz az adatok vizuális eloszlásának ábrázolására.</li></ul>
+
+            <p class="verbatim-p" style="margin-top:14px;"><u><strong>Gráfok Vizualizációja</strong></u></p>
+            <p class="verbatim-p">
+              A gráfok csomópontokból (node) és élekből (edge) állnak, amelyek különböző entitások közötti kapcsolatokat ábrázolják. Hasznosak olyan területeken, mint a szociális hálózatok, útvonaltervezés vagy biológiai hálózatok.
+            </p>
+            <p class="verbatim-p">Megjelenítési Technikák:</p>
+            <p class="verbatim-p"><strong>1. Hálódiagram (Network Graph)</strong></p>
+            <ul class="verbatim-ul"><li>Az egyes csomópontokat és azok közötti kapcsolatokat jeleníti meg.</li><li>Alkalmas komplex hálózatok és kapcsolatok vizualizálására.</li></ul>
+            <p class="verbatim-p"><strong>2. Erőirányítós Gráf (Force-Directed Graph)</strong></p>
+            <ul class="verbatim-ul"><li>Az egyes csomópontokat olyan erők vezérlik, amelyek elrendezik őket úgy, hogy a kapcsolatok a lehető legkisebb távolságra legyenek egymástól.</li><li>Segít a kapcsolatok és hálózatok intuitív megjelenítésében.</li></ul>
+            <p class="verbatim-p"><strong>3. Adiacencia Mátrix (Adjacency Matrix)</strong></p>
+            <ul class="verbatim-ul"><li>A csomópontok közötti kapcsolatok mátrix formában történő ábrázolása.</li><li>Hasznos nagyobb hálózatok esetén, ahol a kapcsolatok komplexek és átláthatatlanok lehetnek más formákban.</li></ul>
+            <p class="verbatim-p"><strong>4. Csomópontok és Élek Diagram (Node-Link Diagram)</strong></p>
+            <ul class="verbatim-ul"><li>Egyszerűen ábrázolja a csomópontokat és az azok közötti kapcsolatokat.</li><li>Alkalmas kisebb hálózatok és egyszerű kapcsolatok vizualizálására.</li></ul>
+            <p class="verbatim-p"><strong>5. Ívhálódiagram (Arc Diagram)</strong></p>
+            <ul class="verbatim-ul"><li>A csomópontokat egy egyenes vonalon helyezi el, és az élek ívekkel kötik össze őket.</li><li>Hasznos a kapcsolatok és az adatok közötti mintázatok ábrázolására.</li></ul>
+
+            <p class="verbatim-p" style="margin-top:14px;"><u><strong>Hálózatok Vizualizációja</strong></u></p>
+            <p class="verbatim-p">
+              A hálózatok vizualizációja különböző csomópontok és azok közötti kapcsolatok bemutatását célozza. Különösen hasznos szociális hálózatok, internetes hálózatok vagy biológiai hálózatok elemzéséhez.
+            </p>
+            <p class="verbatim-p">Megjelenítési Technikák:</p>
+            <p class="verbatim-p"><strong>1. Hálózati Térkép (Network Map)</strong></p>
+            <ul class="verbatim-ul"><li>A hálózat egyes csomópontjait és azok közötti kapcsolatokat térképszerűen mutatja be.</li><li>Különösen hasznos a kapcsolatokat és a hálózat szerkezetét ábrázolni.</li></ul>
+            <p class="verbatim-p"><strong>2. Sankey Diagram</strong></p>
+            <ul class="verbatim-ul"><li>Az adatáramlások és a mennyiségek bemutatására szolgál, különböző szélességű vonalakkal ábrázolva a kapcsolatokat.</li><li>Hasznos az energiaáramlások, pénzügyi folyamatok és egyéb áramlási rendszerek ábrázolására.</li></ul>
+            <p class="verbatim-p"><strong>3. Hierarchikus Gráf (Hierarchical Graph)</strong></p>
+            <ul class="verbatim-ul"><li>A hálózatot hierarchikus elrendezésben mutatja be, különböző szinteken ábrázolva a kapcsolatokat.</li><li>Hasznos szervezeti hierarchiák és strukturált adatok vizualizálására.</li></ul>
+            <p class="verbatim-p"><strong>4. Egyszerűsített Hálózati Diagram (Simplified Network Diagram)</strong></p>
+            <ul class="verbatim-ul"><li>Az összetett hálózatokat leegyszerűsíti, hogy csak a legfontosabb csomópontok és kapcsolatok jelenjenek meg.</li><li>Segít a hálózat legfontosabb elemeinek és kapcsolatoknak a gyors felismerésében.</li></ul>
+            <p class="verbatim-p"><strong>5. Hiperbolikus Hálózati Diagram (Hyperbolic Network Diagram)</strong></p>
+            <ul class="verbatim-ul"><li>A hálózatot hiperbolikus térben ábrázolja, ami lehetővé teszi a nagy hálózatok hatékony vizualizálását.</li><li>Segít a központi és periférikus csomópontok megjelenítésében.</li></ul>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Hierarchia vs. Kapcsolatok vs. Áramlás</h3>
+            <ul>
+              <li><strong>Fa:</strong> Szülő → gyerek (Tree, Radial, Dendrogram, Treemap).</li>
+              <li><strong>Gráf:</strong> Ha sűrű a háló („hajgombolyag”), válts <strong>Adiacencia Mátrixra</strong> vagy <strong>Ívhálódiagramra</strong>!</li>
+              <li><strong>Áramlás:</strong> Mennyiségi eloszláshoz a <strong>Sankey diagram</strong> a legjobb.</li>
+            </ul>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Fák, Gráfok &amp; Sankey struktúra-vizualizáló</strong>
+                <small>Válts a különböző struktúra-megjelenítések között!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p3-s6-mode="tree">Fa</button>
+                <button class="btn-chip" data-p3-s6-mode="treemap">Treemap</button>
+                <button class="btn-chip" data-p3-s6-mode="matrix">Adiacencia Mátrix</button>
+                <button class="btn-chip" data-p3-s6-mode="arc">Ívháló (Arc)</button>
+                <button class="btn-chip" data-p3-s6-mode="sankey">Sankey</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p3-s6" width="600" height="290"></canvas></div>
+            <div class="telemetry-bar" id="p3-s6-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- P3 SEC 7 -->
+    <section id="p3-sec-7" class="section-block">
+      <div class="split-grid">
+        <article class="verbatim-pane">
+          <div class="pane-head">
+            <div class="pane-label">Szó szerinti tétel (14–16. oldal)</div>
+            <button type="button" class="btn-reset-sec" hidden title="Szakasz visszaállítása az eredetire">Szakasz visszaállítása</button>
+          </div>
+          <div class="verbatim-content" contenteditable="true" spellcheck="false">
+            <h2 class="sec-heading">7. Interakció, skálázhatóság, animáció és színek (színvakság)</h2>
+            <p class="verbatim-p">
+              Az adatvizualizáció hatékonyságának növelése érdekében fontos figyelembe venni az <u><strong>interakció, skálázhatóság, animáció és színek szerepét.</strong></u> Ezek a tényezők segítenek abban, hogy a vizualizációk informatívak, felhasználóbarátak és vonzóak legyenek.
+            </p>
+            <p class="verbatim-p"><u><strong>Interakció</strong></u></p>
+            <p class="verbatim-p">
+              Az interaktív vizualizációk lehetővé teszik a felhasználók számára, hogy dinamikusan felfedezzék az adatokat, testre szabják a nézeteket és mélyebb betekintést nyerjenek az adatokba. Az interakció hozzáadása növeli az adatértelmezés rugalmasságát és hatékonyságát.
+            </p>
+            <p class="verbatim-p">Interakciós Eszközök és Technikák:</p>
+            <p class="verbatim-p"><strong>1. Zoomolás és Panning</strong></p>
+            <ul class="verbatim-ul"><li>Lehetővé teszi a felhasználók számára, hogy részletesebb nézeteket kapjanak az adatok egyes részeiről.</li><li>Hasznos nagy mennyiségű adat vizsgálatakor.</li></ul>
+            <p class="verbatim-p"><strong>2. Szűrés és Keresés</strong></p>
+            <ul class="verbatim-ul"><li>A felhasználók szűrhetik az adatokat különböző kritériumok szerint, és gyorsan megtalálhatják a keresett információkat.</li><li>Növeli az adatfelfedezés hatékonyságát.</li></ul>
+            <p class="verbatim-p"><strong>3. Tooltip-ek</strong></p>
+            <ul class="verbatim-ul"><li>Az adatpontok fölé húzva az egeret további információkat jelenítenek meg.</li><li>Segít a részletek gyors és kontextusban történő megjelenítésében.</li></ul>
+            <p class="verbatim-p"><strong>4. Adatpont Kiemelés</strong></p>
+            <ul class="verbatim-ul"><li>Az egérkattintásra vagy érintésre adatpontok kiemelése.</li><li>Segít az adatok közötti kapcsolatok és különbségek gyors azonosításában.</li></ul>
+            <p class="verbatim-p"><strong>5. Interaktív Szűrők</strong></p>
+            <ul class="verbatim-ul"><li>A felhasználók valós időben módosíthatják a nézetet különböző szűrőkkel.</li><li>Segít a különböző adathalmazok gyors összehasonlításában.</li></ul>
+
+            <p class="verbatim-p" style="margin-top:14px;"><u><strong>Skálázhatóság</strong></u></p>
+            <p class="verbatim-p">
+              A skálázhatóság kulcsfontosságú a vizualizációk hatékonyságának fenntartásában, ha az adatok mennyisége növekszik. Az adatok nagy mennyiségű vagy komplex adatstruktúrák esetén is jól kell megjelenniük.
+            </p>
+            <p class="verbatim-p">Skálázhatósági Technikák:</p>
+            <p class="verbatim-p"><strong>1. Képfelbontás és Minőség</strong></p>
+            <ul class="verbatim-ul"><li>Használjunk megfelelő felbontású képeket, hogy az adatok nagyobb méretben is élesen és tisztán jelenjenek meg.</li></ul>
+            <p class="verbatim-p"><strong>2. Adaptív Elrendezés</strong></p>
+            <ul class="verbatim-ul"><li>Az elrendezés legyen rugalmas, hogy különböző méretű képernyőkön is jól jelenjen meg.</li></ul>
+            <p class="verbatim-p"><strong>3. Adat Aggregáció</strong></p>
+            <ul class="verbatim-ul"><li>Nagy mennyiségű adat esetén az adatok összesítése vagy mintavételezése csökkentheti az adatvizualizáció komplexitását.</li></ul>
+            <p class="verbatim-p"><strong>4. Reszponzív Design</strong></p>
+            <ul class="verbatim-ul"><li>A vizualizáció legyen reszponzív, hogy különböző eszközökön is megfelelően működjön.</li></ul>
+            <p class="verbatim-p"><strong>5. Hierarchikus Adatkezelés</strong></p>
+            <ul class="verbatim-ul"><li>Nagyobb adathalmazok esetén hierarchikus struktúrák (pl. fák) használata segíthet az adatok logikus rendezésében és megjelenítésében.</li></ul>
+
+            <p class="verbatim-p" style="margin-top:14px;"><u><strong>Animáció</strong></u></p>
+            <p class="verbatim-p">
+              Az animációk segítségével az adatokat dinamikusan lehet bemutatni, ami különösen hasznos, ha változásokat vagy folyamatokat szeretnénk szemléltetni. Az animációk vonzóvá teszik a vizualizációkat és segítik az adatok közötti kapcsolatok megértését.
+            </p>
+            <p class="verbatim-p">Animációs Technikák:</p>
+            <p class="verbatim-p"><strong>1. Átmenetek (Transitions)</strong></p>
+            <ul class="verbatim-ul"><li>Az egyik állapotból a másikba történő sima átmenetek.</li><li>Hasznos az adatok közötti kapcsolatok és változások szemléltetésére.</li></ul>
+            <p class="verbatim-p"><strong>2. Idősoros Animációk</strong></p>
+            <ul class="verbatim-ul"><li>Az adatok időbeli változásainak bemutatása animációk segítségével.</li><li>Segít a trendek és mintázatok felismerésében.</li></ul>
+            <p class="verbatim-p"><strong>3. Interaktív Animációk</strong></p>
+            <ul class="verbatim-ul"><li>A felhasználók interakciójára reagáló animációk, például kattintásra megjelenő részletek.</li><li>Növeli a vizualizáció interaktivitását és felhasználói élményét.</li></ul>
+            <p class="verbatim-p"><strong>4. Animált Diagramok</strong></p>
+            <ul class="verbatim-ul"><li>Diagramok dinamikus frissítése és mozgatása, például oszlopok növekedése vagy csökkenése.</li><li>Segít a vizuális érdeklődés fenntartásában és az adatok bemutatásában.</li></ul>
+
+            <p class="verbatim-p" style="margin-top:14px;"><u><strong>Színek (SZÍNVAKSÁG)</strong></u></p>
+            <p class="verbatim-p">
+              A színek használata nagyban befolyásolja az adatvizualizáció hatékonyságát. A megfelelő színek kiválasztása segíthet az információk kiemelésében, a különböző adatcsoportok elkülönítésében és az adatok könnyebb értelmezésében.
+            </p>
+            <p class="verbatim-p">Színhasználati Technikák:</p>
+            <p class="verbatim-p"><strong>1. Kategóriák Színkódolása</strong></p>
+            <ul class="verbatim-ul"><li>Különböző kategóriák megkülönböztetése eltérő színekkel.</li><li>Segít a vizuális elkülönítésben és az értelmezésben.</li></ul>
+            <p class="verbatim-p"><strong>2. Színpaletták</strong></p>
+            <ul class="verbatim-ul"><li>Harmonikus színpaletták használata, hogy az adatok konzisztensen és esztétikusan jelenjenek meg.</li><li>Fontos a színpaletták kiválasztása, amely megfelel a célközönségnek és a kontextusnak.</li></ul>
+            <p class="verbatim-p"><strong>3. Gradiens és Színátmenetek</strong></p>
+            <ul class="verbatim-ul"><li>Folyamatos adatértékek megjelenítése színátmenetekkel.</li><li>Segít az adatok közötti kapcsolatok és fokozatok ábrázolásában.</li></ul>
+            <p class="verbatim-p"><strong>4. Színek Kontrasztja</strong></p>
+            <ul class="verbatim-ul"><li>Megfelelő kontrasztok használata, hogy az adatpontok jól elkülönüljenek egymástól és könnyen olvashatóak legyenek.</li><li>Fontos a hozzáférhetőség szempontjából is, például színvak felhasználók esetén.</li></ul>
+            <p class="verbatim-p"><strong>5. Színasszociáció</strong></p>
+            <ul class="verbatim-ul"><li>Bizonyos színekhez társított jelentések és érzelmek kihasználása (pl. piros = figyelmeztetés, zöld = jó).</li><li>Segít a gyors értelmezésben és reakciók kiváltásában.</li></ul>
+          </div>
+        </article>
+        <aside class="explain-pane">
+          <div class="pane-label">Magyarázat &amp; Animáció</div>
+          <div class="explain-box">
+            <h3>Miért kulcsfontosságú a színvakság-teszt?</h3>
+            <p>
+              A férfiak ~8%-a vörös-zöld színtévesztő: számukra a klasszikus piros/zöld jelzés egybefolyik! A megoldás a <strong>színvak-barát paletta</strong> (pl. kék–narancs Okabe–Ito), plusz <strong>eltérő formák/címkék</strong> és <strong>interaktív tooltip</strong> használata.
+            </p>
+          </div>
+          <div class="anim-card">
+            <div class="anim-header">
+              <div>
+                <strong>Tooltip &amp; Színvakság-szimulátor</strong>
+                <small>Válts palettát és húzd az egeret a pontok fölé!</small>
+              </div>
+              <div class="anim-controls">
+                <button class="btn-chip active" data-p3-s7-palette="normal">Piros-Zöld</button>
+                <button class="btn-chip" data-p3-s7-palette="deutan">Színvak nézet</button>
+                <button class="btn-chip" data-p3-s7-palette="okabe">Színvak-barát + Forma</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="canvas-p3-s7" width="600" height="305"></canvas></div>
+            <div class="telemetry-bar" id="p3-s7-telemetry"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
   <!-- Sync / Token / JSON Modal -->
   <div id="sync-modal" class="modal-backdrop" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
@@ -5273,6 +7142,6 @@
     <span id="footer-text">5. Tétel – Többváltozós optimalizálás • Szó szerinti szöveg + magyarázó labor</span>
   </footer>
 
-  <script type="module" src="js/app.js?v=10"></script>
+  <script type="module" src="js/app.js?v=11"></script>
 </body>
 </html>

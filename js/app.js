@@ -1,4 +1,4 @@
-import { initTheoremEditor } from './editor.js?v=10';
+import { initTheoremEditor } from './editor.js?v=11';
 import { initSection1 } from './sections/sec1-unconstrained.js';
 import { initSection2 } from './sections/sec2-lagrange.js';
 import { initSection3 } from './sections/sec3-gradient.js';
@@ -66,6 +66,28 @@ import { initP6Section4 } from './p6-sections/p6-sec4-ethics.js?v=10';
 import { initP6Section5 } from './p6-sections/p6-sec5-bigdata.js?v=10';
 import { initP6Section6 } from './p6-sections/p6-sec6-iot.js?v=10';
 
+import { initP1Section1 } from './p1-sections/p1-sec1-infra.js?v=11';
+import { initP1Section2 } from './p1-sections/p1-sec2-models.js?v=11';
+import { initP1Section3 } from './p1-sections/p1-sec3-types.js?v=11';
+import { initP1Section4 } from './p1-sections/p1-sec4-ras.js?v=11';
+import { initP1Section5 } from './p1-sections/p1-sec5-costs.js?v=11';
+import { initP1Section6 } from './p1-sections/p1-sec6-metrics.js?v=11';
+
+import { initP2Section1 } from './p2-sections/p2-sec1-clouds.js?v=11';
+import { initP2Section2 } from './p2-sections/p2-sec2-virt.js?v=11';
+import { initP2Section3 } from './p2-sections/p2-sec3-finops.js?v=11';
+import { initP2Section4 } from './p2-sections/p2-sec4-risks.js?v=11';
+import { initP2Section5 } from './p2-sections/p2-sec5-backup.js?v=11';
+import { initP2Section6 } from './p2-sections/p2-sec6-secmon.js?v=11';
+
+import { initP3Section1 } from './p3-sections/p3-sec1-perception.js?v=11';
+import { initP3Section2 } from './p3-sections/p3-sec2-prep.js?v=11';
+import { initP3Section3 } from './p3-sections/p3-sec3-process.js?v=11';
+import { initP3Section4 } from './p3-sections/p3-sec4-charts1.js?v=11';
+import { initP3Section5 } from './p3-sections/p3-sec5-charts2.js?v=11';
+import { initP3Section6 } from './p3-sections/p3-sec6-graphs.js?v=11';
+import { initP3Section7 } from './p3-sections/p3-sec7-uxcolor.js?v=11';
+
 const sections = [
   { id: 't1-sec-1', tetel: 't1', ctrl: initT1Section1() },
   { id: 't1-sec-2', tetel: 't1', ctrl: initT1Section2() },
@@ -125,12 +147,31 @@ const sections = [
   { id: 'p6-sec-3', tetel: 'p6', ctrl: initP6Section3() },
   { id: 'p6-sec-4', tetel: 'p6', ctrl: initP6Section4() },
   { id: 'p6-sec-5', tetel: 'p6', ctrl: initP6Section5() },
-  { id: 'p6-sec-6', tetel: 'p6', ctrl: initP6Section6() }
+  { id: 'p6-sec-6', tetel: 'p6', ctrl: initP6Section6() },
+  { id: 'p1-sec-1', tetel: 'p1', ctrl: initP1Section1() },
+  { id: 'p1-sec-2', tetel: 'p1', ctrl: initP1Section2() },
+  { id: 'p1-sec-3', tetel: 'p1', ctrl: initP1Section3() },
+  { id: 'p1-sec-4', tetel: 'p1', ctrl: initP1Section4() },
+  { id: 'p1-sec-5', tetel: 'p1', ctrl: initP1Section5() },
+  { id: 'p1-sec-6', tetel: 'p1', ctrl: initP1Section6() },
+  { id: 'p2-sec-1', tetel: 'p2', ctrl: initP2Section1() },
+  { id: 'p2-sec-2', tetel: 'p2', ctrl: initP2Section2() },
+  { id: 'p2-sec-3', tetel: 'p2', ctrl: initP2Section3() },
+  { id: 'p2-sec-4', tetel: 'p2', ctrl: initP2Section4() },
+  { id: 'p2-sec-5', tetel: 'p2', ctrl: initP2Section5() },
+  { id: 'p2-sec-6', tetel: 'p2', ctrl: initP2Section6() },
+  { id: 'p3-sec-1', tetel: 'p3', ctrl: initP3Section1() },
+  { id: 'p3-sec-2', tetel: 'p3', ctrl: initP3Section2() },
+  { id: 'p3-sec-3', tetel: 'p3', ctrl: initP3Section3() },
+  { id: 'p3-sec-4', tetel: 'p3', ctrl: initP3Section4() },
+  { id: 'p3-sec-5', tetel: 'p3', ctrl: initP3Section5() },
+  { id: 'p3-sec-6', tetel: 'p3', ctrl: initP3Section6() },
+  { id: 'p3-sec-7', tetel: 'p3', ctrl: initP3Section7() }
 ];
 
 sections.forEach((s) => s.ctrl.draw(0));
 
-const ALL_TETELS = ['t1', 't2', 't3', 't4', 't5', 't6', 'p5', 'p6'];
+const ALL_TETELS = ['t1', 't2', 't3', 't4', 't5', 't6', 'p1', 'p2', 'p3', 'p5', 'p6'];
 const savedTetel = localStorage.getItem('active_tetel_v1');
 let activeTetel = ALL_TETELS.includes(savedTetel) ? savedTetel : 't1';
 
@@ -202,6 +243,21 @@ const meta = {
     title: 'Többdimenziós statisztika és osztályozás',
     footer: '6. Tétel – Többdimenziós statisztikai módszerek • Szó szerinti szöveg + magyarázó labor'
   },
+  p1: {
+    badge: '1. TÉTEL',
+    title: 'Felhőinfrastruktúra, IaaS/PaaS/SaaS, felhőtípusok, RAS, költségek & mérőszámok',
+    footer: '1. Tétel – Felhőinfrastruktúra és rendelkezésre állás • Szó szerinti szöveg + magyarázó labor'
+  },
+  p2: {
+    badge: '2. TÉTEL',
+    title: 'Felhőmegvalósítások, virtualizáció, FinOps, DR/3-2-1 mentés, felügyelet & biztonság',
+    footer: '2. Tétel – Felhőalapú alkalmazások üzemeltetése és biztonsága • Szó szerinti szöveg + magyarázó labor'
+  },
+  p3: {
+    badge: '3. TÉTEL',
+    title: 'Adatvizualizáció alapjai, érzékelés, előkészítés, diagramtípusok, gráfok & színek',
+    footer: '3. Tétel – Adatvizualizáció • Szó szerinti szöveg + magyarázó labor'
+  },
   p5: {
     badge: '5. TÉTEL',
     title: 'Adatvédelem, GDPR alapelvek, érintetti jogok, incidenskezelés & ePrivacy',
@@ -225,7 +281,7 @@ function switchTetel(nextTetel, scrollReset = true) {
   }
 
   brandBadge.textContent = meta[activeTetel].badge;
-  const isRed = activeTetel === 'p5' || activeTetel === 'p6';
+  const isRed = activeTetel.startsWith('p');
   brandBadge.classList.toggle('badge-red', isRed);
   document.body.classList.toggle('is-red-tetel', isRed);
   brandTitle.textContent = meta[activeTetel].title;
