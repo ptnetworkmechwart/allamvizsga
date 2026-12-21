@@ -18,6 +18,7 @@ const STORAGE_KEYS = {
 
 const ALL_KEYS = Object.keys(STORAGE_KEYS);
 
+const LEARNED_STORAGE_KEY = 'tetel_learned_v1';
 const SYNC_META_KEY = 'tetel_sync_meta_v1';
 const GITHUB_TOKEN_KEY = 'tetel_github_token_v1';
 const REPO_OWNER = 'ptnetworkmechwart';
@@ -212,7 +213,22 @@ export function initTheoremEditor() {
 
   updateStatusText();
 
-  // Apply an imported/remote bundle { updatedAt, t1..t6, p1..p6 }
+  function loadLearnedMap() {
+    try {
+      const raw = localStorage.getItem(LEARNED_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveLearnedMap(map) {
+    try {
+      localStorage.setItem(LEARNED_STORAGE_KEY, JSON.stringify(map));
+    } catch {}
+  }
+
+  // Apply an imported/remote bundle { updatedAt, t1..t6, p1..p7, learned }
   function applyBundle(bundle, syncTimestamp = null) {
     for (const tetel of ALL_KEYS) {
       const map = (bundle && bundle[tetel]) || {};
@@ -221,6 +237,10 @@ export function initTheoremEditor() {
         info.el.innerHTML = map[id] ? map[id] : originals.get(id);
       }
       persistTetel(tetel, false);
+    }
+    if (bundle && typeof bundle.learned === 'object' && bundle.learned !== null) {
+      saveLearnedMap(bundle.learned);
+      window.dispatchEvent(new CustomEvent('tetel-learned-updated'));
     }
     const meta = loadSyncMeta();
     if (syncTimestamp) {
@@ -232,11 +252,18 @@ export function initTheoremEditor() {
   }
 
   function buildBundle() {
-    const out = { updatedAt: new Date().toISOString() };
+    const out = { updatedAt: new Date().toISOString(), learned: loadLearnedMap() };
     for (const tetel of ALL_KEYS) {
       out[tetel] = collectDiffsForTetel(tetel);
     }
     return out;
+  }
+
+  function markLearnedChanged() {
+    const meta = loadSyncMeta();
+    meta.lastLocalEditAt = new Date().toISOString();
+    saveSyncMeta(meta);
+    updateStatusText();
   }
 
   // Pull edits.json from GitHub (public raw URL with local fallback)
@@ -615,5 +642,5 @@ ${parts.join('\n<hr style="border:0;border-top:1px solid #e5e7eb;margin:24px 0;"
   });
 
   syncEditableState();
-  return { syncEditableState, setActiveTetel };
+  return { syncEditableState, setActiveTetel, markLearnedChanged };
 }

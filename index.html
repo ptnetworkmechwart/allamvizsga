@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Államvizsga – 1–6. (Elmélet) &amp; 1–7. (Gyakorlat) Tételek</title>
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body>
   <header class="topbar">
@@ -40,6 +40,10 @@
           <button class="seg-btn" data-view="verbatim" title="Csak a tétel szó szerinti szövege">Csak a tétel</button>
           <button class="seg-btn" data-view="quiz" title="Tanulási mód: ellenőrizd a tudásod">Kikérdező mód</button>
         </div>
+        <label id="learned-toggle" class="learned-toggle" title="Jelöld be, ha ezt a tételt már megtanultad">
+          <input type="checkbox" id="learned-checkbox" />
+          <span>Megtanultam</span>
+        </label>
         <button id="edit-toggle" class="icon-btn active" title="Tétel szövegének szerkesztése (be/ki)">
           Szerkesztés: Be
         </button>
@@ -7851,6 +7855,6 @@
     <span id="footer-text">5. Tétel – Többváltozós optimalizálás • Szó szerinti szöveg + magyarázó labor</span>
   </footer>
 
-  <script type="module" src="js/app.js?v=12"></script>
+  <script type="module" src="js/app.js?v=13"></script>
 </body>
 </html>

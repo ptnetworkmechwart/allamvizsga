@@ -147,12 +147,65 @@ body {
   color: var(--heading);
 }
 
-.seg-btn.active,
-.tetel-btn.active {
+.seg-btn.active {
   background: var(--accent-primary);
   color: #ffffff;
 }
 
+/* Elméleti tételek – nem megtanult: eredeti szürke */
+.tetel-btn {
+  border: 1px solid transparent;
+}
+
+.tetel-btn.active {
+  background: #475569;
+  border-color: #475569;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .tetel-btn.active {
+  background: #64748b;
+  border-color: #64748b;
+  color: #ffffff;
+}
+
+/* Elméleti tételek – megtanult: ZÖLD */
+.tetel-btn.is-learned {
+  color: #15803d;
+  background: rgba(22, 163, 74, 0.13);
+  border-color: rgba(22, 163, 74, 0.42);
+}
+
+.tetel-btn.is-learned:hover {
+  color: #166534;
+  background: rgba(22, 163, 74, 0.22);
+  border-color: rgba(22, 163, 74, 0.6);
+}
+
+.tetel-btn.is-learned.active {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .tetel-btn.is-learned {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(34, 197, 94, 0.45);
+}
+
+[data-theme="dark"] .tetel-btn.is-learned:hover {
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.26);
+}
+
+[data-theme="dark"] .tetel-btn.is-learned.active {
+  background: #16a34a;
+  border-color: #22c55e;
+  color: #ffffff;
+}
+
+/* Gyakorlati tételek – nem megtanult: eredeti PIROS */
 .tetel-btn.tetel-btn-red {
   color: #b91c1c;
   background: rgba(220, 38, 38, 0.1);
@@ -186,6 +239,101 @@ body {
   background: #dc2626;
   border-color: #ef4444;
   color: #ffffff;
+}
+
+/* Gyakorlati tételek – megtanult: KÉK */
+.tetel-btn.tetel-btn-red.is-learned {
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.13);
+  border-color: rgba(37, 99, 235, 0.42);
+}
+
+.tetel-btn.tetel-btn-red.is-learned:hover {
+  color: #1e40af;
+  background: rgba(37, 99, 235, 0.22);
+  border-color: rgba(37, 99, 235, 0.62);
+}
+
+.tetel-btn.tetel-btn-red.is-learned.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .tetel-btn.tetel-btn-red.is-learned {
+  color: #60a5fa;
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(59, 130, 246, 0.45);
+}
+
+[data-theme="dark"] .tetel-btn.tetel-btn-red.is-learned:hover {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.28);
+}
+
+[data-theme="dark"] .tetel-btn.tetel-btn-red.is-learned.active {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+/* Megtanultam checkbox a felső sávban */
+.learned-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 31px;
+  padding: 0 11px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.learned-toggle:hover {
+  border-color: var(--border-strong);
+  color: var(--heading);
+}
+
+.learned-toggle input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: #16a34a;
+}
+
+.learned-toggle.checked-theory {
+  background: rgba(22, 163, 74, 0.13);
+  border-color: #16a34a;
+  color: #15803d;
+}
+
+.learned-toggle.checked-practice {
+  background: rgba(37, 99, 235, 0.13);
+  border-color: #2563eb;
+  color: #1d4ed8;
+}
+
+.learned-toggle.checked-practice input[type="checkbox"] {
+  accent-color: #2563eb;
+}
+
+[data-theme="dark"] .learned-toggle.checked-theory {
+  background: rgba(34, 197, 94, 0.18);
+  border-color: #22c55e;
+  color: #4ade80;
+}
+
+[data-theme="dark"] .learned-toggle.checked-practice {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: #3b82f6;
+  color: #60a5fa;
 }
 
 .badge.badge-red {

@@ -1,4 +1,4 @@
-import { initTheoremEditor } from './editor.js?v=12';
+import { initTheoremEditor } from './editor.js?v=13';
 import { initSection1 } from './sections/sec1-unconstrained.js';
 import { initSection2 } from './sections/sec2-lagrange.js';
 import { initSection3 } from './sections/sec3-gradient.js';
@@ -227,6 +227,53 @@ const tocs = Object.fromEntries(ALL_TETELS.map((k) => [k, document.getElementByI
 const brandBadge = document.getElementById('brand-badge');
 const brandTitle = document.getElementById('brand-title');
 const footerText = document.getElementById('footer-text');
+const learnedCheckbox = document.getElementById('learned-checkbox');
+const learnedToggleWrap = document.getElementById('learned-toggle');
+
+const LEARNED_KEY = 'tetel_learned_v1';
+
+function loadLearned() {
+  try {
+    const raw = localStorage.getItem(LEARNED_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveLearned(map) {
+  try {
+    localStorage.setItem(LEARNED_KEY, JSON.stringify(map));
+  } catch {}
+}
+
+function refreshLearnedUI() {
+  const learned = loadLearned();
+  tetelBtns.forEach((btn) => {
+    btn.classList.toggle('is-learned', Boolean(learned[btn.dataset.tetel]));
+  });
+  const isCurrentLearned = Boolean(learned[activeTetel]);
+  const isPractice = activeTetel.startsWith('p');
+  if (learnedCheckbox) learnedCheckbox.checked = isCurrentLearned;
+  if (learnedToggleWrap) {
+    learnedToggleWrap.classList.toggle('checked-theory', isCurrentLearned && !isPractice);
+    learnedToggleWrap.classList.toggle('checked-practice', isCurrentLearned && isPractice);
+  }
+}
+
+learnedCheckbox?.addEventListener('change', () => {
+  const learned = loadLearned();
+  if (learnedCheckbox.checked) {
+    learned[activeTetel] = true;
+  } else {
+    delete learned[activeTetel];
+  }
+  saveLearned(learned);
+  refreshLearnedUI();
+  editor.markLearnedChanged();
+});
+
+window.addEventListener('tetel-learned-updated', refreshLearnedUI);
 
 const meta = {
   t1: {
@@ -314,6 +361,7 @@ function switchTetel(nextTetel, scrollReset = true) {
   footerText.textContent = meta[activeTetel].footer;
 
   editor.setActiveTetel(activeTetel);
+  refreshLearnedUI();
   sections.filter((s) => s.tetel === activeTetel).forEach((s) => s.ctrl.draw(0));
   if (scrollReset) window.scrollTo({ top: 0, behavior: 'instant' });
   updateScrollUI();
