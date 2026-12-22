@@ -1,4 +1,4 @@
-import { initTheoremEditor } from './editor.js?v=13';
+import { initTheoremEditor } from './editor.js?v=14';
 import { initSection1 } from './sections/sec1-unconstrained.js';
 import { initSection2 } from './sections/sec2-lagrange.js';
 import { initSection3 } from './sections/sec3-gradient.js';
@@ -227,10 +227,16 @@ const tocs = Object.fromEntries(ALL_TETELS.map((k) => [k, document.getElementByI
 const brandBadge = document.getElementById('brand-badge');
 const brandTitle = document.getElementById('brand-title');
 const footerText = document.getElementById('footer-text');
-const learnedCheckbox = document.getElementById('learned-checkbox');
-const learnedToggleWrap = document.getElementById('learned-toggle');
+const statusPicker = document.getElementById('status-picker');
+const statusBtns = document.querySelectorAll('.status-btn');
 
 const LEARNED_KEY = 'tetel_learned_v1';
+
+function normalizeStatus(val) {
+  if (val === 'reviewed') return 'reviewed';
+  if (val === 'learned' || val === true) return 'learned';
+  return 'none';
+}
 
 function loadLearned() {
   try {
@@ -250,27 +256,34 @@ function saveLearned(map) {
 function refreshLearnedUI() {
   const learned = loadLearned();
   tetelBtns.forEach((btn) => {
-    btn.classList.toggle('is-learned', Boolean(learned[btn.dataset.tetel]));
+    const st = normalizeStatus(learned[btn.dataset.tetel]);
+    btn.classList.toggle('is-learned', st === 'learned');
+    btn.classList.toggle('is-reviewed', st === 'reviewed');
   });
-  const isCurrentLearned = Boolean(learned[activeTetel]);
+  const curStatus = normalizeStatus(learned[activeTetel]);
   const isPractice = activeTetel.startsWith('p');
-  if (learnedCheckbox) learnedCheckbox.checked = isCurrentLearned;
-  if (learnedToggleWrap) {
-    learnedToggleWrap.classList.toggle('checked-theory', isCurrentLearned && !isPractice);
-    learnedToggleWrap.classList.toggle('checked-practice', isCurrentLearned && isPractice);
+  if (statusPicker) {
+    statusPicker.classList.toggle('mode-theory', !isPractice);
+    statusPicker.classList.toggle('mode-practice', isPractice);
   }
+  statusBtns.forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.status === curStatus);
+  });
 }
 
-learnedCheckbox?.addEventListener('change', () => {
-  const learned = loadLearned();
-  if (learnedCheckbox.checked) {
-    learned[activeTetel] = true;
-  } else {
-    delete learned[activeTetel];
-  }
-  saveLearned(learned);
-  refreshLearnedUI();
-  editor.markLearnedChanged();
+statusBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const nextStatus = btn.dataset.status;
+    const learned = loadLearned();
+    if (nextStatus === 'none') {
+      delete learned[activeTetel];
+    } else {
+      learned[activeTetel] = nextStatus;
+    }
+    saveLearned(learned);
+    refreshLearnedUI();
+    editor.markLearnedChanged();
+  });
 });
 
 window.addEventListener('tetel-learned-updated', refreshLearnedUI);

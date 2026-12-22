@@ -205,6 +205,42 @@ body {
   color: #ffffff;
 }
 
+/* Elméleti tételek – átismételve: ARANY / NARANCS */
+.tetel-btn.is-reviewed {
+  color: #b45309;
+  background: rgba(217, 119, 6, 0.14);
+  border-color: rgba(217, 119, 6, 0.45);
+}
+
+.tetel-btn.is-reviewed:hover {
+  color: #92400e;
+  background: rgba(217, 119, 6, 0.24);
+  border-color: rgba(217, 119, 6, 0.65);
+}
+
+.tetel-btn.is-reviewed.active {
+  background: #d97706;
+  border-color: #d97706;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .tetel-btn.is-reviewed {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.48);
+}
+
+[data-theme="dark"] .tetel-btn.is-reviewed:hover {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.28);
+}
+
+[data-theme="dark"] .tetel-btn.is-reviewed.active {
+  background: #d97706;
+  border-color: #f59e0b;
+  color: #ffffff;
+}
+
 /* Gyakorlati tételek – nem megtanult: eredeti PIROS */
 .tetel-btn.tetel-btn-red {
   color: #b91c1c;
@@ -277,63 +313,87 @@ body {
   color: #ffffff;
 }
 
-/* Megtanultam checkbox a felső sávban */
-.learned-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 31px;
-  padding: 0 11px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  user-select: none;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+/* Gyakorlati tételek – átismételve: LILA */
+.tetel-btn.tetel-btn-red.is-reviewed {
+  color: #6d28d9;
+  background: rgba(124, 58, 237, 0.13);
+  border-color: rgba(124, 58, 237, 0.42);
 }
 
-.learned-toggle:hover {
-  border-color: var(--border-strong);
+.tetel-btn.tetel-btn-red.is-reviewed:hover {
+  color: #5b21b6;
+  background: rgba(124, 58, 237, 0.22);
+  border-color: rgba(124, 58, 237, 0.62);
+}
+
+.tetel-btn.tetel-btn-red.is-reviewed.active {
+  background: #7c3aed;
+  border-color: #7c3aed;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .tetel-btn.tetel-btn-red.is-reviewed {
+  color: #c084fc;
+  background: rgba(168, 85, 247, 0.18);
+  border-color: rgba(168, 85, 247, 0.48);
+}
+
+[data-theme="dark"] .tetel-btn.tetel-btn-red.is-reviewed:hover {
+  color: #d8b4fe;
+  background: rgba(168, 85, 247, 0.28);
+}
+
+[data-theme="dark"] .tetel-btn.tetel-btn-red.is-reviewed.active {
+  background: #7c3aed;
+  border-color: #a855f7;
+  color: #ffffff;
+}
+
+/* 3 állapotú tanulási sáv (Nincs / Megtanulva / Átismételve) */
+.status-picker .status-btn {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.status-picker .status-btn:hover {
   color: var(--heading);
 }
 
-.learned-toggle input[type="checkbox"] {
-  width: 14px;
-  height: 14px;
-  margin: 0;
-  cursor: pointer;
-  accent-color: #16a34a;
+.status-picker.mode-theory .status-btn[data-status="none"].active {
+  background: #475569;
+  color: #ffffff;
 }
 
-.learned-toggle.checked-theory {
-  background: rgba(22, 163, 74, 0.13);
-  border-color: #16a34a;
-  color: #15803d;
+.status-picker.mode-theory .status-btn[data-status="learned"].active {
+  background: #16a34a;
+  color: #ffffff;
 }
 
-.learned-toggle.checked-practice {
-  background: rgba(37, 99, 235, 0.13);
-  border-color: #2563eb;
-  color: #1d4ed8;
+.status-picker.mode-theory .status-btn[data-status="reviewed"].active {
+  background: #d97706;
+  color: #ffffff;
 }
 
-.learned-toggle.checked-practice input[type="checkbox"] {
-  accent-color: #2563eb;
+.status-picker.mode-practice .status-btn[data-status="none"].active {
+  background: #dc2626;
+  color: #ffffff;
 }
 
-[data-theme="dark"] .learned-toggle.checked-theory {
-  background: rgba(34, 197, 94, 0.18);
-  border-color: #22c55e;
-  color: #4ade80;
+.status-picker.mode-practice .status-btn[data-status="learned"].active {
+  background: #2563eb;
+  color: #ffffff;
 }
 
-[data-theme="dark"] .learned-toggle.checked-practice {
-  background: rgba(59, 130, 246, 0.2);
-  border-color: #3b82f6;
-  color: #60a5fa;
+.status-picker.mode-practice .status-btn[data-status="reviewed"].active {
+  background: #7c3aed;
+  color: #ffffff;
 }
 
 .badge.badge-red {

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Államvizsga – 1–6. (Elmélet) &amp; 1–7. (Gyakorlat) Tételek</title>
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
   <header class="topbar">
@@ -40,10 +40,11 @@
           <button class="seg-btn" data-view="verbatim" title="Csak a tétel szó szerinti szövege">Csak a tétel</button>
           <button class="seg-btn" data-view="quiz" title="Tanulási mód: ellenőrizd a tudásod">Kikérdező mód</button>
         </div>
-        <label id="learned-toggle" class="learned-toggle" title="Jelöld be, ha ezt a tételt már megtanultad">
-          <input type="checkbox" id="learned-checkbox" />
-          <span>Megtanultam</span>
-        </label>
+        <div id="status-picker" class="segmented status-picker" role="group" aria-label="Tétel tanulási állapota">
+          <button type="button" class="status-btn active" data-status="none" title="Nincs megtanulva">Nincs</button>
+          <button type="button" class="status-btn" data-status="learned" title="Megtanulva">Megtanulva</button>
+          <button type="button" class="status-btn" data-status="reviewed" title="Átismételve">Átismételve</button>
+        </div>
         <button id="edit-toggle" class="icon-btn active" title="Tétel szövegének szerkesztése (be/ki)">
           Szerkesztés: Be
         </button>
@@ -7855,6 +7856,6 @@
     <span id="footer-text">5. Tétel – Többváltozós optimalizálás • Szó szerinti szöveg + magyarázó labor</span>
   </footer>
 
-  <script type="module" src="js/app.js?v=13"></script>
+  <script type="module" src="js/app.js?v=14"></script>
 </body>
 </html>
