@@ -4,21 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Államvizsga – 1–6. (Elmélet) &amp; 1–7. (Gyakorlat) Tételek</title>
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <span id="brand-badge" class="badge">5. TÉTEL</span>
-        <div class="brand-text">
-          <strong id="brand-title">Numerikus módszerek és optimalizálás</strong>
-          <small>Szó szerinti tétel • Érthető magyarázat • Interaktív animációk</small>
+      <div class="brand-row">
+        <div class="brand">
+          <span id="brand-badge" class="badge">5. TÉTEL</span>
+          <div class="brand-text">
+            <strong id="brand-title">Numerikus módszerek és optimalizálás</strong>
+            <small>Szó szerinti tétel • Érthető magyarázat • Interaktív animációk</small>
+          </div>
         </div>
+        <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-controls="topbar-controls">
+          Menü ☰
+        </button>
       </div>
 
-      <div class="topbar-controls">
-        <div class="segmented" role="group" aria-label="Tétel választása">
+      <div id="topbar-controls" class="topbar-controls">
+        <div class="segmented segmented-theorems" role="group" aria-label="Elméleti tételek választása" data-group-label="Elmélet">
           <button class="tetel-btn" data-tetel="t1">1. Tétel</button>
           <button class="tetel-btn" data-tetel="t2">2. Tétel</button>
           <button class="tetel-btn" data-tetel="t3">3. Tétel</button>
@@ -26,7 +31,7 @@
           <button class="tetel-btn active" data-tetel="t5">5. Tétel</button>
           <button class="tetel-btn" data-tetel="t6">6. Tétel</button>
         </div>
-        <div class="segmented" role="group" aria-label="Gyakorlati tételek választása">
+        <div class="segmented segmented-theorems" role="group" aria-label="Gyakorlati tételek választása" data-group-label="Gyakorlat">
           <button class="tetel-btn tetel-btn-red" data-tetel="p1" title="Felhőinfrastruktúra, IaaS/PaaS/SaaS, költségek &amp; mérőszámok">1. Tétel</button>
           <button class="tetel-btn tetel-btn-red" data-tetel="p2" title="Felhőmegvalósítás, virtualizáció, FinOps, DR/Backup, felügyelet &amp; biztonság">2. Tétel</button>
           <button class="tetel-btn tetel-btn-red" data-tetel="p3" title="Adatvizualizáció alapjai, érzékelés, diagramtípusok, gráfok &amp; színek">3. Tétel</button>
@@ -35,22 +40,24 @@
           <button class="tetel-btn tetel-btn-red" data-tetel="p6" title="Etikai kódexek, Információszabadság, EUB, Big Data &amp; IoT">6. Tétel</button>
           <button class="tetel-btn tetel-btn-red" data-tetel="p7" title="MI függvénykönyvtárak &amp; Kernel szintű futtató és fordító környezetek">7. Tétel</button>
         </div>
-        <div class="segmented" role="group" aria-label="Nézetmód">
+        <div class="segmented segmented-full" role="group" aria-label="Nézetmód">
           <button class="seg-btn active" data-view="split" title="Szó szerinti tétel és magyarázat egymás mellett">Osztott nézet</button>
           <button class="seg-btn" data-view="verbatim" title="Csak a tétel szó szerinti szövege">Csak a tétel</button>
           <button class="seg-btn" data-view="quiz" title="Tanulási mód: ellenőrizd a tudásod">Kikérdező mód</button>
         </div>
-        <div id="status-picker" class="segmented status-picker" role="group" aria-label="Tétel tanulási állapota">
+        <div id="status-picker" class="segmented segmented-full status-picker" role="group" aria-label="Tétel tanulási állapota">
           <button type="button" class="status-btn active" data-status="none" title="Nincs megtanulva">Nincs</button>
           <button type="button" class="status-btn" data-status="learned" title="Megtanulva">Megtanulva</button>
           <button type="button" class="status-btn" data-status="reviewed" title="Átismételve">Átismételve</button>
         </div>
-        <button id="edit-toggle" class="icon-btn active" title="Tétel szövegének szerkesztése (be/ki)">
-          Szerkesztés: Be
-        </button>
-        <button id="theme-toggle" class="icon-btn" title="Világos / Sötét felület váltása" aria-label="Téma váltása">
-          <span class="theme-icon">Sötét mód</span>
-        </button>
+        <div class="topbar-actions">
+          <button id="edit-toggle" class="icon-btn active" title="Tétel szövegének szerkesztése (be/ki)">
+            Szerkesztés: Be
+          </button>
+          <button id="theme-toggle" class="icon-btn" title="Világos / Sötét felület váltása" aria-label="Téma váltása">
+            <span class="theme-icon">Sötét mód</span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -7856,6 +7863,6 @@
     <span id="footer-text">5. Tétel – Többváltozós optimalizálás • Szó szerinti szöveg + magyarázó labor</span>
   </footer>
 
-  <script type="module" src="js/app.js?v=14"></script>
+  <script type="module" src="js/app.js?v=15"></script>
 </body>
 </html>

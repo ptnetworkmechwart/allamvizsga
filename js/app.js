@@ -1,4 +1,4 @@
-import { initTheoremEditor } from './editor.js?v=14';
+import { initTheoremEditor } from './editor.js?v=15';
 import { initSection1 } from './sections/sec1-unconstrained.js';
 import { initSection2 } from './sections/sec2-lagrange.js';
 import { initSection3 } from './sections/sec3-gradient.js';
@@ -380,9 +380,44 @@ function switchTetel(nextTetel, scrollReset = true) {
   updateScrollUI();
 }
 
+const topbarEl = document.querySelector('.topbar');
+const mobileMenuBtn = document.getElementById('mobile-menu-toggle');
+
+function syncHeaderHeight() {
+  if (!topbarEl) return;
+  document.documentElement.style.setProperty('--header-h', `${topbarEl.offsetHeight + 12}px`);
+}
+
+function setMobileMenuOpen(open) {
+  document.body.classList.toggle('mobile-menu-open', open);
+  if (mobileMenuBtn) {
+    mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    mobileMenuBtn.textContent = open ? 'Bezárás ✕' : 'Menü ☰';
+  }
+  syncHeaderHeight();
+}
+
+mobileMenuBtn?.addEventListener('click', () => {
+  setMobileMenuOpen(!document.body.classList.contains('mobile-menu-open'));
+});
+
+if (topbarEl && typeof ResizeObserver !== 'undefined') {
+  new ResizeObserver(syncHeaderHeight).observe(topbarEl);
+}
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 768 && document.body.classList.contains('mobile-menu-open')) {
+    setMobileMenuOpen(false);
+  }
+  syncHeaderHeight();
+});
+syncHeaderHeight();
+
 tetelBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
     switchTetel(btn.dataset.tetel, true);
+    if (window.innerWidth <= 768) {
+      setMobileMenuOpen(false);
+    }
   });
 });
 
@@ -399,6 +434,9 @@ segBtns.forEach((btn) => {
     }
     document.querySelectorAll('.verbatim-pane.revealed').forEach((p) => p.classList.remove('revealed'));
     editor.syncEditableState();
+    if (window.innerWidth <= 768) {
+      setMobileMenuOpen(false);
+    }
   });
 });
 
@@ -433,14 +471,19 @@ function updateScrollUI() {
 
   const secEls = Array.from(activeMain.querySelectorAll('.section-block'));
   let activeId = secEls[0]?.id || '';
-  const offset = 180;
+  const offset = (topbarEl ? topbarEl.offsetHeight : 160) + 28;
   for (const el of secEls) {
     if (el.offsetTop <= scrollTop + offset) {
       activeId = el.id;
     }
   }
   activeToc.querySelectorAll('.toc-pill').forEach((pill) => {
-    pill.classList.toggle('active', pill.dataset.sec === activeId);
+    const isAct = pill.dataset.sec === activeId;
+    pill.classList.toggle('active', isAct);
+    if (isAct && activeToc.scrollWidth > activeToc.clientWidth) {
+      const targetLeft = pill.offsetLeft - activeToc.clientWidth / 2 + pill.offsetWidth / 2;
+      activeToc.scrollTo({ left: Math.max(0, targetLeft), behavior: 'auto' });
+    }
   });
 }
 

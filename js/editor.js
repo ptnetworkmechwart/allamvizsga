@@ -60,7 +60,7 @@ export function initTheoremEditor() {
   const resetBtns = new Map(); // id -> btn
 
   let activeTetel = 't5';
-  let editEnabled = true;
+  let editEnabled = window.innerWidth > 768;
   let activeContent = null;
   let saveTimer = null;
 
